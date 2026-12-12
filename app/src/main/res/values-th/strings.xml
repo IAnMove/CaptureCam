@@ -116,4 +116,10 @@
 
     <string name="tile_label">บันทึกหน้าจอ</string>
     <string name="tile_stop">หยุด</string>
+    <string name="setting_face_cam">บับเบิลกล้องหน้า</string>
+    <string name="setting_face_cam_hint">แสดงใบหน้าของคุณในบับเบิลทรงกลมบนหน้าจอ ลากเพื่อย้าย และแตะเพื่อเปลี่ยนขนาด จะปรากฏในวิดีโอเฉพาะเมื่อคุณบันทึกทั้งหน้าจอ</string>
+    <string name="face_cam_overlay_title">บับเบิลกล้อง</string>
+    <string name="face_cam_overlay_message">หากต้องการแสดงบับเบิลกล้องทับแอปที่คุณกำลังบันทึก CaptureCam ต้องใช้สิทธิ์ “แสดงทับแอปอื่นๆ” หากไม่ให้สิทธิ์ ใบหน้าของคุณจะไม่ปรากฏในวิดีโอ</string>
+    <string name="toast_camera_denied">ไม่ได้รับอนุญาตใช้กล้อง: จะบันทึกโดยไม่มีบับเบิลกล้อง</string>
+    <string name="toast_camera_unavailable">ใช้กล้องหน้าไม่ได้: จะบันทึกโดยไม่มีบับเบิลกล้อง</string>
 </resources>

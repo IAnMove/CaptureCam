@@ -116,4 +116,10 @@
 
     <string name="tile_label">錄製螢幕</string>
     <string name="tile_stop">停止</string>
+    <string name="setting_face_cam">前鏡頭泡泡</string>
+    <string name="setting_face_cam_hint">在螢幕上方的圓形泡泡中顯示你的臉。拖曳即可移動，輕觸即可變更大小。只有錄製整個螢幕時才會出現在影片中。</string>
+    <string name="face_cam_overlay_title">鏡頭泡泡</string>
+    <string name="face_cam_overlay_message">為了在你正在錄製的應用程式上方顯示鏡頭泡泡，CaptureCam 需要「重疊顯示於其他應用程式上方」權限。若未授予，你的臉不會出現在影片中。</string>
+    <string name="toast_camera_denied">沒有相機權限，將不含鏡頭泡泡錄製</string>
+    <string name="toast_camera_unavailable">無法使用前鏡頭，將不含鏡頭泡泡錄製</string>
 </resources>

@@ -117,4 +117,10 @@
 
     <string name="tile_label">Gravar ecrã</string>
     <string name="tile_stop">Parar</string>
+    <string name="setting_face_cam">Bolha da câmara frontal</string>
+    <string name="setting_face_cam_hint">Mostra a sua cara numa bolha redonda sobre o ecrã. Arraste-a para a mover e toque nela para mudar o tamanho. Só aparece no vídeo se gravar o ecrã inteiro.</string>
+    <string name="face_cam_overlay_title">Bolha da câmara</string>
+    <string name="face_cam_overlay_message">Para mostrar a bolha da câmara sobre a aplicação que está a gravar, o CaptureCam precisa da permissão “Apresentar sobre outras aplicações”. Sem ela, a sua cara não aparecerá no vídeo.</string>
+    <string name="toast_camera_denied">Sem permissão da câmara: a gravação fica sem a bolha</string>
+    <string name="toast_camera_unavailable">A câmara frontal não está disponível: a gravação fica sem a bolha</string>
 </resources>

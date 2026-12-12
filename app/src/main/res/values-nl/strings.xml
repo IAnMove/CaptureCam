@@ -116,4 +116,10 @@
 
     <string name="tile_label">Scherm opnemen</string>
     <string name="tile_stop">Stoppen</string>
+    <string name="setting_face_cam">Frontcamerabubbel</string>
+    <string name="setting_face_cam_hint">Toont je gezicht in een ronde bubbel boven het scherm. Sleep om te verplaatsen en tik om de grootte te wijzigen. Hij is alleen in de video te zien als je het hele scherm opneemt.</string>
+    <string name="face_cam_overlay_title">Camerabubbel</string>
+    <string name="face_cam_overlay_message">Om de camerabubbel te tonen boven de app die je opneemt, heeft CaptureCam de toestemming “Weergeven vóór andere apps” nodig. Zonder deze toestemming is je gezicht niet in de video te zien.</string>
+    <string name="toast_camera_denied">Geen cameratoestemming: opname zonder camerabubbel</string>
+    <string name="toast_camera_unavailable">De frontcamera is niet beschikbaar: opname zonder camerabubbel</string>
 </resources>

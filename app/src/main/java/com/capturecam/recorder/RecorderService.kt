@@ -48,12 +48,14 @@ class RecorderService : Service() {
     private var outputUri: Uri? = null
     private var outputFd: ParcelFileDescriptor? = null
     private var overlay: CountdownOverlay? = null
+    private var faceCam: FaceCamOverlay? = null
 
     /** Marca de los mensajes de la cuenta atrás, para poder cancelarlos sin tocar otros del handler. */
     private val countdownToken = Any()
     private val beginRunnable = Runnable { beginRecording() }
     private var micEnabled = false
     private var appAudioEnabled = false
+    private var faceCamEnabled = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -99,12 +101,18 @@ class RecorderService : Service() {
             checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         micEnabled = settings.mic && audioGranted
         appAudioEnabled = settings.appAudio && audioGranted
+        // La burbuja necesita cámara y "Aparecer encima"; si falta algo se graba sin ella.
+        faceCamEnabled = settings.faceCam &&
+            checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
+            android.provider.Settings.canDrawOverlays(this)
 
         createChannels()
 
         // Android 14+: startForeground con el tipo mediaProjection va ANTES de getMediaProjection.
         var type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
         if (micEnabled) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+        // Sin el tipo "camera" Android no deja usar la cámara con la app en segundo plano.
+        if (faceCamEnabled) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
         RecorderState.countdown(if (settings.countdown) COUNTDOWN_SECONDS else 0)
         try {
             startForeground(NOTIF_ID, buildNotification(), type)
@@ -135,10 +143,32 @@ class RecorderService : Service() {
             return
         }
 
+        // La burbuja sale ya durante la cuenta atrás, para poder colocarse antes de que empiece.
+        if (faceCamEnabled) showFaceCam()
+
         if (settings.countdown) {
             startCountdown()
         } else {
             beginRecording()
+        }
+    }
+
+    private fun showFaceCam() {
+        val bubble = FaceCamOverlay(this) {
+            faceCam = null
+            toast(R.string.toast_camera_unavailable)
+        }
+        // La burbuja es opcional: si algo falla se graba sin ella, nunca se pierde la grabación.
+        val shown = try {
+            bubble.show()
+        } catch (e: Exception) {
+            Log.w(TAG, "Burbuja de cámara no disponible", e)
+            false
+        }
+        if (shown) {
+            faceCam = bubble
+        } else {
+            toast(R.string.toast_camera_unavailable)
         }
     }
 
@@ -256,6 +286,8 @@ class RecorderService : Service() {
         handler.removeCallbacksAndMessages(countdownToken)
         overlay?.hide()
         overlay = null
+        faceCam?.hide()
+        faceCam = null
 
         val hadRecording = RecorderState.phase == Phase.RECORDING || RecorderState.phase == Phase.PAUSED
         // El codificador se cierra siempre (también si falló al arrancar); solo cuenta si hubo grabación.

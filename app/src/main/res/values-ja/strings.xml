@@ -116,4 +116,10 @@
 
     <string name="tile_label">画面を録画</string>
     <string name="tile_stop">停止</string>
+    <string name="setting_face_cam">前面カメラのバブル</string>
+    <string name="setting_face_cam_hint">画面の上に丸いバブルで顔を表示します。ドラッグで移動、タップでサイズを変更できます。画面全体を録画したときだけ動画に映ります。</string>
+    <string name="face_cam_overlay_title">カメラバブル</string>
+    <string name="face_cam_overlay_message">録画中のアプリの上にカメラバブルを表示するには、CaptureCam に「他のアプリの上に重ねて表示」の権限が必要です。許可しない場合、動画に顔は映りません。</string>
+    <string name="toast_camera_denied">カメラの許可がないため、カメラバブルなしで録画します</string>
+    <string name="toast_camera_unavailable">前面カメラを使用できないため、カメラバブルなしで録画します</string>
 </resources>

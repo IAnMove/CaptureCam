@@ -117,4 +117,10 @@
 
     <string name="tile_label">اسکرین ریکارڈ</string>
     <string name="tile_stop">روکیں</string>
+    <string name="setting_face_cam">فرنٹ کیمرا ببل</string>
+    <string name="setting_face_cam_hint">آپ کا چہرہ اسکرین کے اوپر ایک گول ببل میں دکھاتا ہے۔ ہٹانے کے لیے گھسیٹیں اور سائز بدلنے کے لیے تھپتھپائیں۔ یہ ویڈیو میں صرف تب آتا ہے جب آپ پوری اسکرین ریکارڈ کریں۔</string>
+    <string name="face_cam_overlay_title">کیمرا ببل</string>
+    <string name="face_cam_overlay_message">جس ایپ کو آپ ریکارڈ کر رہے ہیں اس کے اوپر کیمرا ببل دکھانے کے لیے CaptureCam کو “دیگر ایپس کے اوپر دکھائیں” کی اجازت چاہیے۔ اس کے بغیر آپ کا چہرہ ویڈیو میں نہیں آئے گا۔</string>
+    <string name="toast_camera_denied">کیمرے کی اجازت نہیں: ریکارڈنگ کیمرا ببل کے بغیر ہوگی</string>
+    <string name="toast_camera_unavailable">فرنٹ کیمرا دستیاب نہیں: ریکارڈنگ کیمرا ببل کے بغیر ہوگی</string>
 </resources>

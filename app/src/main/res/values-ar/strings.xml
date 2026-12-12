@@ -116,4 +116,10 @@
 
     <string name="tile_label">تسجيل الشاشة</string>
     <string name="tile_stop">إيقاف</string>
+    <string name="setting_face_cam">فقاعة الكاميرا الأمامية</string>
+    <string name="setting_face_cam_hint">تعرض وجهك في فقاعة دائرية فوق الشاشة. اسحبها لتحريكها وانقر عليها لتغيير حجمها. لا تظهر في الفيديو إلا عند تسجيل الشاشة بالكامل.</string>
+    <string name="face_cam_overlay_title">فقاعة الكاميرا</string>
+    <string name="face_cam_overlay_message">لإظهار فقاعة الكاميرا فوق التطبيق الذي تسجّله، يحتاج CaptureCam إلى إذن «العرض فوق التطبيقات الأخرى». بدون هذا الإذن لن يظهر وجهك في الفيديو.</string>
+    <string name="toast_camera_denied">لا يوجد إذن للكاميرا: سيتم التسجيل بدون فقاعة الكاميرا</string>
+    <string name="toast_camera_unavailable">الكاميرا الأمامية غير متاحة: سيتم التسجيل بدون فقاعة الكاميرا</string>
 </resources>

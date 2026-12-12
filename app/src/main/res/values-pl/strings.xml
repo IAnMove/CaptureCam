@@ -116,4 +116,10 @@
 
     <string name="tile_label">Nagraj ekran</string>
     <string name="tile_stop">Zatrzymaj</string>
+    <string name="setting_face_cam">Bańka z przednim aparatem</string>
+    <string name="setting_face_cam_hint">Pokazuje twoją twarz w okrągłej bańce nad ekranem. Przeciągnij, aby ją przesunąć, i dotknij, aby zmienić rozmiar. Widać ją w filmie tylko przy nagrywaniu całego ekranu.</string>
+    <string name="face_cam_overlay_title">Bańka z aparatem</string>
+    <string name="face_cam_overlay_message">Aby pokazać bańkę z aparatem nad nagrywaną aplikacją, CaptureCam potrzebuje uprawnienia „Wyświetlanie nad innymi aplikacjami”. Bez niego twojej twarzy nie będzie w filmie.</string>
+    <string name="toast_camera_denied">Brak uprawnienia do aparatu: nagrywanie bez bańki</string>
+    <string name="toast_camera_unavailable">Przedni aparat jest niedostępny: nagrywanie bez bańki</string>
 </resources>

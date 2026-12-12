@@ -116,4 +116,10 @@
 
     <string name="tile_label">Запис екрана</string>
     <string name="tile_stop">Зупинити</string>
+    <string name="setting_face_cam">Бульбашка з фронтальною камерою</string>
+    <string name="setting_face_cam_hint">Показує ваше обличчя в круглій бульбашці поверх екрана. Перетягніть, щоб перемістити, і торкніться, щоб змінити розмір. Потрапляє у відео, лише якщо записується весь екран.</string>
+    <string name="face_cam_overlay_title">Бульбашка камери</string>
+    <string name="face_cam_overlay_message">Щоб показувати бульбашку камери поверх додатка, який ви записуєте, CaptureCam потрібен дозвіл «Показувати поверх інших додатків». Без нього вашого обличчя не буде у відео.</string>
+    <string name="toast_camera_denied">Немає дозволу на камеру: запис без бульбашки камери</string>
+    <string name="toast_camera_unavailable">Фронтальна камера недоступна: запис без бульбашки камери</string>
 </resources>

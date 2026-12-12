@@ -116,4 +116,10 @@
 
     <string name="tile_label">Bildschirmaufnahme</string>
     <string name="tile_stop">Stopp</string>
+    <string name="setting_face_cam">Frontkamera-Blase</string>
+    <string name="setting_face_cam_hint">Zeigt dein Gesicht in einer runden Blase über dem Bildschirm. Zum Verschieben ziehen, zum Ändern der Größe antippen. Sie erscheint nur im Video, wenn du den ganzen Bildschirm aufnimmst.</string>
+    <string name="face_cam_overlay_title">Kamerablase</string>
+    <string name="face_cam_overlay_message">Damit die Kamerablase über der App erscheint, die du aufnimmst, braucht CaptureCam die Berechtigung „Über anderen Apps einblenden“. Ohne sie ist dein Gesicht nicht im Video zu sehen.</string>
+    <string name="toast_camera_denied">Keine Kameraberechtigung: Aufnahme ohne Kamerablase</string>
+    <string name="toast_camera_unavailable">Die Frontkamera ist nicht verfügbar: Aufnahme ohne Kamerablase</string>
 </resources>

@@ -116,4 +116,10 @@
 
     <string name="tile_label">Gravar tela</string>
     <string name="tile_stop">Parar</string>
+    <string name="setting_face_cam">Bolha da câmera frontal</string>
+    <string name="setting_face_cam_hint">Mostra seu rosto em uma bolha redonda sobre a tela. Arraste para mover e toque para mudar o tamanho. Só aparece no vídeo se você gravar a tela inteira.</string>
+    <string name="face_cam_overlay_title">Bolha da câmera</string>
+    <string name="face_cam_overlay_message">Para mostrar a bolha da câmera sobre o app que você está gravando, o CaptureCam precisa da permissão “Exibir sobre outros apps”. Sem ela, seu rosto não vai aparecer no vídeo.</string>
+    <string name="toast_camera_denied">Sem permissão da câmera: a gravação será sem a bolha</string>
+    <string name="toast_camera_unavailable">A câmera frontal não está disponível: a gravação será sem a bolha</string>
 </resources>

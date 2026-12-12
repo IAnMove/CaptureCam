@@ -1,8 +1,10 @@
 package com.capturecam.recorder
 
+import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -17,6 +19,7 @@ import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
 import java.lang.ref.WeakReference
 
 class MainActivity : Activity() {
@@ -32,6 +35,7 @@ class MainActivity : Activity() {
     private lateinit var btnAll: View
     private lateinit var recentGrid: LinearLayout
     private lateinit var settingsViews: List<View>
+    private lateinit var swFaceCam: Switch
 
     private val handler = Handler(Looper.getMainLooper())
     private val compressUi = CompressUi(this) { renderRecents() }
@@ -108,7 +112,33 @@ class MainActivity : Activity() {
                 if (checked && !canDrawOverlay()) askOverlayPermission(onSkip = null)
             }
         }
-        settingsViews = listOf(spResolution, spFps, spQuality, spOrientation, spStorage, swAppAudio, swMic, swCountdown)
+        swFaceCam = findViewById<Switch>(R.id.swFaceCam).apply {
+            isChecked = settings.faceCam
+            setOnCheckedChangeListener { _, checked ->
+                settings.faceCam = checked
+                if (!checked) return@setOnCheckedChangeListener
+                // Primero la cámara (diálogo del sistema) y después, si falta, "Aparecer encima".
+                if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(arrayOf(Manifest.permission.CAMERA), REQ_CAMERA)
+                } else if (!canDrawOverlay()) {
+                    askFaceCamOverlay(onSkip = null)
+                }
+            }
+        }
+        settingsViews = listOf(spResolution, spFps, spQuality, spOrientation, spStorage, swAppAudio, swMic, swCountdown, swFaceCam)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
+    ) {
+        if (requestCode != REQ_CAMERA) return
+        if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+            if (!canDrawOverlay()) askFaceCamOverlay(onSkip = null)
+        } else {
+            // Sin cámara la opción no sirve: se vuelve a apagar para que no engañe.
+            swFaceCam.isChecked = false
+            Toast.makeText(this, R.string.toast_camera_denied, Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onStart() {
@@ -151,6 +181,11 @@ class MainActivity : Activity() {
 
     /** Empieza el flujo de grabación; la primera vez, antes explica el permiso de la cuenta atrás. */
     private fun startRecordingFlow() {
+        // Con la burbuja activada se recuerda el permiso cada vez: sin él la cara no sale en el vídeo.
+        if (settings.faceCam && !canDrawOverlay()) {
+            askFaceCamOverlay(onSkip = { CaptureActivity.launch(this) })
+            return
+        }
         if (settings.countdown && !canDrawOverlay() && !settings.overlayPrompted) {
             settings.overlayPrompted = true
             askOverlayPermission(onSkip = { CaptureActivity.launch(this) })
@@ -163,6 +198,23 @@ class MainActivity : Activity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.overlay_title)
             .setMessage(R.string.overlay_message)
+            .setPositiveButton(R.string.overlay_grant) { _, _ ->
+                startActivity(
+                    Intent(
+                        android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:$packageName")
+                    )
+                )
+            }
+            .setNegativeButton(R.string.overlay_skip) { _, _ -> onSkip?.invoke() }
+            .setOnCancelListener { onSkip?.invoke() }
+            .show()
+    }
+
+    private fun askFaceCamOverlay(onSkip: (() -> Unit)?) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.face_cam_overlay_title)
+            .setMessage(R.string.face_cam_overlay_message)
             .setPositiveButton(R.string.overlay_grant) { _, _ ->
                 startActivity(
                     Intent(
@@ -269,6 +321,7 @@ class MainActivity : Activity() {
         private const val RECENT_COUNT = 6
         private const val RECENTS_RETRY_MS = 500L
         private const val MAX_RECENTS_RETRIES = 10
+        private const val REQ_CAMERA = 10
 
         private var instance: WeakReference<MainActivity>? = null
 

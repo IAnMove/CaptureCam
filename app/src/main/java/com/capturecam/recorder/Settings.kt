@@ -39,6 +39,25 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("countdown", true)
         set(v) = prefs.edit().putBoolean("countdown", v).apply()
 
+    /** Burbuja con la cámara delantera encima de la pantalla. Desactivada por defecto. */
+    var faceCam: Boolean
+        get() = prefs.getBoolean("face_cam", false)
+        set(v) = prefs.edit().putBoolean("face_cam", v).apply()
+
+    /** Posición de la burbuja como fracción del hueco libre (0 = izquierda/arriba, 1 = derecha/abajo). */
+    var faceCamX: Float
+        get() = prefs.getFloat("face_cam_x", 1f)
+        set(v) = prefs.edit().putFloat("face_cam_x", v.coerceIn(0f, 1f)).apply()
+
+    var faceCamY: Float
+        get() = prefs.getFloat("face_cam_y", 0.75f)
+        set(v) = prefs.edit().putFloat("face_cam_y", v.coerceIn(0f, 1f)).apply()
+
+    /** 0 = pequeña, 1 = mediana, 2 = grande. */
+    var faceCamSize: Int
+        get() = prefs.getInt("face_cam_size", 1)
+        set(v) = prefs.edit().putInt("face_cam_size", v).apply()
+
     /** Si ya se explicó el permiso "Aparecer encima" (para no repetirlo en cada grabación). */
     var overlayPrompted: Boolean
         get() = prefs.getBoolean("overlay_prompted", false)

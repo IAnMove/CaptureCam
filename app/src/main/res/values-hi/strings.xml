@@ -116,4 +116,10 @@
 
     <string name="tile_label">स्क्रीन रिकॉर्ड करें</string>
     <string name="tile_stop">बंद करें</string>
+    <string name="setting_face_cam">फ़्रंट कैमरा बबल</string>
+    <string name="setting_face_cam_hint">आपका चेहरा स्क्रीन के ऊपर एक गोल बबल में दिखाता है। हिलाने के लिए खींचें और आकार बदलने के लिए टैप करें। यह वीडियो में तभी दिखता है जब आप पूरी स्क्रीन रिकॉर्ड करते हैं।</string>
+    <string name="face_cam_overlay_title">कैमरा बबल</string>
+    <string name="face_cam_overlay_message">जिस ऐप को आप रिकॉर्ड कर रहे हैं, उसके ऊपर कैमरा बबल दिखाने के लिए CaptureCam को “दूसरे ऐप्लिकेशन के ऊपर दिखाएं” की अनुमति चाहिए। इसके बिना आपका चेहरा वीडियो में नहीं दिखेगा।</string>
+    <string name="toast_camera_denied">कैमरे की अनुमति नहीं है: कैमरा बबल के बिना रिकॉर्ड होगा</string>
+    <string name="toast_camera_unavailable">फ़्रंट कैमरा उपलब्ध नहीं है: कैमरा बबल के बिना रिकॉर्ड होगा</string>
 </resources>

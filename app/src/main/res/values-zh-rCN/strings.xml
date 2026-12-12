@@ -116,4 +116,10 @@
 
     <string name="tile_label">录制屏幕</string>
     <string name="tile_stop">停止</string>
+    <string name="setting_face_cam">前置摄像头气泡</string>
+    <string name="setting_face_cam_hint">在屏幕上方的圆形气泡中显示你的脸。拖动可移动，点按可更改大小。只有录制整个屏幕时才会出现在视频中。</string>
+    <string name="face_cam_overlay_title">摄像头气泡</string>
+    <string name="face_cam_overlay_message">要在正在录制的应用上方显示摄像头气泡，CaptureCam 需要“显示在其他应用的上层”权限。如果不授予，你的脸不会出现在视频中。</string>
+    <string name="toast_camera_denied">没有摄像头权限，将不带摄像头气泡录制</string>
+    <string name="toast_camera_unavailable">前置摄像头不可用，将不带摄像头气泡录制</string>
 </resources>

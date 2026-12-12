@@ -117,4 +117,10 @@
 
     <string name="tile_label">স্ক্রিন রেকর্ড</string>
     <string name="tile_stop">থামুন</string>
+    <string name="setting_face_cam">সামনের ক্যামেরার বাবল</string>
+    <string name="setting_face_cam_hint">স্ক্রিনের উপর একটি গোল বাবলে আপনার মুখ দেখায়। সরাতে টেনে আনুন, আকার বদলাতে ট্যাপ করুন। শুধু পুরো স্ক্রিন রেকর্ড করলেই এটি ভিডিওতে দেখা যায়।</string>
+    <string name="face_cam_overlay_title">ক্যামেরা বাবল</string>
+    <string name="face_cam_overlay_message">যে অ্যাপ রেকর্ড করছেন তার উপর ক্যামেরা বাবল দেখাতে CaptureCam-এর “অন্যান্য অ্যাপের উপরে প্রদর্শন” অনুমতি লাগে। এটি না থাকলে ভিডিওতে আপনার মুখ দেখা যাবে না।</string>
+    <string name="toast_camera_denied">ক্যামেরার অনুমতি নেই: ক্যামেরা বাবল ছাড়া রেকর্ড হবে</string>
+    <string name="toast_camera_unavailable">সামনের ক্যামেরা পাওয়া যাচ্ছে না: ক্যামেরা বাবল ছাড়া রেকর্ড হবে</string>
 </resources>

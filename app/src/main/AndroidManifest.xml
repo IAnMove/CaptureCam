@@ -7,8 +7,14 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Solo para mostrar el 3, 2, 1 sobre otras apps; la app sigue sin acceso a la red. -->
+    <!-- Para mostrar el 3, 2, 1 y la burbuja de la cámara sobre otras apps; la app sigue sin acceso a la red. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Burbuja con la cámara delantera (opcional, desactivada por defecto). La imagen solo va al vídeo. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <!-- Sin esto, el permiso CAMERA haría que Google Play ocultara la app en aparatos sin cámara. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
 
     <application
         android:allowBackup="false"
@@ -54,7 +60,7 @@
         <service
             android:name=".RecorderService"
             android:exported="false"
-            android:foregroundServiceType="mediaProjection|microphone" />
+            android:foregroundServiceType="mediaProjection|microphone|camera" />
 
         <service
             android:name=".RecordingTileService"

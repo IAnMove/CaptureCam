@@ -116,4 +116,10 @@
 
     <string name="tile_label">Quay màn hình</string>
     <string name="tile_stop">Dừng</string>
+    <string name="setting_face_cam">Bong bóng camera trước</string>
+    <string name="setting_face_cam_hint">Hiện khuôn mặt bạn trong một bong bóng tròn trên màn hình. Kéo để di chuyển và chạm để đổi kích thước. Chỉ xuất hiện trong video khi bạn quay toàn màn hình.</string>
+    <string name="face_cam_overlay_title">Bong bóng camera</string>
+    <string name="face_cam_overlay_message">Để hiện bong bóng camera trên ứng dụng bạn đang quay, CaptureCam cần quyền “Hiển thị trên các ứng dụng khác”. Nếu không có quyền này, khuôn mặt bạn sẽ không xuất hiện trong video.</string>
+    <string name="toast_camera_denied">Chưa cấp quyền camera: sẽ quay không có bong bóng camera</string>
+    <string name="toast_camera_unavailable">Camera trước không khả dụng: sẽ quay không có bong bóng camera</string>
 </resources>

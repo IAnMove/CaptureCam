@@ -116,4 +116,10 @@
 
     <string name="tile_label">Запись экрана</string>
     <string name="tile_stop">Остановить</string>
+    <string name="setting_face_cam">Пузырь с фронтальной камерой</string>
+    <string name="setting_face_cam_hint">Показывает ваше лицо в круглом пузыре поверх экрана. Перетащите, чтобы переместить, и коснитесь, чтобы изменить размер. Попадает в видео, только если записывается весь экран.</string>
+    <string name="face_cam_overlay_title">Пузырь камеры</string>
+    <string name="face_cam_overlay_message">Чтобы показывать пузырь камеры поверх записываемого приложения, CaptureCam нужно разрешение «Поверх других приложений». Без него вашего лица не будет в видео.</string>
+    <string name="toast_camera_denied">Нет разрешения на камеру: запись без пузыря камеры</string>
+    <string name="toast_camera_unavailable">Фронтальная камера недоступна: запись без пузыря камеры</string>
 </resources>

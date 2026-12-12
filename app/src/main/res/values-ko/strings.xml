@@ -116,4 +116,10 @@
 
     <string name="tile_label">화면 녹화</string>
     <string name="tile_stop">중지</string>
+    <string name="setting_face_cam">전면 카메라 버블</string>
+    <string name="setting_face_cam_hint">화면 위 둥근 버블에 얼굴을 표시합니다. 드래그하면 이동하고 탭하면 크기가 바뀝니다. 전체 화면을 녹화할 때만 동영상에 나옵니다.</string>
+    <string name="face_cam_overlay_title">카메라 버블</string>
+    <string name="face_cam_overlay_message">녹화 중인 앱 위에 카메라 버블을 표시하려면 CaptureCam에 “다른 앱 위에 표시” 권한이 필요합니다. 권한이 없으면 동영상에 얼굴이 나오지 않습니다.</string>
+    <string name="toast_camera_denied">카메라 권한이 없어 카메라 버블 없이 녹화합니다</string>
+    <string name="toast_camera_unavailable">전면 카메라를 사용할 수 없어 카메라 버블 없이 녹화합니다</string>
 </resources>

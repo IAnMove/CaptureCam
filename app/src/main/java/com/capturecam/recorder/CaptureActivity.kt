@@ -37,6 +37,9 @@ class CaptureActivity : Activity() {
             if ((settings.mic || settings.appAudio) && !granted(Manifest.permission.RECORD_AUDIO)) {
                 add(Manifest.permission.RECORD_AUDIO)
             }
+            if (settings.faceCam && !granted(Manifest.permission.CAMERA)) {
+                add(Manifest.permission.CAMERA)
+            }
         }
         if (missing.isEmpty()) askConsent() else requestPermissions(missing.toTypedArray(), REQ_PERMISSIONS)
     }
@@ -50,6 +53,11 @@ class CaptureActivity : Activity() {
                 grantResults[it] != PackageManager.PERMISSION_GRANTED
         }
         if (micDenied) toast(R.string.toast_mic_denied)
+        val cameraDenied = permissions.indices.any {
+            permissions[it] == Manifest.permission.CAMERA &&
+                grantResults[it] != PackageManager.PERMISSION_GRANTED
+        }
+        if (cameraDenied) toast(R.string.toast_camera_denied)
         // Si deniega las notificaciones, grabar sigue funcionando; solo no verá los controles.
         askConsent()
     }

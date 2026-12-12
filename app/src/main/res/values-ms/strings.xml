@@ -117,4 +117,10 @@
 
     <string name="tile_label">Rakam skrin</string>
     <string name="tile_stop">Berhenti</string>
+    <string name="setting_face_cam">Gelembung kamera hadapan</string>
+    <string name="setting_face_cam_hint">Menunjukkan wajah anda dalam gelembung bulat di atas skrin. Seret untuk mengalihkannya dan ketik untuk menukar saiznya. Ia hanya muncul dalam video jika anda merakam seluruh skrin.</string>
+    <string name="face_cam_overlay_title">Gelembung kamera</string>
+    <string name="face_cam_overlay_message">Untuk menunjukkan gelembung kamera di atas aplikasi yang dirakam, CaptureCam memerlukan kebenaran “Paparkan di atas apl lain”. Tanpa kebenaran ini, wajah anda tidak akan muncul dalam video.</string>
+    <string name="toast_camera_denied">Tiada kebenaran kamera: rakaman tanpa gelembung kamera</string>
+    <string name="toast_camera_unavailable">Kamera hadapan tidak tersedia: rakaman tanpa gelembung kamera</string>
 </resources>

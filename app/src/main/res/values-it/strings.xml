@@ -116,4 +116,10 @@
 
     <string name="tile_label">Registra schermo</string>
     <string name="tile_stop">Interrompi</string>
+    <string name="setting_face_cam">Bolla fotocamera frontale</string>
+    <string name="setting_face_cam_hint">Mostra il tuo viso in una bolla rotonda sopra lo schermo. Trascinala per spostarla e toccala per cambiarne la dimensione. Compare nel video solo se registri l\'intero schermo.</string>
+    <string name="face_cam_overlay_title">Bolla fotocamera</string>
+    <string name="face_cam_overlay_message">Per mostrare la bolla della fotocamera sopra l\'app che stai registrando, CaptureCam ha bisogno dell\'autorizzazione «Mostra sopra altre app». Senza, il tuo viso non comparirà nel video.</string>
+    <string name="toast_camera_denied">Fotocamera non autorizzata: registrazione senza la bolla</string>
+    <string name="toast_camera_unavailable">Fotocamera frontale non disponibile: registrazione senza la bolla</string>
 </resources>

@@ -106,6 +106,14 @@
     <string name="overlay_grant">Grant permission</string>
     <string name="overlay_skip">Not now</string>
 
+    <!-- Front camera bubble -->
+    <string name="setting_face_cam">Front camera bubble</string>
+    <string name="setting_face_cam_hint">Shows your face in a round bubble over the screen. Drag it to move it and tap it to change its size. It only appears in the video when you record the entire screen.</string>
+    <string name="face_cam_overlay_title">Camera bubble</string>
+    <string name="face_cam_overlay_message">To show the camera bubble over the app you\'re recording, CaptureCam needs the “Display over other apps” permission. Without it, your face won\'t appear in the video.</string>
+    <string name="toast_camera_denied">No camera permission: recording without the camera bubble</string>
+    <string name="toast_camera_unavailable">The front camera is not available: recording without the camera bubble</string>
+
     <!-- About -->
     <string name="about_open">About CaptureCam</string>
     <string name="about_title">About</string>
