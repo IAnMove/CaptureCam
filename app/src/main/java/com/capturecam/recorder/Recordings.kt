@@ -142,24 +142,61 @@ object Recordings {
         return Recording(uri, name, duration, size, date)
     }
 
+    /**
+     * La misma grabación como URI de vídeo de MediaStore. Las de Descargas (content://media/…/downloads/…)
+     * no siempre se pueden ceder a otra app: Android lanzaba SecurityException al compartirlas.
+     */
+    private fun grantable(uri: Uri): Uri =
+        ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, ContentUris.parseId(uri))
+
     fun share(context: Context, uri: Uri) {
+        val target = grantable(uri)
         val send = Intent(Intent.ACTION_SEND)
             .setType("video/mp4")
-            .putExtra(Intent.EXTRA_STREAM, uri)
+            .putExtra(Intent.EXTRA_STREAM, target)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        send.clipData = ClipData.newRawUri(null, uri)
-        context.startActivity(Intent.createChooser(send, context.getString(R.string.share_chooser)))
+        send.clipData = ClipData.newRawUri(null, target)
+        launch(context, Intent.createChooser(send, context.getString(R.string.share_chooser)))
     }
 
     fun openWith(context: Context, uri: Uri) {
+        val target = grantable(uri)
+        val view = Intent(Intent.ACTION_VIEW)
+            .setDataAndType(target, "video/mp4")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        view.clipData = ClipData.newRawUri(null, target)
+        launch(context, Intent.createChooser(view, context.getString(R.string.btn_open_with)))
+    }
+
+    /** Abre el selector sin cerrar la app si Android rechaza ceder el archivo (p. ej. tras reinstalar). */
+    private fun launch(context: Context, chooser: Intent) {
         try {
-            context.startActivity(
-                Intent(Intent.ACTION_VIEW)
-                    .setDataAndType(uri, "video/mp4")
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            )
+            context.startActivity(chooser)
         } catch (e: android.content.ActivityNotFoundException) {
             Toast.makeText(context, R.string.toast_no_player, Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            android.util.Log.w("CaptureCam", "No se pudo ceder la grabación a otra app", e)
+            Toast.makeText(context, R.string.toast_open_failed, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /**
+     * Lee la lista fuera del hilo principal (consulta a MediaStore y, para las recién hechas, el propio
+     * archivo) y entrega el resultado en el principal. Antes se hacía al abrir la pantalla y la ralentizaba.
+     */
+    fun listAsync(context: Context, onResult: (List<Recording>) -> Unit) {
+        val app = context.applicationContext
+        Background.io.execute {
+            val list = list(app)
+            Background.main.post { onResult(list) }
+        }
+    }
+
+    fun findAsync(context: Context, uri: Uri, onResult: (Recording?) -> Unit) {
+        val app = context.applicationContext
+        Background.io.execute {
+            val recording = find(app, uri)
+            Background.main.post { onResult(recording) }
         }
     }
 
@@ -223,6 +260,12 @@ object Recordings {
             }
             .show()
     }
+}
+
+/** Un hilo para leer listas y archivos sin bloquear la interfaz. */
+object Background {
+    val io: java.util.concurrent.ExecutorService = Executors.newSingleThreadExecutor()
+    val main = Handler(Looper.getMainLooper())
 }
 
 /** Miniaturas de los vídeos, cargadas fuera del hilo principal y con caché en memoria. */

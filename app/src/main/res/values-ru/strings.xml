@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">Чтобы показывать пузырь камеры поверх записываемого приложения, CaptureCam нужно разрешение «Поверх других приложений». Без него вашего лица не будет в видео.</string>
     <string name="toast_camera_denied">Нет разрешения на камеру: запись без пузыря камеры</string>
     <string name="toast_camera_unavailable">Фронтальная камера недоступна: запись без пузыря камеры</string>
+    <string name="setting_capture_mode">Что записывать</string>
+    <string-array name="capture_mode_labels">
+        <item>Весь экран</item>
+        <item>Одно приложение</item>
+    </string-array>
+    <string name="setting_control_bubble">Плавающая кнопка</string>
+    <string name="setting_control_bubble_hint">Кнопка поверх других приложений, чтобы начинать, приостанавливать и останавливать запись, не открывая CaptureCam. Нажмите, чтобы увидеть управление; перетащите, чтобы переместить.</string>
+    <string name="setting_hide_bubble">Скрывать во время записи</string>
+    <string name="setting_hide_bubble_hint">Чтобы её не было в видео. Вернуть её можно из уведомления о записи.</string>
+    <string name="bubble_overlay_title">Плавающая кнопка</string>
+    <string name="bubble_overlay_message">Чтобы показывать плавающую кнопку поверх других приложений, CaptureCam нужно разрешение «Поверх других приложений».</string>
+    <string name="btn_close_bubble">Закрыть плавающую кнопку</string>
+    <string name="notif_show_bubble">Показать кнопку</string>
+    <string name="notif_camera_show">Показать камеру</string>
+    <string name="notif_camera_hide">Скрыть камеру</string>
+    <string name="toast_start_failed">Android не разрешил начать запись. Откройте CaptureCam и попробуйте ещё раз.</string>
+    <string name="toast_open_failed">Не удалось открыть запись</string>
+    <string name="toast_save_failed">Android не дал CaptureCam завершить сохранение записи</string>
 </resources>

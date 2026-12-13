@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">Om de camerabubbel te tonen boven de app die je opneemt, heeft CaptureCam de toestemming “Weergeven vóór andere apps” nodig. Zonder deze toestemming is je gezicht niet in de video te zien.</string>
     <string name="toast_camera_denied">Geen cameratoestemming: opname zonder camerabubbel</string>
     <string name="toast_camera_unavailable">De frontcamera is niet beschikbaar: opname zonder camerabubbel</string>
+    <string name="setting_capture_mode">Wat opnemen</string>
+    <string-array name="capture_mode_labels">
+        <item>Hele scherm</item>
+        <item>Eén app</item>
+    </string-array>
+    <string name="setting_control_bubble">Zwevende knop</string>
+    <string name="setting_control_bubble_hint">Een knop boven andere apps om de opname te starten, pauzeren en stoppen zonder CaptureCam te openen. Tik erop voor de bediening; sleep om hem te verplaatsen.</string>
+    <string name="setting_hide_bubble">Verbergen tijdens opname</string>
+    <string name="setting_hide_bubble_hint">Zodat hij niet in de video komt. Je kunt hem terughalen via de opnamemelding.</string>
+    <string name="bubble_overlay_title">Zwevende knop</string>
+    <string name="bubble_overlay_message">Om de zwevende knop boven andere apps te tonen, heeft CaptureCam de toestemming “Weergeven vóór andere apps” nodig.</string>
+    <string name="btn_close_bubble">Zwevende knop sluiten</string>
+    <string name="notif_show_bubble">Knop tonen</string>
+    <string name="notif_camera_show">Camera tonen</string>
+    <string name="notif_camera_hide">Camera verbergen</string>
+    <string name="toast_start_failed">Android liet de opname niet starten. Open CaptureCam en probeer het opnieuw.</string>
+    <string name="toast_open_failed">Kan de opname niet openen</string>
+    <string name="toast_save_failed">Android liet CaptureCam het opslaan van de opname niet afronden</string>
 </resources>

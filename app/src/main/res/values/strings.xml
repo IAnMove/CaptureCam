@@ -114,6 +114,26 @@
     <string name="toast_camera_denied">No camera permission: recording without the camera bubble</string>
     <string name="toast_camera_unavailable">The front camera is not available: recording without the camera bubble</string>
 
+    <!-- 1.2: capture mode, floating button, errors -->
+    <string name="setting_capture_mode">What to record</string>
+    <string-array name="capture_mode_labels">
+        <item>Entire screen</item>
+        <item>One app</item>
+    </string-array>
+    <string name="setting_control_bubble">Floating button</string>
+    <string name="setting_control_bubble_hint">A button over other apps to start, pause and stop recording without opening CaptureCam. Tap it to see the controls; drag it to move it.</string>
+    <string name="setting_hide_bubble">Hide it while recording</string>
+    <string name="setting_hide_bubble_hint">So it doesn\'t appear in the video. You can bring it back from the recording notification.</string>
+    <string name="bubble_overlay_title">Floating button</string>
+    <string name="bubble_overlay_message">To show the floating button over other apps, CaptureCam needs the “Display over other apps” permission.</string>
+    <string name="btn_close_bubble">Close floating button</string>
+    <string name="notif_show_bubble">Show button</string>
+    <string name="notif_camera_show">Show camera</string>
+    <string name="notif_camera_hide">Hide camera</string>
+    <string name="toast_start_failed">Android didn\'t let the recording start. Open CaptureCam and try again.</string>
+    <string name="toast_open_failed">Couldn\'t open the recording</string>
+    <string name="toast_save_failed">Android didn\'t let CaptureCam finish saving the recording</string>
+
     <!-- About -->
     <string name="about_open">About CaptureCam</string>
     <string name="about_title">About</string>

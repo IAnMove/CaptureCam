@@ -36,10 +36,14 @@ class MainActivity : Activity() {
     private lateinit var recentGrid: LinearLayout
     private lateinit var settingsViews: List<View>
     private lateinit var swFaceCam: Switch
+    private lateinit var swControlBubble: Switch
+    private lateinit var swHideBubble: Switch
 
     private val handler = Handler(Looper.getMainLooper())
+    private var started = false
     private val compressUi = CompressUi(this) { renderRecents() }
     private var recentsRetries = 0
+    private var recentsGeneration = 0
     private val recentsRetry = Runnable { renderRecents() }
     private val ticker = object : Runnable {
         override fun run() {
@@ -125,7 +129,35 @@ class MainActivity : Activity() {
                 }
             }
         }
-        settingsViews = listOf(spResolution, spFps, spQuality, spOrientation, spStorage, swAppAudio, swMic, swCountdown, swFaceCam)
+        // Qué grabar (pantalla completa o una app): solo Android 14+ ofrece elegir. Se recuerda la elección.
+        val spCaptureMode = bindSpinner(R.id.spCaptureMode, R.array.capture_mode_labels,
+            settings.captureMode) { settings.captureMode = it }
+        if (android.os.Build.VERSION.SDK_INT < 34) findViewById<View>(R.id.rowCaptureMode).visibility = View.GONE
+
+        swControlBubble = findViewById<Switch>(R.id.swControlBubble).apply {
+            isChecked = settings.controlBubble
+            setOnCheckedChangeListener { _, checked ->
+                settings.controlBubble = checked
+                renderBubbleOptions()
+                if (!checked) {
+                    BubbleService.stop(this@MainActivity)
+                } else if (canDrawOverlay()) {
+                    BubbleService.refresh(this@MainActivity)
+                } else {
+                    askBubbleOverlay()
+                }
+            }
+        }
+        swHideBubble = findViewById<Switch>(R.id.swHideBubble).apply {
+            isChecked = settings.hideBubble
+            setOnCheckedChangeListener { _, checked -> settings.hideBubble = checked }
+        }
+        renderBubbleOptions()
+        // Hasta que llegue la lista no se dice "no hay grabaciones".
+        tvEmpty.visibility = View.GONE
+
+        settingsViews = listOf(spCaptureMode, spResolution, spFps, spQuality, spOrientation, spStorage,
+            swAppAudio, swMic, swCountdown, swFaceCam, swHideBubble)
     }
 
     override fun onRequestPermissionsResult(
@@ -143,6 +175,7 @@ class MainActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
+        started = true
         RecorderState.listener = {
             render()
             handler.removeCallbacks(ticker)
@@ -158,6 +191,11 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        // Puede haberse cerrado desde el propio botón, o volver de los ajustes de "Aparecer encima":
+        // sin el permiso, el botón no puede existir y el interruptor se apaga.
+        if (settings.controlBubble && !canDrawOverlay()) settings.controlBubble = false
+        if (swControlBubble.isChecked != settings.controlBubble) swControlBubble.isChecked = settings.controlBubble
+        if (settings.controlBubble) BubbleService.refresh(this)
         render()
         renderRecents()
         handler.removeCallbacks(ticker)
@@ -165,6 +203,7 @@ class MainActivity : Activity() {
     }
 
     override fun onStop() {
+        started = false
         RecorderState.listener = null
         compressUi.detach()
         handler.removeCallbacks(ticker)
@@ -208,6 +247,31 @@ class MainActivity : Activity() {
             }
             .setNegativeButton(R.string.overlay_skip) { _, _ -> onSkip?.invoke() }
             .setOnCancelListener { onSkip?.invoke() }
+            .show()
+    }
+
+    /** "Ocultar al grabar" solo tiene sentido con el botón flotante activado. */
+    private fun renderBubbleOptions() {
+        val visibility = if (settings.controlBubble) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.rowHideBubble).visibility = visibility
+        findViewById<View>(R.id.tvHideBubbleHint).visibility = visibility
+    }
+
+    private fun askBubbleOverlay() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.bubble_overlay_title)
+            .setMessage(R.string.bubble_overlay_message)
+            .setPositiveButton(R.string.overlay_grant) { _, _ ->
+                startActivity(
+                    Intent(
+                        android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:$packageName")
+                    )
+                )
+            }
+            // Sin el permiso el botón no puede existir: se apaga el interruptor para que no engañe.
+            .setNegativeButton(R.string.overlay_skip) { _, _ -> swControlBubble.isChecked = false }
+            .setOnCancelListener { swControlBubble.isChecked = false }
             .show()
     }
 
@@ -282,9 +346,17 @@ class MainActivity : Activity() {
         )
     }
 
-    /** Hasta 6 grabaciones recientes en filas de 3. */
+    /** Pide la lista en segundo plano y la pinta al llegar. */
     private fun renderRecents() {
-        val recordings = Recordings.list(this)
+        val generation = ++recentsGeneration
+        Recordings.listAsync(this) { recordings ->
+            // Solo cuenta la última petición, y nunca con la actividad ya cerrada.
+            if (generation == recentsGeneration && !isDestroyed) showRecents(recordings)
+        }
+    }
+
+    /** Hasta 6 grabaciones recientes en filas de 3. */
+    private fun showRecents(recordings: List<Recording>) {
         // Si la que acaba de terminar todavía no sale en el listado de MediaStore, se vuelve a mirar enseguida.
         handler.removeCallbacks(recentsRetry)
         if (RecorderState.lastSaved != null && recentsRetries++ < MAX_RECENTS_RETRIES) {
@@ -331,7 +403,10 @@ class MainActivity : Activity() {
          * nada de lo que se ve; si CaptureCam estaba delante, deja ver lo que había debajo.
          */
         fun sendToBack() {
-            instance?.get()?.moveTaskToBack(true)
+            // Solo si se ve: mover al fondo una tarea que Android está deteniendo o arrancando provocaba
+            // "Can't start activity that is not stopped" en algunos Android 15-17.
+            val activity = instance?.get() ?: return
+            if (activity.started && !activity.isFinishing) activity.moveTaskToBack(true)
         }
     }
 }

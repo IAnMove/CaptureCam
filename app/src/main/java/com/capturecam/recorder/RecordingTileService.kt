@@ -19,6 +19,8 @@ class RecordingTileService : TileService() {
             RecorderService.send(this, RecorderService.ACTION_STOP)
             return
         }
+        // Ya hay una captura abriéndose o la anterior se está guardando: no se abre otra.
+        if (CaptureActivity.open || RecorderState.saving) return
         val intent = Intent(this, CaptureActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (Build.VERSION.SDK_INT >= 34) {

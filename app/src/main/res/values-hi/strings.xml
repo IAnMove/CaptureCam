@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">जिस ऐप को आप रिकॉर्ड कर रहे हैं, उसके ऊपर कैमरा बबल दिखाने के लिए CaptureCam को “दूसरे ऐप्लिकेशन के ऊपर दिखाएं” की अनुमति चाहिए। इसके बिना आपका चेहरा वीडियो में नहीं दिखेगा।</string>
     <string name="toast_camera_denied">कैमरे की अनुमति नहीं है: कैमरा बबल के बिना रिकॉर्ड होगा</string>
     <string name="toast_camera_unavailable">फ़्रंट कैमरा उपलब्ध नहीं है: कैमरा बबल के बिना रिकॉर्ड होगा</string>
+    <string name="setting_capture_mode">क्या रिकॉर्ड करें</string>
+    <string-array name="capture_mode_labels">
+        <item>पूरी स्क्रीन</item>
+        <item>एक ऐप</item>
+    </string-array>
+    <string name="setting_control_bubble">फ़्लोटिंग बटन</string>
+    <string name="setting_control_bubble_hint">दूसरे ऐप्स के ऊपर एक बटन, जिससे CaptureCam खोले बिना रिकॉर्डिंग शुरू की, रोकी और बंद की जा सके। कंट्रोल देखने के लिए टैप करें; हिलाने के लिए खींचें।</string>
+    <string name="setting_hide_bubble">रिकॉर्डिंग के दौरान छिपाएं</string>
+    <string name="setting_hide_bubble_hint">ताकि यह वीडियो में न दिखे। आप इसे रिकॉर्डिंग की सूचना से वापस ला सकते हैं।</string>
+    <string name="bubble_overlay_title">फ़्लोटिंग बटन</string>
+    <string name="bubble_overlay_message">दूसरे ऐप्स के ऊपर फ़्लोटिंग बटन दिखाने के लिए CaptureCam को “दूसरे ऐप्लिकेशन के ऊपर दिखाएं” की अनुमति चाहिए।</string>
+    <string name="btn_close_bubble">फ़्लोटिंग बटन बंद करें</string>
+    <string name="notif_show_bubble">बटन दिखाएं</string>
+    <string name="notif_camera_show">कैमरा दिखाएं</string>
+    <string name="notif_camera_hide">कैमरा छिपाएं</string>
+    <string name="toast_start_failed">Android ने रिकॉर्डिंग शुरू नहीं होने दी। CaptureCam खोलें और फिर से कोशिश करें।</string>
+    <string name="toast_open_failed">रिकॉर्डिंग नहीं खुल सकी</string>
+    <string name="toast_save_failed">Android ने CaptureCam को रिकॉर्डिंग सेव करना पूरा नहीं करने दिया</string>
 </resources>

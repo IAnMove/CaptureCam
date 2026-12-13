@@ -8,24 +8,42 @@ import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import android.widget.Toast
 
 /**
  * Actividad transparente que pide los permisos y el consentimiento de captura de pantalla
- * y después arranca el servicio. La usan el botón de la app y el ajuste rápido.
+ * y después arranca el servicio. La usan el botón de la app, el ajuste rápido y la burbuja de control.
  */
 class CaptureActivity : Activity() {
 
     private lateinit var settings: Settings
+    private val handler = Handler(Looper.getMainLooper())
+
+    /** Consentimiento recibido pero Android no dejó arrancar el servicio todavía: se reintenta en onResume. */
+    private var pendingCode = 0
+    private var pendingData: Intent? = null
+    private val giveUp = Runnable {
+        // La actividad no volvió a primer plano (se eligió grabar otra app): ya no se puede reintentar.
+        if (pendingData != null) {
+            pendingData = null
+            toast(R.string.toast_start_failed)
+            finish()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         settings = Settings(this)
 
-        if (RecorderState.phase != Phase.IDLE) {
+        if (RecorderState.phase != Phase.IDLE || RecorderState.saving) {
             finish()
             return
         }
+        open = true
+        RecorderState.capturing(true)
         // Tras una rotación la actividad se recrea y ya hay un diálogo en pantalla.
         if (savedInstanceState != null) return
 
@@ -44,20 +62,36 @@ class CaptureActivity : Activity() {
         if (missing.isEmpty()) askConsent() else requestPermissions(missing.toTypedArray(), REQ_PERMISSIONS)
     }
 
+    override fun onResume() {
+        super.onResume()
+        val data = pendingData ?: return
+        // Ahora la actividad está delante y Android ya deja arrancar el servicio en primer plano.
+        pendingData = null
+        handler.removeCallbacks(giveUp)
+        if (startRecorder(pendingCode, data)) done() else {
+            toast(R.string.toast_start_failed)
+            finish()
+        }
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacks(giveUp)
+        if (open) {
+            open = false
+            RecorderState.capturing(false)
+        }
+        super.onDestroy()
+    }
+
     override fun onRequestPermissionsResult(
         requestCode: Int, permissions: Array<out String>, grantResults: IntArray
     ) {
         if (requestCode != REQ_PERMISSIONS) return
-        val micDenied = permissions.indices.any {
-            permissions[it] == Manifest.permission.RECORD_AUDIO &&
-                grantResults[it] != PackageManager.PERMISSION_GRANTED
+        fun denied(permission: String) = permissions.indices.any {
+            permissions[it] == permission && grantResults[it] != PackageManager.PERMISSION_GRANTED
         }
-        if (micDenied) toast(R.string.toast_mic_denied)
-        val cameraDenied = permissions.indices.any {
-            permissions[it] == Manifest.permission.CAMERA &&
-                grantResults[it] != PackageManager.PERMISSION_GRANTED
-        }
-        if (cameraDenied) toast(R.string.toast_camera_denied)
+        if (denied(Manifest.permission.RECORD_AUDIO)) toast(R.string.toast_mic_denied)
+        if (denied(Manifest.permission.CAMERA)) toast(R.string.toast_camera_denied)
         // Si deniega las notificaciones, grabar sigue funcionando; solo no verá los controles.
         askConsent()
     }
@@ -65,12 +99,23 @@ class CaptureActivity : Activity() {
     private fun askConsent() {
         val manager = getSystemService(MediaProjectionManager::class.java)
         val intent = if (Build.VERSION.SDK_INT >= 34) {
-            // El diálogo deja elegir cada vez entre toda la pantalla y una sola app.
-            manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForUserChoice())
+            // Se usa el modo elegido la última vez en los ajustes. "Pantalla completa" ya no pasa por el
+            // selector (que siempre empieza en "una app"); "Una app" abre el selector del sistema.
+            if (settings.captureMode == Settings.CAPTURE_SINGLE_APP) {
+                manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForUserChoice())
+            } else {
+                manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+            }
         } else {
             manager.createScreenCaptureIntent()
         }
-        startActivityForResult(intent, REQ_CAPTURE)
+        try {
+            startActivityForResult(intent, REQ_CAPTURE)
+        } catch (e: Exception) {
+            Log.e(TAG, "No se pudo abrir el diálogo de captura", e)
+            toast(R.string.toast_error)
+            finish()
+        }
     }
 
     @Deprecated("Deprecated in Java")
@@ -78,30 +123,66 @@ class CaptureActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != REQ_CAPTURE) return
 
-        if (resultCode == RESULT_OK && data != null) {
-            RecorderService.start(this, resultCode, data)
-            // Si el usuario eligió "una sola app", el sistema ya la ha puesto delante y no hay
-            // que tocarla. Solo se aparta CaptureCam para que no salga en la grabación.
-            MainActivity.sendToBack()
-        } else {
+        if (resultCode != RESULT_OK || data == null) {
             toast(R.string.toast_no_consent)
+            finish()
+            return
         }
+        if (startRecorder(resultCode, data)) {
+            done()
+        } else {
+            // Algunos Android 15 (Xiaomi) entregan el resultado con la actividad aún en segundo plano y
+            // rechazan startForegroundService. Se espera a onResume, que llega justo después.
+            pendingCode = resultCode
+            pendingData = data
+            handler.postDelayed(giveUp, GIVE_UP_MS)
+        }
+    }
+
+    /** Arranca el servicio. Devuelve false si Android no lo permite ahora (en vez de cerrar la app). */
+    private fun startRecorder(resultCode: Int, data: Intent): Boolean = try {
+        RecorderService.start(this, resultCode, data)
+        true
+    } catch (e: IllegalStateException) {
+        // ForegroundServiceStartNotAllowedException hereda de IllegalStateException.
+        Log.w(TAG, "Android no dejó arrancar el servicio de grabación", e)
+        false
+    } catch (e: SecurityException) {
+        Log.w(TAG, "Android no dejó arrancar el servicio de grabación", e)
+        false
+    }
+
+    private fun done() {
+        // Si el usuario eligió "una sola app", el sistema ya la ha puesto delante y no hay
+        // que tocarla. Solo se aparta CaptureCam para que no salga en la grabación.
+        MainActivity.sendToBack()
         finish()
     }
 
     private fun granted(permission: String) =
         checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
-    private fun toast(res: Int) = Toast.makeText(this, res, Toast.LENGTH_LONG).show()
+    private fun toast(res: Int) = Toast.makeText(applicationContext, res, Toast.LENGTH_LONG).show()
 
     companion object {
+        private const val TAG = "CaptureCam"
         private const val REQ_PERMISSIONS = 1
         private const val REQ_CAPTURE = 2
+        private const val GIVE_UP_MS = 2_000L
+
+        /** Hay una abierta: no se lanza otra (dos toques seguidos, ajuste rápido y botón a la vez…). */
+        @Volatile var open = false
+            private set
 
         fun launch(context: android.content.Context) {
-            context.startActivity(
-                Intent(context, CaptureActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            )
+            if (open || RecorderState.saving || RecorderState.phase != Phase.IDLE) return
+            try {
+                context.startActivity(
+                    Intent(context, CaptureActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            } catch (e: Exception) {
+                Log.w(TAG, "No se pudo abrir la captura", e)
+            }
         }
     }
 }

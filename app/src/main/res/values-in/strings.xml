@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">Agar gelembung kamera tampil di atas aplikasi yang kamu rekam, CaptureCam memerlukan izin “Tampilkan di atas aplikasi lain”. Tanpa izin ini, wajahmu tidak akan muncul di video.</string>
     <string name="toast_camera_denied">Tidak ada izin kamera: merekam tanpa gelembung kamera</string>
     <string name="toast_camera_unavailable">Kamera depan tidak tersedia: merekam tanpa gelembung kamera</string>
+    <string name="setting_capture_mode">Yang direkam</string>
+    <string-array name="capture_mode_labels">
+        <item>Seluruh layar</item>
+        <item>Satu aplikasi</item>
+    </string-array>
+    <string name="setting_control_bubble">Tombol mengambang</string>
+    <string name="setting_control_bubble_hint">Tombol di atas aplikasi lain untuk memulai, menjeda, dan menghentikan rekaman tanpa membuka CaptureCam. Ketuk untuk melihat kontrol; seret untuk memindahkannya.</string>
+    <string name="setting_hide_bubble">Sembunyikan saat merekam</string>
+    <string name="setting_hide_bubble_hint">Agar tidak muncul di video. Kamu bisa memunculkannya lagi dari notifikasi rekaman.</string>
+    <string name="bubble_overlay_title">Tombol mengambang</string>
+    <string name="bubble_overlay_message">Agar tombol mengambang tampil di atas aplikasi lain, CaptureCam memerlukan izin “Tampilkan di atas aplikasi lain”.</string>
+    <string name="btn_close_bubble">Tutup tombol mengambang</string>
+    <string name="notif_show_bubble">Tampilkan tombol</string>
+    <string name="notif_camera_show">Tampilkan kamera</string>
+    <string name="notif_camera_hide">Sembunyikan kamera</string>
+    <string name="toast_start_failed">Android tidak mengizinkan rekaman dimulai. Buka CaptureCam dan coba lagi.</string>
+    <string name="toast_open_failed">Rekaman tidak dapat dibuka</string>
+    <string name="toast_save_failed">Android tidak mengizinkan CaptureCam menyelesaikan penyimpanan rekaman</string>
 </resources>

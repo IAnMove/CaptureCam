@@ -159,6 +159,20 @@
             android:paddingEnd="12dp"
             android:paddingBottom="6dp">
 
+            <!-- Solo Android 14+: allí el diálogo de captura deja elegir entre pantalla completa y una app. -->
+            <LinearLayout
+                android:id="@+id/rowCaptureMode"
+                style="@style/SettingRow">
+
+                <TextView
+                    style="@style/SettingLabel"
+                    android:text="@string/setting_capture_mode" />
+
+                <Spinner
+                    android:id="@+id/spCaptureMode"
+                    style="@style/SettingSpinner" />
+            </LinearLayout>
+
             <LinearLayout style="@style/SettingRow">
 
                 <TextView
@@ -279,6 +293,53 @@
                 android:layout_marginEnd="4dp"
                 android:paddingBottom="8dp"
                 android:text="@string/setting_face_cam_hint"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="12sp" />
+
+            <LinearLayout style="@style/SettingRow">
+
+                <TextView
+                    style="@style/SettingLabel"
+                    android:text="@string/setting_control_bubble" />
+
+                <Switch
+                    android:id="@+id/swControlBubble"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-6dp"
+                android:layout_marginEnd="4dp"
+                android:paddingBottom="8dp"
+                android:text="@string/setting_control_bubble_hint"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/rowHideBubble"
+                style="@style/SettingRow">
+
+                <TextView
+                    style="@style/SettingLabel"
+                    android:text="@string/setting_hide_bubble" />
+
+                <Switch
+                    android:id="@+id/swHideBubble"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvHideBubbleHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-6dp"
+                android:layout_marginEnd="4dp"
+                android:paddingBottom="8dp"
+                android:text="@string/setting_hide_bubble_hint"
                 android:textColor="@color/on_surface_variant"
                 android:textSize="12sp" />
         </LinearLayout>

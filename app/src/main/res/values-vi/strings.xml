@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">Để hiện bong bóng camera trên ứng dụng bạn đang quay, CaptureCam cần quyền “Hiển thị trên các ứng dụng khác”. Nếu không có quyền này, khuôn mặt bạn sẽ không xuất hiện trong video.</string>
     <string name="toast_camera_denied">Chưa cấp quyền camera: sẽ quay không có bong bóng camera</string>
     <string name="toast_camera_unavailable">Camera trước không khả dụng: sẽ quay không có bong bóng camera</string>
+    <string name="setting_capture_mode">Quay gì</string>
+    <string-array name="capture_mode_labels">
+        <item>Toàn màn hình</item>
+        <item>Một ứng dụng</item>
+    </string-array>
+    <string name="setting_control_bubble">Nút nổi</string>
+    <string name="setting_control_bubble_hint">Một nút nằm trên các ứng dụng khác để bắt đầu, tạm dừng và dừng quay mà không cần mở CaptureCam. Chạm để xem các nút điều khiển; kéo để di chuyển.</string>
+    <string name="setting_hide_bubble">Ẩn khi đang quay</string>
+    <string name="setting_hide_bubble_hint">Để nút không xuất hiện trong video. Bạn có thể hiện lại từ thông báo đang quay.</string>
+    <string name="bubble_overlay_title">Nút nổi</string>
+    <string name="bubble_overlay_message">Để hiện nút nổi trên các ứng dụng khác, CaptureCam cần quyền “Hiển thị trên các ứng dụng khác”.</string>
+    <string name="btn_close_bubble">Đóng nút nổi</string>
+    <string name="notif_show_bubble">Hiện nút</string>
+    <string name="notif_camera_show">Hiện camera</string>
+    <string name="notif_camera_hide">Ẩn camera</string>
+    <string name="toast_start_failed">Android không cho phép bắt đầu quay. Hãy mở CaptureCam và thử lại.</string>
+    <string name="toast_open_failed">Không mở được bản ghi</string>
+    <string name="toast_save_failed">Android không cho CaptureCam lưu xong bản ghi</string>
 </resources>

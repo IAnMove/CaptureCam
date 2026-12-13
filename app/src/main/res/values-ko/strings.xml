@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">녹화 중인 앱 위에 카메라 버블을 표시하려면 CaptureCam에 “다른 앱 위에 표시” 권한이 필요합니다. 권한이 없으면 동영상에 얼굴이 나오지 않습니다.</string>
     <string name="toast_camera_denied">카메라 권한이 없어 카메라 버블 없이 녹화합니다</string>
     <string name="toast_camera_unavailable">전면 카메라를 사용할 수 없어 카메라 버블 없이 녹화합니다</string>
+    <string name="setting_capture_mode">녹화 범위</string>
+    <string-array name="capture_mode_labels">
+        <item>전체 화면</item>
+        <item>앱 하나</item>
+    </string-array>
+    <string name="setting_control_bubble">플로팅 버튼</string>
+    <string name="setting_control_bubble_hint">다른 앱 위에 표시되는 버튼으로, CaptureCam을 열지 않고 녹화를 시작·일시중지·중지할 수 있습니다. 탭하면 컨트롤이 나오고, 드래그하면 이동합니다.</string>
+    <string name="setting_hide_bubble">녹화 중에는 숨기기</string>
+    <string name="setting_hide_bubble_hint">동영상에 나오지 않게 합니다. 녹화 알림에서 다시 표시할 수 있습니다.</string>
+    <string name="bubble_overlay_title">플로팅 버튼</string>
+    <string name="bubble_overlay_message">다른 앱 위에 플로팅 버튼을 표시하려면 CaptureCam에 “다른 앱 위에 표시” 권한이 필요합니다.</string>
+    <string name="btn_close_bubble">플로팅 버튼 닫기</string>
+    <string name="notif_show_bubble">버튼 표시</string>
+    <string name="notif_camera_show">카메라 표시</string>
+    <string name="notif_camera_hide">카메라 숨기기</string>
+    <string name="toast_start_failed">Android에서 녹화를 시작하지 못하게 했습니다. CaptureCam을 열고 다시 시도하세요.</string>
+    <string name="toast_open_failed">녹화를 열 수 없습니다</string>
+    <string name="toast_save_failed">Android에서 CaptureCam이 녹화 저장을 마치지 못하게 했습니다</string>
 </resources>

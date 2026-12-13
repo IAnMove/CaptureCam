@@ -17,7 +17,8 @@ import kotlin.math.max
  * Codifica la pantalla (H.264, desde [surface]) y el audio (AAC, desde [audio]) y lo escribe en un MP4.
  * Sustituye a MediaRecorder, que solo admite una fuente de audio y no puede recoger el sonido de las apps.
  *
- * Uso: crear, [start], pintar el VirtualDisplay en [surface] y al terminar [stop].
+ * Uso: crear, [start], pintar el VirtualDisplay en [surface] y al terminar [stop]. [stop] espera a los hilos
+ * y cierra el MP4: hay que llamarlo fuera del hilo principal.
  *
  * Todo va en una sola línea de tiempo: la hora monotónica del sistema, que es también la de los fotogramas
  * de la superficie. A cada marca de tiempo se le resta el instante de inicio y el tiempo en pausa.
@@ -55,6 +56,8 @@ class ScreenEncoder(
     private var expectedTracks = if (audio != null) 2 else 1
     private var addedTracks = 0
     private var muxerStarted = false
+    /** El muxer ya se liberó (o falló al arrancar): lo que llegue tarde de un hilo se descarta. */
+    private var muxerClosed = false
     private val pending = ArrayList<Pending>()
     private class Pending(val track: Int, val data: ByteBuffer, val info: MediaCodec.BufferInfo)
 
@@ -145,6 +148,8 @@ class ScreenEncoder(
                 }
             }
             muxerStarted = false
+            muxerClosed = true
+            pending.clear()
             runCatching { muxer.release() }
         }
         Log.i(TAG, "Fin: $videoSamples fotogramas, $audioSamples bloques de audio" +
@@ -306,8 +311,15 @@ class ScreenEncoder(
 
     // ----------------------------------------------------------------- escritor
 
+    /** Devuelve -1 si el MP4 ya está cerrado: la pista se ignora. */
     private fun addTrack(format: MediaFormat): Int = synchronized(lock) {
-        val index = muxer.addTrack(format)
+        if (muxerClosed || muxerStarted) return@synchronized -1
+        val index = try {
+            muxer.addTrack(format)
+        } catch (e: Exception) {
+            Log.w(TAG, "MediaMuxer.addTrack() falló", e)
+            return@synchronized -1
+        }
         addedTracks++
         startMuxerIfReady()
         index
@@ -323,10 +335,17 @@ class ScreenEncoder(
 
     /** Con el lock tomado. El MP4 solo arranca cuando están todas las pistas; lo anterior espera en [pending]. */
     private fun startMuxerIfReady() {
-        if (muxerStarted || addedTracks < expectedTracks) return
-        muxer.start()
-        muxerStarted = true
-        for (p in pending) muxer.writeSampleData(p.track, p.data, p.info)
+        if (muxerClosed || muxerStarted || addedTracks < expectedTracks) return
+        try {
+            muxer.start()
+            muxerStarted = true
+            for (p in pending) muxer.writeSampleData(p.track, p.data, p.info)
+        } catch (e: Exception) {
+            // Antes, esto se escapaba del hilo de audio y cerraba la app. Ahora la grabación falla sin más.
+            Log.e(TAG, "No se pudo arrancar el MP4", e)
+            muxerClosed = true
+            if (running) Thread { onError() }.start()
+        }
         pending.clear()
     }
 
@@ -335,6 +354,7 @@ class ScreenEncoder(
         data.limit(info.offset + info.size)
         val out = MediaCodec.BufferInfo().apply { set(0, info.size, ptsUs, info.flags) }
         synchronized(lock) {
+            if (muxerClosed) return
             if (muxerStarted) {
                 out.offset = info.offset
                 muxer.writeSampleData(track, data, out)

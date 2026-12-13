@@ -1,0 +1,1 @@
+New: front camera bubble to put your face in the recording, a floating button to start, pause and stop without opening the app, and "What to record" remembers whether you want the entire screen or one app. Fixes for crashes when starting a recording, saving it or opening it with another app, and faster start-up.

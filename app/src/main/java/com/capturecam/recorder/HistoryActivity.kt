@@ -54,10 +54,13 @@ class HistoryActivity : Activity() {
     }
 
     private fun reload() {
-        items.clear()
-        items += Recordings.list(this)
-        adapter.notifyDataSetChanged()
-        empty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
+        Recordings.listAsync(this) { list ->
+            if (isDestroyed) return@listAsync
+            items.clear()
+            items += list
+            adapter.notifyDataSetChanged()
+            empty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
+        }
     }
 
     override fun onStart() {

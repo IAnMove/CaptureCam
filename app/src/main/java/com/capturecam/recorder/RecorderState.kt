@@ -21,8 +21,60 @@ object RecorderState {
     /** Lo registra la actividad principal mientras es visible. */
     var listener: (() -> Unit)? = null
 
+    /** Otros oyentes (la burbuja de control), además de [listener]. */
+    private val observers = LinkedHashSet<() -> Unit>()
+
+    fun addObserver(observer: () -> Unit) {
+        observers += observer
+    }
+
+    fun removeObserver(observer: () -> Unit) {
+        observers -= observer
+    }
+
     /** La última grabación terminada; las listas la enseñan aunque MediaStore aún no la devuelva. */
-    var lastSaved: Uri? = null
+    @Volatile var lastSaved: Uri? = null
+
+    /** Se está cerrando el MP4 de la grabación anterior (en otro hilo): aún no se puede empezar otra. */
+    var saving = false
+        private set
+
+    /** Está abierto el diálogo de permisos y consentimiento de captura. */
+    var capturing = false
+        private set
+
+    /** El usuario ha pedido ver la burbuja de control aunque esté puesto ocultarla al grabar. */
+    var bubbleRevealed = false
+        private set
+
+    /** La grabación en marcha puede usar la cámara (la burbuja de la cara se puede encender y apagar). */
+    var faceCamAvailable = false
+        private set
+
+    /** La burbuja de la cara se ve ahora mismo. */
+    var faceCamOn = false
+        private set
+
+    fun saving(value: Boolean) {
+        saving = value
+        changed()
+    }
+
+    fun capturing(value: Boolean) {
+        capturing = value
+        changed()
+    }
+
+    fun revealBubble() {
+        bubbleRevealed = true
+        changed()
+    }
+
+    fun faceCam(available: Boolean, on: Boolean) {
+        faceCamAvailable = available
+        faceCamOn = on
+        changed()
+    }
 
     private var accumulatedMs = 0L
     private var segmentStart = 0L
@@ -60,10 +112,16 @@ object RecorderState {
         phase = Phase.IDLE
         accumulatedMs = 0L
         countdownLeft = 0
+        bubbleRevealed = false
+        faceCamAvailable = false
+        faceCamOn = false
         changed()
     }
 
     private fun changed() {
-        main.post { listener?.invoke() }
+        main.post {
+            listener?.invoke()
+            observers.toList().forEach { it() }
+        }
     }
 }

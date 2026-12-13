@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">Per mostrare la bolla della fotocamera sopra l\'app che stai registrando, CaptureCam ha bisogno dell\'autorizzazione «Mostra sopra altre app». Senza, il tuo viso non comparirà nel video.</string>
     <string name="toast_camera_denied">Fotocamera non autorizzata: registrazione senza la bolla</string>
     <string name="toast_camera_unavailable">Fotocamera frontale non disponibile: registrazione senza la bolla</string>
+    <string name="setting_capture_mode">Cosa registrare</string>
+    <string-array name="capture_mode_labels">
+        <item>Schermo intero</item>
+        <item>Una app</item>
+    </string-array>
+    <string name="setting_control_bubble">Pulsante mobile</string>
+    <string name="setting_control_bubble_hint">Un pulsante sopra le altre app per avviare, mettere in pausa e fermare la registrazione senza aprire CaptureCam. Toccalo per vedere i comandi; trascinalo per spostarlo.</string>
+    <string name="setting_hide_bubble">Nascondilo durante la registrazione</string>
+    <string name="setting_hide_bubble_hint">Così non compare nel video. Puoi farlo riapparire dalla notifica della registrazione.</string>
+    <string name="bubble_overlay_title">Pulsante mobile</string>
+    <string name="bubble_overlay_message">Per mostrare il pulsante mobile sopra le altre app, CaptureCam ha bisogno dell\'autorizzazione «Mostra sopra altre app».</string>
+    <string name="btn_close_bubble">Chiudi il pulsante mobile</string>
+    <string name="notif_show_bubble">Mostra pulsante</string>
+    <string name="notif_camera_show">Mostra fotocamera</string>
+    <string name="notif_camera_hide">Nascondi fotocamera</string>
+    <string name="toast_start_failed">Android non ha permesso di avviare la registrazione. Apri CaptureCam e riprova.</string>
+    <string name="toast_open_failed">Impossibile aprire la registrazione</string>
+    <string name="toast_save_failed">Android non ha permesso a CaptureCam di finire di salvare la registrazione</string>
 </resources>

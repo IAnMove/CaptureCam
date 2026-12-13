@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">Para mostrar a bolha da câmera sobre o app que você está gravando, o CaptureCam precisa da permissão “Exibir sobre outros apps”. Sem ela, seu rosto não vai aparecer no vídeo.</string>
     <string name="toast_camera_denied">Sem permissão da câmera: a gravação será sem a bolha</string>
     <string name="toast_camera_unavailable">A câmera frontal não está disponível: a gravação será sem a bolha</string>
+    <string name="setting_capture_mode">O que gravar</string>
+    <string-array name="capture_mode_labels">
+        <item>Tela inteira</item>
+        <item>Um app</item>
+    </string-array>
+    <string name="setting_control_bubble">Botão flutuante</string>
+    <string name="setting_control_bubble_hint">Um botão sobre os outros apps para iniciar, pausar e parar a gravação sem abrir o CaptureCam. Toque nele para ver os controles; arraste para movê-lo.</string>
+    <string name="setting_hide_bubble">Ocultar durante a gravação</string>
+    <string name="setting_hide_bubble_hint">Para ele não aparecer no vídeo. Você pode trazê-lo de volta pela notificação da gravação.</string>
+    <string name="bubble_overlay_title">Botão flutuante</string>
+    <string name="bubble_overlay_message">Para mostrar o botão flutuante sobre outros apps, o CaptureCam precisa da permissão “Exibir sobre outros apps”.</string>
+    <string name="btn_close_bubble">Fechar o botão flutuante</string>
+    <string name="notif_show_bubble">Mostrar botão</string>
+    <string name="notif_camera_show">Mostrar câmera</string>
+    <string name="notif_camera_hide">Ocultar câmera</string>
+    <string name="toast_start_failed">O Android não deixou a gravação começar. Abra o CaptureCam e tente de novo.</string>
+    <string name="toast_open_failed">Não foi possível abrir a gravação</string>
+    <string name="toast_save_failed">O Android não deixou o CaptureCam terminar de salvar a gravação</string>
 </resources>

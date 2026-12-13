@@ -1,0 +1,1 @@
+Nuevo: burbuja con la cámara frontal para que salga tu cara en la grabación, botón flotante para empezar, pausar y parar sin abrir la app, y «Qué grabar» recuerda si quieres la pantalla completa o una app. Arreglados cierres al empezar una grabación, al guardarla y al abrirla con otra app, y arranque más rápido.

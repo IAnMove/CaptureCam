@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">為了在你正在錄製的應用程式上方顯示鏡頭泡泡，CaptureCam 需要「重疊顯示於其他應用程式上方」權限。若未授予，你的臉不會出現在影片中。</string>
     <string name="toast_camera_denied">沒有相機權限，將不含鏡頭泡泡錄製</string>
     <string name="toast_camera_unavailable">無法使用前鏡頭，將不含鏡頭泡泡錄製</string>
+    <string name="setting_capture_mode">錄製範圍</string>
+    <string-array name="capture_mode_labels">
+        <item>整個螢幕</item>
+        <item>單一應用程式</item>
+    </string-array>
+    <string name="setting_control_bubble">浮動按鈕</string>
+    <string name="setting_control_bubble_hint">顯示在其他應用程式上方的按鈕，不必開啟 CaptureCam 就能開始、暫停和停止錄製。輕觸可查看控制項，拖曳即可移動。</string>
+    <string name="setting_hide_bubble">錄製時隱藏</string>
+    <string name="setting_hide_bubble_hint">這樣就不會出現在影片中。可從錄製通知讓它重新顯示。</string>
+    <string name="bubble_overlay_title">浮動按鈕</string>
+    <string name="bubble_overlay_message">為了在其他應用程式上方顯示浮動按鈕，CaptureCam 需要「重疊顯示於其他應用程式上方」權限。</string>
+    <string name="btn_close_bubble">關閉浮動按鈕</string>
+    <string name="notif_show_bubble">顯示按鈕</string>
+    <string name="notif_camera_show">顯示鏡頭</string>
+    <string name="notif_camera_hide">隱藏鏡頭</string>
+    <string name="toast_start_failed">Android 不允許開始錄製。請開啟 CaptureCam 再試一次。</string>
+    <string name="toast_open_failed">無法開啟錄製內容</string>
+    <string name="toast_save_failed">Android 不允許 CaptureCam 完成儲存錄製內容</string>
 </resources>

@@ -6,8 +6,9 @@ Un grabador de pantalla sencillo y gratuito para Android. **Sin anuncios, sin cu
 
 ## Features
 
-- Record the whole screen or a single app
-- Pause / resume, controls in the notification and a Quick Settings tile
+- Record the whole screen or a single app (Android 14+; the choice is remembered)
+- Pause / resume, controls in the notification, a Quick Settings tile and an optional floating button that can hide itself while recording
+- Optional front camera bubble (facecam): drag it anywhere, three sizes, turn it on or off while recording
 - Optional on-screen 3-2-1 countdown
 - Resolution, frame rate, quality and orientation settings
 - Records the sound of the apps you are recording (on by default) and, optionally, the microphone

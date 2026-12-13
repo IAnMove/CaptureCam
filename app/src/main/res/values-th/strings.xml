@@ -122,4 +122,22 @@
     <string name="face_cam_overlay_message">หากต้องการแสดงบับเบิลกล้องทับแอปที่คุณกำลังบันทึก CaptureCam ต้องใช้สิทธิ์ “แสดงทับแอปอื่นๆ” หากไม่ให้สิทธิ์ ใบหน้าของคุณจะไม่ปรากฏในวิดีโอ</string>
     <string name="toast_camera_denied">ไม่ได้รับอนุญาตใช้กล้อง: จะบันทึกโดยไม่มีบับเบิลกล้อง</string>
     <string name="toast_camera_unavailable">ใช้กล้องหน้าไม่ได้: จะบันทึกโดยไม่มีบับเบิลกล้อง</string>
+    <string name="setting_capture_mode">สิ่งที่จะบันทึก</string>
+    <string-array name="capture_mode_labels">
+        <item>ทั้งหน้าจอ</item>
+        <item>แอปเดียว</item>
+    </string-array>
+    <string name="setting_control_bubble">ปุ่มลอย</string>
+    <string name="setting_control_bubble_hint">ปุ่มที่อยู่เหนือแอปอื่นสำหรับเริ่ม หยุดชั่วคราว และหยุดการบันทึกโดยไม่ต้องเปิด CaptureCam แตะเพื่อดูปุ่มควบคุม ลากเพื่อย้าย</string>
+    <string name="setting_hide_bubble">ซ่อนขณะบันทึก</string>
+    <string name="setting_hide_bubble_hint">เพื่อไม่ให้ปรากฏในวิดีโอ คุณเรียกกลับมาได้จากการแจ้งเตือนการบันทึก</string>
+    <string name="bubble_overlay_title">ปุ่มลอย</string>
+    <string name="bubble_overlay_message">หากต้องการแสดงปุ่มลอยเหนือแอปอื่น CaptureCam ต้องใช้สิทธิ์ “แสดงทับแอปอื่นๆ”</string>
+    <string name="btn_close_bubble">ปิดปุ่มลอย</string>
+    <string name="notif_show_bubble">แสดงปุ่ม</string>
+    <string name="notif_camera_show">แสดงกล้อง</string>
+    <string name="notif_camera_hide">ซ่อนกล้อง</string>
+    <string name="toast_start_failed">Android ไม่อนุญาตให้เริ่มบันทึก เปิด CaptureCam แล้วลองอีกครั้ง</string>
+    <string name="toast_open_failed">เปิดไฟล์บันทึกไม่ได้</string>
+    <string name="toast_save_failed">Android ไม่อนุญาตให้ CaptureCam บันทึกไฟล์ให้เสร็จ</string>
 </resources>
