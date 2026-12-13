@@ -227,7 +227,8 @@ private class ControlBubble(private val context: Context, private val settings: 
             val lp = LinearLayout.LayoutParams(itemSize, itemSize).apply {
                 if (onRight) marginEnd = gap else marginStart = gap
             }
-            if (onRight) root.addView(view, root.childCount - 1, lp) else root.addView(view, lp)
+            // A la izquierda van en espejo: el primero (grabar, pausar) queda junto al botón.
+            if (onRight) root.addView(view, 0, lp) else root.addView(view, lp)
         }
         expanded = true
         root.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
