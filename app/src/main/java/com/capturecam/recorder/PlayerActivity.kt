@@ -44,10 +44,16 @@ class PlayerActivity : Activity() {
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         findViewById<View>(R.id.btnShare).setOnClickListener { Recordings.share(this, uri) }
         findViewById<View>(R.id.btnOpenWith).setOnClickListener { Recordings.openWith(this, uri) }
+        var checkingCompress = false
         findViewById<View>(R.id.btnCompress).setOnClickListener {
+            if (checkingCompress) return@setOnClickListener
+            checkingCompress = true
             // Se vuelve a leer: el tamaño puede no estar completo si se abrió nada más grabar.
             Recordings.findAsync(this, uri) { current ->
-                if (current != null && !isDestroyed) Recordings.confirmCompress(this, current) { video.pause() }
+                checkingCompress = false
+                if (current != null && !isFinishing && !isDestroyed) {
+                    Recordings.confirmCompress(this, current) { video.pause() }
+                }
             }
         }
         findViewById<View>(R.id.btnDelete).setOnClickListener {

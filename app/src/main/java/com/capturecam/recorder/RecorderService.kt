@@ -80,8 +80,10 @@ class RecorderService : Service() {
     }
 
     override fun onDestroy() {
-        // Si el sistema nos mata a mitad de grabación, guarda lo que haya.
-        if (RecorderState.phase != Phase.IDLE) finishRecording { }
+        // Si el sistema nos mata a mitad de grabación, intenta cerrar el MP4 (con límite para no causar ANR).
+        if (RecorderState.phase != Phase.IDLE) {
+            runCatching { finishRecording { }.join(DESTROY_JOIN_MS) }
+        }
         super.onDestroy()
     }
 
@@ -89,7 +91,10 @@ class RecorderService : Service() {
 
     private fun handleStart(intent: Intent) {
         // Sigue en primer plano mientras se guarda la anterior, así que no hace falta startForeground aquí.
-        if (RecorderState.phase != Phase.IDLE || RecorderState.saving) return
+        if (RecorderState.phase != Phase.IDLE || RecorderState.saving) {
+            RecorderState.capturing(false)
+            return
+        }
 
         val resultCode = intent.getIntExtra(EXTRA_RESULT_CODE, 0)
         val data = if (Build.VERSION.SDK_INT >= 33) {
@@ -98,6 +103,7 @@ class RecorderService : Service() {
             @Suppress("DEPRECATION") intent.getParcelableExtra(EXTRA_DATA)
         }
         if (data == null) {
+            RecorderState.capturing(false)
             stopSelf()
             return
         }
@@ -122,12 +128,29 @@ class RecorderService : Service() {
         // Sin el tipo "camera" Android no deja usar la cámara con la app en segundo plano.
         if (faceCamAllowed) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
         RecorderState.countdown(if (settings.countdown) COUNTDOWN_SECONDS else 0)
+        RecorderState.capturing(false)
+        val notification = buildNotification()
         try {
-            startForeground(NOTIF_ID, buildNotification(), type)
+            startForeground(NOTIF_ID, notification, type)
         } catch (e: Exception) {
-            Log.e(TAG, "startForeground falló", e)
-            fail()
-            return
+            if (!faceCamAllowed) {
+                Log.e(TAG, "startForeground falló", e)
+                fail()
+                return
+            }
+            // Si Android rechaza el tipo "camera" (política, privacidad o inicio en segundo plano), se graba sin burbuja.
+            Log.w(TAG, "startForeground con tipo camera falló; se graba sin burbuja", e)
+            val wantedFaceCam = faceCamEnabled
+            faceCamAllowed = false
+            faceCamEnabled = false
+            try {
+                startForeground(NOTIF_ID, notification, type and ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA.inv())
+                if (wantedFaceCam) toast(R.string.toast_camera_unavailable)
+            } catch (e2: Exception) {
+                Log.e(TAG, "startForeground falló", e2)
+                fail()
+                return
+            }
         }
 
         try {
@@ -323,7 +346,7 @@ class RecorderService : Service() {
      * Cerrar el MP4 espera a los hilos del codificador y escribe en disco: va en otro hilo para no
      * bloquear la app (ANR). [then] se llama en el hilo principal al terminar.
      */
-    private fun finishRecording(then: () -> Unit) {
+    private fun finishRecording(then: () -> Unit): Thread {
         handler.removeCallbacksAndMessages(countdownToken)
         overlay?.hide()
         overlay = null
@@ -350,7 +373,7 @@ class RecorderService : Service() {
         RecorderState.idle()
         refreshTile()
 
-        Thread({
+        return Thread({
             // El codificador se cierra siempre (también si falló al arrancar); solo cuenta si hubo grabación.
             val saved = try {
                 enc?.stop() == true && hadRecording
@@ -366,13 +389,13 @@ class RecorderService : Service() {
                 refreshTile()
                 then()
             }
-        }, "cc-finish").start()
+        }, "cc-finish").also { it.start() }
     }
 
     /** Hace visible el archivo terminado o borra el que no sirve. Fuera del hilo principal. */
     private fun publish(uri: Uri, saved: Boolean, hadRecording: Boolean) {
         if (!saved) {
-            runCatching { contentResolver.delete(uri, null, null) }
+            runCatching { applicationContext.contentResolver.delete(uri, null, null) }
             if (hadRecording) toast(R.string.notif_nothing_captured)
             return
         }
@@ -390,11 +413,12 @@ class RecorderService : Service() {
      * vídeo. Nunca se borra el archivo por esto.
      */
     private fun markFinished(uri: Uri): Boolean {
+        val resolver = applicationContext.contentResolver
         val done = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
         val asVideo = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, ContentUris.parseId(uri))
         for (target in listOf(uri, asVideo).distinct()) {
             try {
-                if (contentResolver.update(target, done, null, null) > 0) return true
+                if (resolver.update(target, done, null, null) > 0) return true
             } catch (e: Exception) {
                 Log.w(TAG, "No se pudo terminar $target", e)
             }
@@ -504,33 +528,36 @@ class RecorderService : Service() {
     }
 
     private fun notifySaved(uri: Uri) {
+        val app = applicationContext
         // Duración y tamaño del archivo ya terminado, para que se vea al momento que se ha guardado.
-        val info = Recordings.find(this, uri)?.infoLabel(this)
+        val info = Recordings.find(app, uri)?.infoLabel(app)
         if (info != null) {
             handler.post {
                 Toast.makeText(
-                    applicationContext, getString(R.string.notif_saved_title) + ": " + info, Toast.LENGTH_LONG
+                    app, app.getString(R.string.notif_saved_title) + ": " + info, Toast.LENGTH_LONG
                 ).show()
             }
         }
         val pi = PendingIntent.getActivity(
-            this, 3, PlayerActivity.intent(this, uri),
+            app, 3, PlayerActivity.intent(app, uri),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val n = Notification.Builder(this, CH_SAVED)
+        val n = Notification.Builder(app, CH_SAVED)
             .setSmallIcon(R.drawable.ic_stat_record)
-            .setColor(getColor(R.color.accent))
-            .setContentTitle(getString(R.string.notif_saved_title))
-            .setContentText(getString(R.string.notif_saved_text))
+            .setColor(app.getColor(R.color.accent))
+            .setContentTitle(app.getString(R.string.notif_saved_title))
+            .setContentText(app.getString(R.string.notif_saved_text))
             .setSubText(info)
             .setContentIntent(pi)
             .setAutoCancel(true)
             .build()
-        getSystemService(NotificationManager::class.java).notify(NOTIF_SAVED_ID, n)
+        app.getSystemService(NotificationManager::class.java).notify(NOTIF_SAVED_ID, n)
     }
 
     private fun refreshTile() {
-        TileService.requestListeningState(this, ComponentName(this, RecordingTileService::class.java))
+        TileService.requestListeningState(
+            applicationContext, ComponentName(applicationContext, RecordingTileService::class.java)
+        )
     }
 
     private fun toast(res: Int) {
@@ -554,6 +581,7 @@ class RecorderService : Service() {
         private const val NOTIF_SAVED_ID = 2
         private const val COUNTDOWN_SECONDS = 3
         private const val OVERLAY_GONE_DELAY_MS = 300L
+        private const val DESTROY_JOIN_MS = 3_000L
 
         /** Arranca el servicio con el resultado del diálogo de consentimiento de captura. */
         fun start(context: Context, resultCode: Int, data: Intent) {

@@ -41,6 +41,7 @@ class MainActivity : Activity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var started = false
+    private var syncingSwitches = false
     private val compressUi = CompressUi(this) { renderRecents() }
     private var recentsRetries = 0
     private var recentsGeneration = 0
@@ -76,6 +77,7 @@ class MainActivity : Activity() {
         recentGrid = findViewById(R.id.recentGrid)
 
         btnRecord.setOnClickListener {
+            if (RecorderState.saving) return@setOnClickListener
             if (RecorderState.phase == Phase.IDLE) {
                 startRecordingFlow()
             } else {
@@ -119,6 +121,7 @@ class MainActivity : Activity() {
         swFaceCam = findViewById<Switch>(R.id.swFaceCam).apply {
             isChecked = settings.faceCam
             setOnCheckedChangeListener { _, checked ->
+                if (syncingSwitches) return@setOnCheckedChangeListener
                 settings.faceCam = checked
                 if (!checked) return@setOnCheckedChangeListener
                 // Primero la cámara (diálogo del sistema) y después, si falta, "Aparecer encima".
@@ -137,6 +140,7 @@ class MainActivity : Activity() {
         swControlBubble = findViewById<Switch>(R.id.swControlBubble).apply {
             isChecked = settings.controlBubble
             setOnCheckedChangeListener { _, checked ->
+                if (syncingSwitches) return@setOnCheckedChangeListener
                 settings.controlBubble = checked
                 renderBubbleOptions()
                 if (!checked) {
@@ -194,8 +198,8 @@ class MainActivity : Activity() {
         // Puede haberse cerrado desde el propio botón, o volver de los ajustes de "Aparecer encima":
         // sin el permiso, el botón no puede existir y el interruptor se apaga.
         if (settings.controlBubble && !canDrawOverlay()) settings.controlBubble = false
-        if (swControlBubble.isChecked != settings.controlBubble) swControlBubble.isChecked = settings.controlBubble
-        if (settings.controlBubble) BubbleService.refresh(this)
+        syncSwitches()
+        if (settings.controlBubble) BubbleService.refresh(this) else BubbleService.stop(this)
         render()
         renderRecents()
         handler.removeCallbacks(ticker)
@@ -311,11 +315,25 @@ class MainActivity : Activity() {
         return spinner
     }
 
+    /** Refleja cambios hechos fuera de esta pantalla (cámara desde la notificación, cierre del botón flotante). */
+    private fun syncSwitches() {
+        syncingSwitches = true
+        if (swFaceCam.isChecked != settings.faceCam) swFaceCam.isChecked = settings.faceCam
+        if (swControlBubble.isChecked != settings.controlBubble) {
+            swControlBubble.isChecked = settings.controlBubble
+            renderBubbleOptions()
+        }
+        syncingSwitches = false
+    }
+
     /** Pinta el estado actual de la grabación. */
     private fun render() {
         val phase = RecorderState.phase
         val idle = phase == Phase.IDLE
+        val saving = RecorderState.saving
 
+        btnRecord.isEnabled = !saving
+        btnRecord.alpha = if (saving) 0.5f else 1f
         btnRecord.setImageResource(if (idle) R.drawable.ic_record else R.drawable.ic_stop)
         btnRecord.contentDescription = getString(if (idle) R.string.btn_record else R.string.btn_stop)
 
@@ -333,7 +351,8 @@ class MainActivity : Activity() {
         btnPause.visibility = if (canPause) View.VISIBLE else View.GONE
         btnPause.setText(if (phase == Phase.PAUSED) R.string.btn_resume else R.string.btn_pause)
 
-        settingsViews.forEach { it.isEnabled = idle }
+        settingsViews.forEach { it.isEnabled = idle && !saving }
+        syncSwitches()
         renderSummary()
     }
 

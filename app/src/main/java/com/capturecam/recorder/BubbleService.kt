@@ -120,12 +120,15 @@ private class ControlBubble(private val context: Context, private val settings: 
     }.apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
+        // Las coordenadas de arrastre y el lado hacia el que salen los controles son siempre físicas (izq./der.).
+        layoutDirection = View.LAYOUT_DIRECTION_LTR
     }
     private val main = ImageView(context).apply {
         scaleType = ImageView.ScaleType.CENTER_INSIDE
         setPadding(dp(14), dp(14), dp(14), dp(14))
         contentDescription = context.getString(R.string.setting_control_bubble)
     }
+    @SuppressLint("RtlHardcoded")
     private val params = WindowManager.LayoutParams(
         WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
@@ -133,7 +136,7 @@ private class ControlBubble(private val context: Context, private val settings: 
             WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
             WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
         PixelFormat.TRANSLUCENT
-    ).apply { gravity = Gravity.TOP or Gravity.START }
+    ).apply { gravity = Gravity.TOP or Gravity.LEFT }
 
     private var attached = false
     private var expanded = false
@@ -199,6 +202,7 @@ private class ControlBubble(private val context: Context, private val settings: 
                 },
                 item(R.drawable.ic_close, R.string.btn_close_bubble) {
                     settings.controlBubble = false
+                    RecorderState.notifyChanged()
                     BubbleService.stop(context)
                 },
             )
@@ -225,7 +229,7 @@ private class ControlBubble(private val context: Context, private val settings: 
         val onRight = anchorX + mainSize / 2 > screenWidth() / 2
         for (view in items) {
             val lp = LinearLayout.LayoutParams(itemSize, itemSize).apply {
-                if (onRight) marginEnd = gap else marginStart = gap
+                if (onRight) rightMargin = gap else leftMargin = gap
             }
             // A la izquierda van en espejo: el primero (grabar, pausar) queda junto al botón.
             if (onRight) root.addView(view, 0, lp) else root.addView(view, lp)

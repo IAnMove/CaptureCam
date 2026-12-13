@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.widget.Toast
 
@@ -25,6 +26,8 @@ class CaptureActivity : Activity() {
     /** Consentimiento recibido pero Android no dejó arrancar el servicio todavía: se reintenta en onResume. */
     private var pendingCode = 0
     private var pendingData: Intent? = null
+    /** Ya se llamó a RecorderService.start(); él limpiará capturing al arrancar para no parpadear el botón. */
+    private var startedService = false
     private val giveUp = Runnable {
         // La actividad no volvió a primer plano (se eligió grabar otra app): ya no se puede reintentar.
         if (pendingData != null) {
@@ -38,11 +41,14 @@ class CaptureActivity : Activity() {
         super.onCreate(savedInstanceState)
         settings = Settings(this)
 
-        if (RecorderState.phase != Phase.IDLE || RecorderState.saving) {
+        launchingAtMs = 0L
+        if (RecorderState.phase != Phase.IDLE || RecorderState.saving ||
+            (savedInstanceState == null && active != null && !active!!.isFinishing)
+        ) {
             finish()
             return
         }
-        open = true
+        active = this
         RecorderState.capturing(true)
         // Tras una rotación la actividad se recrea y ya hay un diálogo en pantalla.
         if (savedInstanceState != null) return
@@ -76,9 +82,9 @@ class CaptureActivity : Activity() {
 
     override fun onDestroy() {
         handler.removeCallbacks(giveUp)
-        if (open) {
-            open = false
-            RecorderState.capturing(false)
+        if (active === this && !isChangingConfigurations) {
+            active = null
+            if (!startedService) RecorderState.capturing(false)
         }
         super.onDestroy()
     }
@@ -142,6 +148,7 @@ class CaptureActivity : Activity() {
     /** Arranca el servicio. Devuelve false si Android no lo permite ahora (en vez de cerrar la app). */
     private fun startRecorder(resultCode: Int, data: Intent): Boolean = try {
         RecorderService.start(this, resultCode, data)
+        startedService = true
         true
     } catch (e: IllegalStateException) {
         // ForegroundServiceStartNotAllowedException hereda de IllegalStateException.
@@ -169,18 +176,34 @@ class CaptureActivity : Activity() {
         private const val REQ_PERMISSIONS = 1
         private const val REQ_CAPTURE = 2
         private const val GIVE_UP_MS = 2_000L
+        private const val LAUNCH_GUARD_MS = 1_500L
 
-        /** Hay una abierta: no se lanza otra (dos toques seguidos, ajuste rápido y botón a la vez…). */
-        @Volatile var open = false
-            private set
+        /** Instancia abierta actualmente (no se toca si se recrea al girar la pantalla). */
+        private var active: CaptureActivity? = null
+        /** Marca temporal mientras Android crea la actividad, para bloquear dos toques muy seguidos. */
+        private var launchingAtMs = 0L
+
+        /** Hay una abierta o abriéndose: no se lanza otra (dos toques, ajuste rápido y botón…). */
+        val open: Boolean
+            get() = active != null ||
+                (launchingAtMs > 0L && SystemClock.elapsedRealtime() - launchingAtMs < LAUNCH_GUARD_MS)
+
+        fun prepareLaunch(context: android.content.Context): Intent? {
+            if (open || RecorderState.saving || RecorderState.phase != Phase.IDLE) return null
+            launchingAtMs = SystemClock.elapsedRealtime()
+            return Intent(context, CaptureActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+
+        fun clearLaunchGuard() {
+            launchingAtMs = 0L
+        }
 
         fun launch(context: android.content.Context) {
-            if (open || RecorderState.saving || RecorderState.phase != Phase.IDLE) return
+            val intent = prepareLaunch(context) ?: return
             try {
-                context.startActivity(
-                    Intent(context, CaptureActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
+                context.startActivity(intent)
             } catch (e: Exception) {
+                launchingAtMs = 0L
                 Log.w(TAG, "No se pudo abrir la captura", e)
             }
         }

@@ -76,6 +76,9 @@ object RecorderState {
         changed()
     }
 
+    /** Avisa a la interfaz de un cambio externo en ajustes (p. ej. cerrar el botón flotante desde el propio botón). */
+    fun notifyChanged() = changed()
+
     private var accumulatedMs = 0L
     private var segmentStart = 0L
     private val main = Handler(Looper.getMainLooper())
@@ -112,6 +115,7 @@ object RecorderState {
         phase = Phase.IDLE
         accumulatedMs = 0L
         countdownLeft = 0
+        capturing = false
         bubbleRevealed = false
         faceCamAvailable = false
         faceCamOn = false

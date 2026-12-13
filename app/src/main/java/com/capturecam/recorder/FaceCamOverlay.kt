@@ -62,9 +62,12 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
     private var camera: CameraDevice? = null
     private var session: CameraCaptureSession? = null
     private var previewSurface: Surface? = null
+    private var ownedSurfaceTexture: SurfaceTexture? = null
     private var previewSize: Size? = null
     private var sensorOrientation = 270
-    private var closed = false
+    private var opening = false
+    private var forceQuit: Runnable? = null
+    @Volatile private var closed = false
 
     /** Un giro de 180° no cambia la configuración; solo lo avisa la pantalla. */
     private val displayListener = object : DisplayManager.DisplayListener {
@@ -76,6 +79,7 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
     }
 
     /** Muestra la burbuja y abre la cámara. Devuelve false si no hay cámara delantera o falla la ventana. */
+    @SuppressLint("RtlHardcoded")
     fun show(): Boolean {
         if (container != null) return true
         val cameraId = frontCameraId() ?: return false
@@ -84,7 +88,8 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
             surfaceTextureListener = object : TextureView.SurfaceTextureListener {
                 override fun onSurfaceTextureAvailable(st: SurfaceTexture, w: Int, h: Int) = openCamera(cameraId, st)
                 override fun onSurfaceTextureSizeChanged(st: SurfaceTexture, w: Int, h: Int) = updateTransform()
-                override fun onSurfaceTextureDestroyed(st: SurfaceTexture) = true
+                // Si la cámara está usando este SurfaceTexture, lo liberamos nosotros tras cerrar la sesión.
+                override fun onSurfaceTextureDestroyed(st: SurfaceTexture) = st !== ownedSurfaceTexture
                 override fun onSurfaceTextureUpdated(st: SurfaceTexture) = Unit
             }
         }
@@ -113,7 +118,8 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         ).apply {
-            gravity = Gravity.TOP or Gravity.START
+            // Coordenadas físicas de pantalla: rawX siempre crece de izquierda a derecha, también en RTL.
+            gravity = Gravity.TOP or Gravity.LEFT
             val screen = screenBounds()
             // Posición guardada como fracción de la pantalla, para que valga al girar el móvil.
             x = ((screen.width() - size) * settings.faceCamX).roundToInt()
@@ -147,16 +153,17 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
         val h = cameraHandler
         cameraThread = null
         cameraHandler = null
-        if (h != null) {
+        if (h != null && thread != null) {
             // La cámara se cierra en su hilo para no bloquear el principal.
             h.post {
-                runCatching { session?.close() }
-                runCatching { camera?.close() }
-                previewSurface?.release()
-                session = null
-                camera = null
-                previewSurface = null
-                thread?.quitSafely()
+                if (opening) {
+                    // openCamera sigue en curso: el hilo queda vivo para recibir onOpened y cerrar la cámara.
+                    val fallback = Runnable { cleanupAndQuit(h, thread) }
+                    forceQuit = fallback
+                    h.postDelayed(fallback, OPEN_CLOSE_TIMEOUT_MS)
+                } else {
+                    cleanupAndQuit(h, thread)
+                }
             }
         }
     }
@@ -183,7 +190,6 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
         }
     }
 
-    @SuppressLint("MissingPermission") // el servicio solo crea la burbuja si hay permiso de cámara
     private fun openCameraUnsafe(cameraId: String, texture: SurfaceTexture) {
         val chars = cameraManager.getCameraCharacteristics(cameraId)
         sensorOrientation = chars.get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 270
@@ -198,32 +204,67 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
         val h = Handler(thread.looper)
         cameraThread = thread
         cameraHandler = h
+        ownedSurfaceTexture = texture
+        h.post { openOnCameraThread(cameraId, texture, h, thread) }
+    }
+
+    @SuppressLint("MissingPermission") // el servicio solo crea la burbuja si hay permiso de cámara
+    private fun openOnCameraThread(
+        cameraId: String, texture: SurfaceTexture, h: Handler, thread: HandlerThread
+    ) {
+        if (closed) {
+            cleanupAndQuit(h, thread)
+            return
+        }
         val surface = Surface(texture)
         previewSurface = surface
-
-        cameraManager.openCamera(cameraId, object : CameraDevice.StateCallback() {
-            override fun onOpened(device: CameraDevice) {
-                if (closed) {
-                    device.close()
-                    return
+        opening = true
+        try {
+            cameraManager.openCamera(cameraId, object : CameraDevice.StateCallback() {
+                override fun onOpened(device: CameraDevice) {
+                    opening = false
+                    if (closed) {
+                        runCatching { device.close() }
+                        cleanupAndQuit(h, thread)
+                        return
+                    }
+                    camera = device
+                    startPreview(device, surface, h)
                 }
-                camera = device
-                startPreview(device, surface, h)
-            }
 
-            override fun onDisconnected(device: CameraDevice) {
-                // Otra app con más prioridad se ha quedado la cámara.
-                device.close()
-                camera = null
-                fail("cámara desconectada")
-            }
+                override fun onDisconnected(device: CameraDevice) {
+                    // Otra app con más prioridad se ha quedado la cámara.
+                    opening = false
+                    runCatching { device.close() }
+                    camera = null
+                    if (closed) cleanupAndQuit(h, thread) else fail("cámara desconectada")
+                }
 
-            override fun onError(device: CameraDevice, error: Int) {
-                device.close()
-                camera = null
-                fail("error de cámara $error")
-            }
-        }, h)
+                override fun onError(device: CameraDevice, error: Int) {
+                    opening = false
+                    runCatching { device.close() }
+                    camera = null
+                    if (closed) cleanupAndQuit(h, thread) else fail("error de cámara $error")
+                }
+            }, h)
+        } catch (e: Exception) {
+            opening = false
+            if (closed) cleanupAndQuit(h, thread) else fail("abrir cámara: $e")
+        }
+    }
+
+    private fun cleanupAndQuit(h: Handler, thread: HandlerThread) {
+        forceQuit?.let { h.removeCallbacks(it) }
+        forceQuit = null
+        runCatching { session?.close() }
+        runCatching { camera?.close() }
+        runCatching { previewSurface?.release() }
+        runCatching { ownedSurfaceTexture?.release() }
+        session = null
+        camera = null
+        previewSurface = null
+        ownedSurfaceTexture = null
+        thread.quitSafely()
     }
 
     private fun startPreview(device: CameraDevice, surface: Surface, h: Handler) {
@@ -407,6 +448,7 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
 
     companion object {
         private const val TAG = "CaptureCam"
+        private const val OPEN_CLOSE_TIMEOUT_MS = 3_000L
 
         /** Diámetros de la burbuja: pequeña, mediana (por defecto) y grande. */
         private val SIZES_DP = intArrayOf(96, 136, 184)
