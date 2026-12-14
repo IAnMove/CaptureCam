@@ -50,7 +50,7 @@ No menciones otras apps de grabación en la ficha.
 - **Acceso a la app:** no hay restricciones, no hace falta cuenta ni credenciales.
 - **Clasificación de contenido:** categoría «Utilidad, productividad, comunicación u otras». Todas las respuestas «No».
 - **Público objetivo:** 13 años o más. No está dirigida a niños.
-- **Seguridad de los datos:** no recopila ni comparte ningún dato. No hace falta declarar cifrado ni borrado.
+- **Seguridad de los datos:** no recopila ni comparte ningún dato. No hace falta declarar cifrado ni borrado. Sigue igual en la 1.2: la imagen de la cámara solo queda dentro del vídeo, en el móvil, y nada sale del dispositivo (Play solo cuenta como «recogido» lo que sale del móvil).
 - **Apps de noticias, gobierno, finanzas, salud:** ninguna.
 
 ## 5. Declaración de servicios en primer plano
@@ -78,14 +78,28 @@ The user is notified and can start a new recording.»
 
 *Si el sistema interrumpe la tarea:* «The recording continues without audio or ends early; the captured part is saved.»
 
+**Tipo `camera`** (desde la 1.2)
+
+> Optional feature ("Front camera bubble", off by default). While a screen recording is running, the same foreground
+> service shows the front camera in a small floating bubble over the screen so the user's face appears in the screen
+> recording. The camera is only opened while recording with this option on (or after the user turns it on from the
+> recording notification or the floating button), and it is closed when the recording stops or the user hides it.
+> The camera image is never saved on its own: it is only part of the recorded video. Nothing is sent anywhere.
+
+*Si el sistema interrumpe la tarea:* «The camera bubble disappears and the screen recording continues without it.»
+
+El vídeo de `store/demo/` no enseña la cámara: para la 1.2 hay que grabar uno nuevo que active «Burbuja con cámara
+frontal», pulse Grabar, acepte el aviso y muestre la burbuja moviéndose sobre otra app hasta parar.
+
 ## 6. Permisos
 
 | Permiso | Para qué | Texto de justificación |
 | --- | --- | --- |
 | `RECORD_AUDIO` | Sonido de las apps (activado por defecto) y micrófono, opcional | Required by Android to capture the sound played by the apps being recorded ("Record app sound", on by default) and, if the user enables "Record microphone", the microphone. Audio is stored only inside the video file and never leaves the device. |
 | `POST_NOTIFICATIONS` | Controles de grabación y aviso de vídeo guardado | Shows the recording controls (Pause/Stop) and tells the user when a video is saved. |
-| `SYSTEM_ALERT_WINDOW` | Cuenta atrás 3-2-1 en pantalla, opcional | Used only to draw a 3-second countdown over the app the user is about to record. It is optional: the app explains it before asking and works without it. |
-| `FOREGROUND_SERVICE*` | Servicio de grabación | See section 5. |
+| `CAMERA` | Burbuja con la cámara frontal, opcional (1.2) | Optional "Front camera bubble": shows the front camera over the screen during a screen recording so the user's face is part of the video. Requested only when the user turns the option on; the app works normally if it is denied. The image is only stored inside the video file. |
+| `SYSTEM_ALERT_WINDOW` | Cuenta atrás 3-2-1, burbuja de la cámara y botón flotante, opcionales | Used to draw the 3-second countdown, the optional front camera bubble and the optional floating record button over other apps. All are optional: the app explains the permission before asking and works without it. |
+| `FOREGROUND_SERVICE*` | Servicio de grabación (`mediaProjection`, `microphone` y, desde la 1.2, `camera`) | See section 5. |
 
 No he podido comprobar si Play exige una declaración específica para `SYSTEM_ALERT_WINDOW`. Si el revisor lo cuestiona,
 la alternativa es retirar ese permiso y la cuenta atrás en pantalla (quedaría solo en la notificación).

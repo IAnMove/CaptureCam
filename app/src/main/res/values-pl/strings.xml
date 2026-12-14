@@ -116,4 +116,28 @@
 
     <string name="tile_label">Nagraj ekran</string>
     <string name="tile_stop">Zatrzymaj</string>
+    <string name="setting_face_cam">Bańka z przednim aparatem</string>
+    <string name="setting_face_cam_hint">Pokazuje twoją twarz w okrągłej bańce nad ekranem. Przeciągnij, aby ją przesunąć, i dotknij, aby zmienić rozmiar. Widać ją w filmie tylko przy nagrywaniu całego ekranu.</string>
+    <string name="face_cam_overlay_title">Bańka z aparatem</string>
+    <string name="face_cam_overlay_message">Aby pokazać bańkę z aparatem nad nagrywaną aplikacją, CaptureCam potrzebuje uprawnienia „Wyświetlanie nad innymi aplikacjami”. Bez niego twojej twarzy nie będzie w filmie.</string>
+    <string name="toast_camera_denied">Brak uprawnienia do aparatu: nagrywanie bez bańki</string>
+    <string name="toast_camera_unavailable">Przedni aparat jest niedostępny: nagrywanie bez bańki</string>
+    <string name="setting_capture_mode">Co nagrywać</string>
+    <string-array name="capture_mode_labels">
+        <item>Cały ekran</item>
+        <item>Jedna aplikacja</item>
+    </string-array>
+    <string name="setting_control_bubble">Pływający przycisk</string>
+    <string name="setting_control_bubble_hint">Przycisk nad innymi aplikacjami do rozpoczynania, wstrzymywania i zatrzymywania nagrywania bez otwierania CaptureCam. Dotknij, aby zobaczyć sterowanie; przeciągnij, aby przesunąć.</string>
+    <string name="setting_hide_bubble">Ukrywaj podczas nagrywania</string>
+    <string name="setting_hide_bubble_hint">Żeby nie było go w filmie. Możesz go przywrócić z powiadomienia o nagrywaniu.</string>
+    <string name="bubble_overlay_title">Pływający przycisk</string>
+    <string name="bubble_overlay_message">Aby pokazać pływający przycisk nad innymi aplikacjami, CaptureCam potrzebuje uprawnienia „Wyświetlanie nad innymi aplikacjami”.</string>
+    <string name="btn_close_bubble">Zamknij pływający przycisk</string>
+    <string name="notif_show_bubble">Pokaż przycisk</string>
+    <string name="notif_camera_show">Pokaż aparat</string>
+    <string name="notif_camera_hide">Ukryj aparat</string>
+    <string name="toast_start_failed">Android nie pozwolił rozpocząć nagrywania. Otwórz CaptureCam i spróbuj ponownie.</string>
+    <string name="toast_open_failed">Nie udało się otworzyć nagrania</string>
+    <string name="toast_save_failed">Android nie pozwolił CaptureCam dokończyć zapisywania nagrania</string>
 </resources>

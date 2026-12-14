@@ -117,4 +117,28 @@
 
     <string name="tile_label">اسکرین ریکارڈ</string>
     <string name="tile_stop">روکیں</string>
+    <string name="setting_face_cam">فرنٹ کیمرا ببل</string>
+    <string name="setting_face_cam_hint">آپ کا چہرہ اسکرین کے اوپر ایک گول ببل میں دکھاتا ہے۔ ہٹانے کے لیے گھسیٹیں اور سائز بدلنے کے لیے تھپتھپائیں۔ یہ ویڈیو میں صرف تب آتا ہے جب آپ پوری اسکرین ریکارڈ کریں۔</string>
+    <string name="face_cam_overlay_title">کیمرا ببل</string>
+    <string name="face_cam_overlay_message">جس ایپ کو آپ ریکارڈ کر رہے ہیں اس کے اوپر کیمرا ببل دکھانے کے لیے CaptureCam کو “دیگر ایپس کے اوپر دکھائیں” کی اجازت چاہیے۔ اس کے بغیر آپ کا چہرہ ویڈیو میں نہیں آئے گا۔</string>
+    <string name="toast_camera_denied">کیمرے کی اجازت نہیں: ریکارڈنگ کیمرا ببل کے بغیر ہوگی</string>
+    <string name="toast_camera_unavailable">فرنٹ کیمرا دستیاب نہیں: ریکارڈنگ کیمرا ببل کے بغیر ہوگی</string>
+    <string name="setting_capture_mode">کیا ریکارڈ کریں</string>
+    <string-array name="capture_mode_labels">
+        <item>پوری اسکرین</item>
+        <item>ایک ایپ</item>
+    </string-array>
+    <string name="setting_control_bubble">تیرتا بٹن</string>
+    <string name="setting_control_bubble_hint">دیگر ایپس کے اوپر ایک بٹن، جس سے CaptureCam کھولے بغیر ریکارڈنگ شروع، موقوف اور بند کی جا سکے۔ کنٹرول دیکھنے کے لیے تھپتھپائیں؛ ہٹانے کے لیے گھسیٹیں۔</string>
+    <string name="setting_hide_bubble">ریکارڈنگ کے دوران چھپائیں</string>
+    <string name="setting_hide_bubble_hint">تاکہ یہ ویڈیو میں نہ آئے۔ آپ اسے ریکارڈنگ کی اطلاع سے واپس لا سکتے ہیں۔</string>
+    <string name="bubble_overlay_title">تیرتا بٹن</string>
+    <string name="bubble_overlay_message">دیگر ایپس کے اوپر تیرتا بٹن دکھانے کے لیے CaptureCam کو “دیگر ایپس کے اوپر دکھائیں” کی اجازت چاہیے۔</string>
+    <string name="btn_close_bubble">تیرتا بٹن بند کریں</string>
+    <string name="notif_show_bubble">بٹن دکھائیں</string>
+    <string name="notif_camera_show">کیمرا دکھائیں</string>
+    <string name="notif_camera_hide">کیمرا چھپائیں</string>
+    <string name="toast_start_failed">Android نے ریکارڈنگ شروع نہیں ہونے دی۔ CaptureCam کھولیں اور دوبارہ کوشش کریں۔</string>
+    <string name="toast_open_failed">ریکارڈنگ نہیں کھل سکی</string>
+    <string name="toast_save_failed">Android نے CaptureCam کو ریکارڈنگ محفوظ کرنا مکمل نہیں کرنے دیا</string>
 </resources>

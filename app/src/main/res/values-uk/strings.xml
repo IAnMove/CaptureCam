@@ -116,4 +116,28 @@
 
     <string name="tile_label">Запис екрана</string>
     <string name="tile_stop">Зупинити</string>
+    <string name="setting_face_cam">Бульбашка з фронтальною камерою</string>
+    <string name="setting_face_cam_hint">Показує ваше обличчя в круглій бульбашці поверх екрана. Перетягніть, щоб перемістити, і торкніться, щоб змінити розмір. Потрапляє у відео, лише якщо записується весь екран.</string>
+    <string name="face_cam_overlay_title">Бульбашка камери</string>
+    <string name="face_cam_overlay_message">Щоб показувати бульбашку камери поверх додатка, який ви записуєте, CaptureCam потрібен дозвіл «Показувати поверх інших додатків». Без нього вашого обличчя не буде у відео.</string>
+    <string name="toast_camera_denied">Немає дозволу на камеру: запис без бульбашки камери</string>
+    <string name="toast_camera_unavailable">Фронтальна камера недоступна: запис без бульбашки камери</string>
+    <string name="setting_capture_mode">Що записувати</string>
+    <string-array name="capture_mode_labels">
+        <item>Весь екран</item>
+        <item>Один додаток</item>
+    </string-array>
+    <string name="setting_control_bubble">Плаваюча кнопка</string>
+    <string name="setting_control_bubble_hint">Кнопка поверх інших додатків, щоб починати, призупиняти й зупиняти запис, не відкриваючи CaptureCam. Торкніться, щоб побачити керування; перетягніть, щоб перемістити.</string>
+    <string name="setting_hide_bubble">Приховувати під час запису</string>
+    <string name="setting_hide_bubble_hint">Щоб її не було у відео. Повернути її можна зі сповіщення про запис.</string>
+    <string name="bubble_overlay_title">Плаваюча кнопка</string>
+    <string name="bubble_overlay_message">Щоб показувати плаваючу кнопку поверх інших додатків, CaptureCam потрібен дозвіл «Показувати поверх інших додатків».</string>
+    <string name="btn_close_bubble">Закрити плаваючу кнопку</string>
+    <string name="notif_show_bubble">Показати кнопку</string>
+    <string name="notif_camera_show">Показати камеру</string>
+    <string name="notif_camera_hide">Сховати камеру</string>
+    <string name="toast_start_failed">Android не дозволив почати запис. Відкрийте CaptureCam і спробуйте ще раз.</string>
+    <string name="toast_open_failed">Не вдалося відкрити запис</string>
+    <string name="toast_save_failed">Android не дав CaptureCam завершити збереження запису</string>
 </resources>

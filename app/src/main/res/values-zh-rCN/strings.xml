@@ -116,4 +116,28 @@
 
     <string name="tile_label">录制屏幕</string>
     <string name="tile_stop">停止</string>
+    <string name="setting_face_cam">前置摄像头气泡</string>
+    <string name="setting_face_cam_hint">在屏幕上方的圆形气泡中显示你的脸。拖动可移动，点按可更改大小。只有录制整个屏幕时才会出现在视频中。</string>
+    <string name="face_cam_overlay_title">摄像头气泡</string>
+    <string name="face_cam_overlay_message">要在正在录制的应用上方显示摄像头气泡，CaptureCam 需要“显示在其他应用的上层”权限。如果不授予，你的脸不会出现在视频中。</string>
+    <string name="toast_camera_denied">没有摄像头权限，将不带摄像头气泡录制</string>
+    <string name="toast_camera_unavailable">前置摄像头不可用，将不带摄像头气泡录制</string>
+    <string name="setting_capture_mode">录制内容</string>
+    <string-array name="capture_mode_labels">
+        <item>整个屏幕</item>
+        <item>单个应用</item>
+    </string-array>
+    <string name="setting_control_bubble">悬浮按钮</string>
+    <string name="setting_control_bubble_hint">显示在其他应用上方的按钮，无需打开 CaptureCam 即可开始、暂停和停止录制。点按查看控制按钮，拖动可移动。</string>
+    <string name="setting_hide_bubble">录制时隐藏</string>
+    <string name="setting_hide_bubble_hint">这样它不会出现在视频中。可从录制通知中让它重新显示。</string>
+    <string name="bubble_overlay_title">悬浮按钮</string>
+    <string name="bubble_overlay_message">要在其他应用上方显示悬浮按钮，CaptureCam 需要“显示在其他应用的上层”权限。</string>
+    <string name="btn_close_bubble">关闭悬浮按钮</string>
+    <string name="notif_show_bubble">显示按钮</string>
+    <string name="notif_camera_show">显示摄像头</string>
+    <string name="notif_camera_hide">隐藏摄像头</string>
+    <string name="toast_start_failed">Android 不允许开始录制。请打开 CaptureCam 后重试。</string>
+    <string name="toast_open_failed">无法打开录制内容</string>
+    <string name="toast_save_failed">Android 不允许 CaptureCam 完成保存录制内容</string>
 </resources>

@@ -39,6 +39,48 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("countdown", true)
         set(v) = prefs.edit().putBoolean("countdown", v).apply()
 
+    /** Burbuja con la cámara delantera encima de la pantalla. Desactivada por defecto. */
+    var faceCam: Boolean
+        get() = prefs.getBoolean("face_cam", false)
+        set(v) = prefs.edit().putBoolean("face_cam", v).apply()
+
+    /** Posición de la burbuja como fracción del hueco libre (0 = izquierda/arriba, 1 = derecha/abajo). */
+    var faceCamX: Float
+        get() = prefs.getFloat("face_cam_x", 1f)
+        set(v) = prefs.edit().putFloat("face_cam_x", v.coerceIn(0f, 1f)).apply()
+
+    var faceCamY: Float
+        get() = prefs.getFloat("face_cam_y", 0.75f)
+        set(v) = prefs.edit().putFloat("face_cam_y", v.coerceIn(0f, 1f)).apply()
+
+    /** 0 = pequeña, 1 = mediana, 2 = grande. */
+    var faceCamSize: Int
+        get() = prefs.getInt("face_cam_size", 1)
+        set(v) = prefs.edit().putInt("face_cam_size", v).apply()
+
+    /** Qué graba el diálogo de Android 14+: [CAPTURE_FULL_SCREEN] o [CAPTURE_SINGLE_APP]. Se recuerda. */
+    var captureMode: Int
+        get() = prefs.getInt("capture_mode", CAPTURE_FULL_SCREEN)
+        set(v) = prefs.edit().putInt("capture_mode", v).apply()
+
+    /** Botón flotante para grabar, pausar y parar sin abrir la app. */
+    var controlBubble: Boolean
+        get() = prefs.getBoolean("control_bubble", false)
+        set(v) = prefs.edit().putBoolean("control_bubble", v).apply()
+
+    /** Ocultar ese botón mientras se graba, para que no salga en el vídeo. Activado por defecto. */
+    var hideBubble: Boolean
+        get() = prefs.getBoolean("hide_bubble", true)
+        set(v) = prefs.edit().putBoolean("hide_bubble", v).apply()
+
+    var bubbleX: Float
+        get() = prefs.getFloat("bubble_x", 0f)
+        set(v) = prefs.edit().putFloat("bubble_x", v.coerceIn(0f, 1f)).apply()
+
+    var bubbleY: Float
+        get() = prefs.getFloat("bubble_y", 0.4f)
+        set(v) = prefs.edit().putFloat("bubble_y", v.coerceIn(0f, 1f)).apply()
+
     /** Si ya se explicó el permiso "Aparecer encima" (para no repetirlo en cada grabación). */
     var overlayPrompted: Boolean
         get() = prefs.getBoolean("overlay_prompted", false)
@@ -50,6 +92,9 @@ class Settings(context: Context) {
         set(v) = prefs.edit().putInt("storage", v).apply()
 
     companion object {
+        const val CAPTURE_FULL_SCREEN = 0
+        const val CAPTURE_SINGLE_APP = 1
+
         /** Lado corto objetivo por posición del spinner; 0 = resolución original. */
         private val SHORT_SIDE = intArrayOf(0, 1080, 720, 480)
         private val FPS = intArrayOf(24, 30, 60)

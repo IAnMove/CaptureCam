@@ -35,16 +35,26 @@ class PlayerActivity : Activity() {
             WindowInsets.CONSUMED
         }
 
-        val recording = Recordings.find(this, uri)
-        findViewById<TextView>(R.id.tvTitle).text = recording?.dateLabel ?: ""
-        findViewById<TextView>(R.id.tvMeta).text = recording?.infoLabel(this) ?: ""
+        // Los datos se leen en segundo plano: el vídeo empieza a cargar sin esperar.
+        Recordings.findAsync(this, uri) { recording ->
+            if (isDestroyed) return@findAsync
+            findViewById<TextView>(R.id.tvTitle).text = recording?.dateLabel ?: ""
+            findViewById<TextView>(R.id.tvMeta).text = recording?.infoLabel(this) ?: ""
+        }
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         findViewById<View>(R.id.btnShare).setOnClickListener { Recordings.share(this, uri) }
         findViewById<View>(R.id.btnOpenWith).setOnClickListener { Recordings.openWith(this, uri) }
+        var checkingCompress = false
         findViewById<View>(R.id.btnCompress).setOnClickListener {
+            if (checkingCompress) return@setOnClickListener
+            checkingCompress = true
             // Se vuelve a leer: el tamaño puede no estar completo si se abrió nada más grabar.
-            val current = Recordings.find(this, uri) ?: return@setOnClickListener
-            Recordings.confirmCompress(this, current) { video.pause() }
+            Recordings.findAsync(this, uri) { current ->
+                checkingCompress = false
+                if (current != null && !isFinishing && !isDestroyed) {
+                    Recordings.confirmCompress(this, current) { video.pause() }
+                }
+            }
         }
         findViewById<View>(R.id.btnDelete).setOnClickListener {
             Recordings.confirmDelete(this, uri) { finish() }

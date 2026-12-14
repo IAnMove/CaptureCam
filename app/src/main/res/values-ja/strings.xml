@@ -116,4 +116,28 @@
 
     <string name="tile_label">画面を録画</string>
     <string name="tile_stop">停止</string>
+    <string name="setting_face_cam">前面カメラのバブル</string>
+    <string name="setting_face_cam_hint">画面の上に丸いバブルで顔を表示します。ドラッグで移動、タップでサイズを変更できます。画面全体を録画したときだけ動画に映ります。</string>
+    <string name="face_cam_overlay_title">カメラバブル</string>
+    <string name="face_cam_overlay_message">録画中のアプリの上にカメラバブルを表示するには、CaptureCam に「他のアプリの上に重ねて表示」の権限が必要です。許可しない場合、動画に顔は映りません。</string>
+    <string name="toast_camera_denied">カメラの許可がないため、カメラバブルなしで録画します</string>
+    <string name="toast_camera_unavailable">前面カメラを使用できないため、カメラバブルなしで録画します</string>
+    <string name="setting_capture_mode">録画する範囲</string>
+    <string-array name="capture_mode_labels">
+        <item>画面全体</item>
+        <item>1 つのアプリ</item>
+    </string-array>
+    <string name="setting_control_bubble">フローティングボタン</string>
+    <string name="setting_control_bubble_hint">他のアプリの上に表示されるボタンで、CaptureCam を開かずに録画の開始・一時停止・停止ができます。タップで操作ボタン、ドラッグで移動。</string>
+    <string name="setting_hide_bubble">録画中は隠す</string>
+    <string name="setting_hide_bubble_hint">動画に映らないようにします。録画中の通知から再表示できます。</string>
+    <string name="bubble_overlay_title">フローティングボタン</string>
+    <string name="bubble_overlay_message">他のアプリの上にフローティングボタンを表示するには、CaptureCam に「他のアプリの上に重ねて表示」の権限が必要です。</string>
+    <string name="btn_close_bubble">フローティングボタンを閉じる</string>
+    <string name="notif_show_bubble">ボタンを表示</string>
+    <string name="notif_camera_show">カメラを表示</string>
+    <string name="notif_camera_hide">カメラを隠す</string>
+    <string name="toast_start_failed">Android により録画を開始できませんでした。CaptureCam を開いてもう一度お試しください。</string>
+    <string name="toast_open_failed">録画を開けませんでした</string>
+    <string name="toast_save_failed">Android により CaptureCam は録画の保存を完了できませんでした</string>
 </resources>

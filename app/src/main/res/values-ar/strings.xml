@@ -116,4 +116,28 @@
 
     <string name="tile_label">تسجيل الشاشة</string>
     <string name="tile_stop">إيقاف</string>
+    <string name="setting_face_cam">فقاعة الكاميرا الأمامية</string>
+    <string name="setting_face_cam_hint">تعرض وجهك في فقاعة دائرية فوق الشاشة. اسحبها لتحريكها وانقر عليها لتغيير حجمها. لا تظهر في الفيديو إلا عند تسجيل الشاشة بالكامل.</string>
+    <string name="face_cam_overlay_title">فقاعة الكاميرا</string>
+    <string name="face_cam_overlay_message">لإظهار فقاعة الكاميرا فوق التطبيق الذي تسجّله، يحتاج CaptureCam إلى إذن «العرض فوق التطبيقات الأخرى». بدون هذا الإذن لن يظهر وجهك في الفيديو.</string>
+    <string name="toast_camera_denied">لا يوجد إذن للكاميرا: سيتم التسجيل بدون فقاعة الكاميرا</string>
+    <string name="toast_camera_unavailable">الكاميرا الأمامية غير متاحة: سيتم التسجيل بدون فقاعة الكاميرا</string>
+    <string name="setting_capture_mode">ما الذي تريد تسجيله</string>
+    <string-array name="capture_mode_labels">
+        <item>الشاشة بالكامل</item>
+        <item>تطبيق واحد</item>
+    </string-array>
+    <string name="setting_control_bubble">زر عائم</string>
+    <string name="setting_control_bubble_hint">زر فوق التطبيقات الأخرى لبدء التسجيل وإيقافه مؤقتًا وإنهائه دون فتح CaptureCam. انقر عليه لعرض عناصر التحكم واسحبه لتحريكه.</string>
+    <string name="setting_hide_bubble">إخفاؤه أثناء التسجيل</string>
+    <string name="setting_hide_bubble_hint">كي لا يظهر في الفيديو. يمكنك إعادته من إشعار التسجيل.</string>
+    <string name="bubble_overlay_title">زر عائم</string>
+    <string name="bubble_overlay_message">لإظهار الزر العائم فوق التطبيقات الأخرى، يحتاج CaptureCam إلى إذن «العرض فوق التطبيقات الأخرى».</string>
+    <string name="btn_close_bubble">إغلاق الزر العائم</string>
+    <string name="notif_show_bubble">إظهار الزر</string>
+    <string name="notif_camera_show">إظهار الكاميرا</string>
+    <string name="notif_camera_hide">إخفاء الكاميرا</string>
+    <string name="toast_start_failed">لم يسمح Android ببدء التسجيل. افتح CaptureCam وحاول مرة أخرى.</string>
+    <string name="toast_open_failed">تعذّر فتح التسجيل</string>
+    <string name="toast_save_failed">لم يسمح Android لـ CaptureCam بإنهاء حفظ التسجيل</string>
 </resources>

@@ -7,6 +7,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.ComponentName
+import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -48,12 +49,16 @@ class RecorderService : Service() {
     private var outputUri: Uri? = null
     private var outputFd: ParcelFileDescriptor? = null
     private var overlay: CountdownOverlay? = null
+    private var faceCam: FaceCamOverlay? = null
 
     /** Marca de los mensajes de la cuenta atrás, para poder cancelarlos sin tocar otros del handler. */
     private val countdownToken = Any()
     private val beginRunnable = Runnable { beginRecording() }
     private var micEnabled = false
     private var appAudioEnabled = false
+    private var faceCamEnabled = false
+    /** Hay permiso de cámara y de "Aparecer encima": la cara se puede encender durante la grabación. */
+    private var faceCamAllowed = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -67,21 +72,29 @@ class RecorderService : Service() {
             ACTION_START -> handleStart(intent)
             ACTION_STOP -> stopRecording()
             ACTION_TOGGLE_PAUSE -> togglePause()
+            ACTION_TOGGLE_FACECAM -> toggleFaceCam()
+            ACTION_SHOW_BUBBLE -> showControlBubble()
             else -> stopSelf()
         }
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
-        // Si el sistema nos mata a mitad de grabación, guarda lo que haya.
-        if (RecorderState.phase != Phase.IDLE) finishRecording()
+        // Si el sistema nos mata a mitad de grabación, intenta cerrar el MP4 (con límite para no causar ANR).
+        if (RecorderState.phase != Phase.IDLE) {
+            runCatching { finishRecording { }.join(DESTROY_JOIN_MS) }
+        }
         super.onDestroy()
     }
 
     // ---------------------------------------------------------------- inicio
 
     private fun handleStart(intent: Intent) {
-        if (RecorderState.phase != Phase.IDLE) return
+        // Sigue en primer plano mientras se guarda la anterior, así que no hace falta startForeground aquí.
+        if (RecorderState.phase != Phase.IDLE || RecorderState.saving) {
+            RecorderState.capturing(false)
+            return
+        }
 
         val resultCode = intent.getIntExtra(EXTRA_RESULT_CODE, 0)
         val data = if (Build.VERSION.SDK_INT >= 33) {
@@ -90,6 +103,7 @@ class RecorderService : Service() {
             @Suppress("DEPRECATION") intent.getParcelableExtra(EXTRA_DATA)
         }
         if (data == null) {
+            RecorderState.capturing(false)
             stopSelf()
             return
         }
@@ -99,19 +113,44 @@ class RecorderService : Service() {
             checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         micEnabled = settings.mic && audioGranted
         appAudioEnabled = settings.appAudio && audioGranted
+        // La burbuja necesita cámara y "Aparecer encima"; si falta algo se graba sin ella. Con los dos
+        // permisos se pide el tipo "camera" aunque empiece apagada, para poder encenderla desde los controles.
+        faceCamAllowed =
+            checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
+            android.provider.Settings.canDrawOverlays(this)
+        faceCamEnabled = settings.faceCam && faceCamAllowed
 
         createChannels()
 
         // Android 14+: startForeground con el tipo mediaProjection va ANTES de getMediaProjection.
         var type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
         if (micEnabled) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+        // Sin el tipo "camera" Android no deja usar la cámara con la app en segundo plano.
+        if (faceCamAllowed) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
         RecorderState.countdown(if (settings.countdown) COUNTDOWN_SECONDS else 0)
+        RecorderState.capturing(false)
+        val notification = buildNotification()
         try {
-            startForeground(NOTIF_ID, buildNotification(), type)
+            startForeground(NOTIF_ID, notification, type)
         } catch (e: Exception) {
-            Log.e(TAG, "startForeground falló", e)
-            fail()
-            return
+            if (!faceCamAllowed) {
+                Log.e(TAG, "startForeground falló", e)
+                fail()
+                return
+            }
+            // Si Android rechaza el tipo "camera" (política, privacidad o inicio en segundo plano), se graba sin burbuja.
+            Log.w(TAG, "startForeground con tipo camera falló; se graba sin burbuja", e)
+            val wantedFaceCam = faceCamEnabled
+            faceCamAllowed = false
+            faceCamEnabled = false
+            try {
+                startForeground(NOTIF_ID, notification, type and ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA.inv())
+                if (wantedFaceCam) toast(R.string.toast_camera_unavailable)
+            } catch (e2: Exception) {
+                Log.e(TAG, "startForeground falló", e2)
+                fail()
+                return
+            }
         }
 
         try {
@@ -135,11 +174,60 @@ class RecorderService : Service() {
             return
         }
 
+        // La burbuja sale ya durante la cuenta atrás, para poder colocarse antes de que empiece.
+        if (faceCamEnabled) showFaceCam()
+        RecorderState.faceCam(faceCamAllowed, faceCam != null)
+
         if (settings.countdown) {
             startCountdown()
         } else {
             beginRecording()
         }
+    }
+
+    private fun showFaceCam() {
+        val bubble = FaceCamOverlay(this) {
+            faceCam = null
+            RecorderState.faceCam(faceCamAllowed, false)
+            updateNotification()
+            toast(R.string.toast_camera_unavailable)
+        }
+        // La burbuja es opcional: si algo falla se graba sin ella, nunca se pierde la grabación.
+        val shown = try {
+            bubble.show()
+        } catch (e: Exception) {
+            Log.w(TAG, "Burbuja de cámara no disponible", e)
+            false
+        }
+        if (shown) {
+            faceCam = bubble
+        } else {
+            toast(R.string.toast_camera_unavailable)
+        }
+    }
+
+    /** Enciende o apaga la cara desde la notificación o la burbuja de control; se recuerda para la próxima. */
+    private fun toggleFaceCam() {
+        if (RecorderState.phase == Phase.IDLE || !faceCamAllowed) return
+        val current = faceCam
+        if (current != null) {
+            current.hide()
+            faceCam = null
+            settings.faceCam = false
+        } else {
+            settings.faceCam = true
+            showFaceCam()
+        }
+        RecorderState.faceCam(faceCamAllowed, faceCam != null)
+        updateNotification()
+    }
+
+    /** Vuelve a mostrar la burbuja de control oculta durante la grabación (saldrá en el vídeo). */
+    private fun showControlBubble() {
+        if (RecorderState.phase == Phase.IDLE) return
+        RecorderState.revealBubble()
+        BubbleService.refresh(this)
+        updateNotification()
     }
 
     /**
@@ -243,61 +331,108 @@ class RecorderService : Service() {
 
     private fun stopRecording() {
         if (RecorderState.phase == Phase.IDLE) {
-            stopSelf()
+            // Si se está guardando, el propio guardado para el servicio al terminar.
+            if (!RecorderState.saving) stopSelf()
             return
         }
-        finishRecording()
-        stopForeground(STOP_FOREGROUND_REMOVE)
-        stopSelf()
+        finishRecording {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+        }
     }
 
-    /** Libera todo y deja el archivo finalizado en MediaStore (o lo borra si quedó vacío). */
-    private fun finishRecording() {
+    /**
+     * Libera todo y deja el archivo finalizado en MediaStore (o lo borra si quedó vacío).
+     * Cerrar el MP4 espera a los hilos del codificador y escribe en disco: va en otro hilo para no
+     * bloquear la app (ANR). [then] se llama en el hilo principal al terminar.
+     */
+    private fun finishRecording(then: () -> Unit): Thread {
         handler.removeCallbacksAndMessages(countdownToken)
         overlay?.hide()
         overlay = null
+        faceCam?.hide()
+        faceCam = null
 
         val hadRecording = RecorderState.phase == Phase.RECORDING || RecorderState.phase == Phase.PAUSED
-        // El codificador se cierra siempre (también si falló al arrancar); solo cuenta si hubo grabación.
-        val saved = encoder?.stop() == true && hadRecording
+        val enc = encoder
         encoder = null
-
+        // Primero se deja de pintar en la superficie del codificador.
         virtualDisplay?.release()
         virtualDisplay = null
-
-        // Se desregistra antes de parar para no reentrar en onStop().
-        projectionCallback?.let { projection?.unregisterCallback(it) }
-        projectionCallback = null
-        projection?.stop()
+        val p = projection
         projection = null
-
-        outputFd?.let { runCatching { it.close() } }
+        // Se desregistra antes de parar para no reentrar en onStop().
+        projectionCallback?.let { p?.unregisterCallback(it) }
+        projectionCallback = null
+        val fd = outputFd
         outputFd = null
-
         val uri = outputUri
         outputUri = null
-        if (uri != null) {
-            if (saved) {
-                val done = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
-                contentResolver.update(uri, done, null, null)
-                RecorderState.lastSaved = uri
-                notifySaved(uri)
-            } else {
-                runCatching { contentResolver.delete(uri, null, null) }
-                if (hadRecording) toast(R.string.notif_nothing_captured)
-            }
-        }
 
+        RecorderState.saving(true)
         RecorderState.idle()
         refreshTile()
+
+        return Thread({
+            // El codificador se cierra siempre (también si falló al arrancar); solo cuenta si hubo grabación.
+            val saved = try {
+                enc?.stop() == true && hadRecording
+            } catch (e: Exception) {
+                Log.e(TAG, "No se pudo cerrar el MP4", e)
+                false
+            }
+            runCatching { p?.stop() }
+            fd?.let { runCatching { it.close() } }
+            if (uri != null) publish(uri, saved, hadRecording)
+            handler.post {
+                RecorderState.saving(false)
+                refreshTile()
+                then()
+            }
+        }, "cc-finish").also { it.start() }
+    }
+
+    /** Hace visible el archivo terminado o borra el que no sirve. Fuera del hilo principal. */
+    private fun publish(uri: Uri, saved: Boolean, hadRecording: Boolean) {
+        if (!saved) {
+            runCatching { applicationContext.contentResolver.delete(uri, null, null) }
+            if (hadRecording) toast(R.string.notif_nothing_captured)
+            return
+        }
+        if (markFinished(uri)) {
+            RecorderState.lastSaved = uri
+            notifySaved(uri)
+        } else {
+            toast(R.string.toast_save_failed)
+        }
+    }
+
+    /**
+     * Quita la marca "pendiente". Algunos móviles (Galaxy con Android 14) lanzan SecurityException con la
+     * URI de Descargas aunque el archivo lo haya creado esta app: se reintenta con la del mismo archivo como
+     * vídeo. Nunca se borra el archivo por esto.
+     */
+    private fun markFinished(uri: Uri): Boolean {
+        val resolver = applicationContext.contentResolver
+        val done = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+        val asVideo = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, ContentUris.parseId(uri))
+        for (target in listOf(uri, asVideo).distinct()) {
+            try {
+                if (resolver.update(target, done, null, null) > 0) return true
+            } catch (e: Exception) {
+                Log.w(TAG, "No se pudo terminar $target", e)
+            }
+        }
+        return false
     }
 
     private fun fail() {
         toast(R.string.toast_error)
         // finishRecording borra el archivo a medio crear si lo hubiera.
-        finishRecording()
-        stopForeground(STOP_FOREGROUND_REMOVE)
-        stopSelf()
+        finishRecording {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+        }
     }
 
     // ---------------------------------------------------------- notificaciones
@@ -363,6 +498,7 @@ class RecorderService : Service() {
                 b.setWhen(System.currentTimeMillis() - RecorderState.elapsedMs())
                 b.addAction(action(R.string.btn_pause, ACTION_TOGGLE_PAUSE, 2))
                 b.addAction(action(R.string.btn_stop, ACTION_STOP, 1))
+                extraAction()?.let { b.addAction(it) }
             }
             Phase.PAUSED -> {
                 b.setContentTitle(getString(R.string.notif_paused_title))
@@ -370,40 +506,58 @@ class RecorderService : Service() {
                 b.setShowWhen(false)
                 b.addAction(action(R.string.btn_resume, ACTION_TOGGLE_PAUSE, 2))
                 b.addAction(action(R.string.btn_stop, ACTION_STOP, 1))
+                extraAction()?.let { b.addAction(it) }
             }
             Phase.IDLE -> b.setContentTitle(getString(R.string.app_name))
         }
         return b.build()
     }
 
+    /**
+     * Tercer botón (Android enseña tres): recuperar la burbuja de control si está oculta; si no,
+     * encender o apagar la cara. Con la burbuja visible, la cara también se controla desde ella.
+     */
+    private fun extraAction(): Notification.Action? = when {
+        settings.controlBubble && settings.hideBubble && !RecorderState.bubbleRevealed &&
+            android.provider.Settings.canDrawOverlays(this) ->
+            action(R.string.notif_show_bubble, ACTION_SHOW_BUBBLE, 4)
+        faceCamAllowed ->
+            action(if (faceCam != null) R.string.notif_camera_hide else R.string.notif_camera_show,
+                ACTION_TOGGLE_FACECAM, 5)
+        else -> null
+    }
+
     private fun notifySaved(uri: Uri) {
+        val app = applicationContext
         // Duración y tamaño del archivo ya terminado, para que se vea al momento que se ha guardado.
-        val info = Recordings.find(this, uri)?.infoLabel(this)
+        val info = Recordings.find(app, uri)?.infoLabel(app)
         if (info != null) {
             handler.post {
                 Toast.makeText(
-                    applicationContext, getString(R.string.notif_saved_title) + ": " + info, Toast.LENGTH_LONG
+                    app, app.getString(R.string.notif_saved_title) + ": " + info, Toast.LENGTH_LONG
                 ).show()
             }
         }
         val pi = PendingIntent.getActivity(
-            this, 3, PlayerActivity.intent(this, uri),
+            app, 3, PlayerActivity.intent(app, uri),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val n = Notification.Builder(this, CH_SAVED)
+        val n = Notification.Builder(app, CH_SAVED)
             .setSmallIcon(R.drawable.ic_stat_record)
-            .setColor(getColor(R.color.accent))
-            .setContentTitle(getString(R.string.notif_saved_title))
-            .setContentText(getString(R.string.notif_saved_text))
+            .setColor(app.getColor(R.color.accent))
+            .setContentTitle(app.getString(R.string.notif_saved_title))
+            .setContentText(app.getString(R.string.notif_saved_text))
             .setSubText(info)
             .setContentIntent(pi)
             .setAutoCancel(true)
             .build()
-        getSystemService(NotificationManager::class.java).notify(NOTIF_SAVED_ID, n)
+        app.getSystemService(NotificationManager::class.java).notify(NOTIF_SAVED_ID, n)
     }
 
     private fun refreshTile() {
-        TileService.requestListeningState(this, ComponentName(this, RecordingTileService::class.java))
+        TileService.requestListeningState(
+            applicationContext, ComponentName(applicationContext, RecordingTileService::class.java)
+        )
     }
 
     private fun toast(res: Int) {
@@ -416,6 +570,8 @@ class RecorderService : Service() {
         const val ACTION_START = "com.capturecam.recorder.START"
         const val ACTION_STOP = "com.capturecam.recorder.STOP"
         const val ACTION_TOGGLE_PAUSE = "com.capturecam.recorder.TOGGLE_PAUSE"
+        const val ACTION_TOGGLE_FACECAM = "com.capturecam.recorder.TOGGLE_FACECAM"
+        const val ACTION_SHOW_BUBBLE = "com.capturecam.recorder.SHOW_BUBBLE"
         private const val EXTRA_RESULT_CODE = "result_code"
         private const val EXTRA_DATA = "data"
 
@@ -425,6 +581,7 @@ class RecorderService : Service() {
         private const val NOTIF_SAVED_ID = 2
         private const val COUNTDOWN_SECONDS = 3
         private const val OVERLAY_GONE_DELAY_MS = 300L
+        private const val DESTROY_JOIN_MS = 3_000L
 
         /** Arranca el servicio con el resultado del diálogo de consentimiento de captura. */
         fun start(context: Context, resultCode: Int, data: Intent) {

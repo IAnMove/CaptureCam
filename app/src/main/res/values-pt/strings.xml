@@ -117,4 +117,28 @@
 
     <string name="tile_label">Gravar ecrã</string>
     <string name="tile_stop">Parar</string>
+    <string name="setting_face_cam">Bolha da câmara frontal</string>
+    <string name="setting_face_cam_hint">Mostra a sua cara numa bolha redonda sobre o ecrã. Arraste-a para a mover e toque nela para mudar o tamanho. Só aparece no vídeo se gravar o ecrã inteiro.</string>
+    <string name="face_cam_overlay_title">Bolha da câmara</string>
+    <string name="face_cam_overlay_message">Para mostrar a bolha da câmara sobre a aplicação que está a gravar, o CaptureCam precisa da permissão “Apresentar sobre outras aplicações”. Sem ela, a sua cara não aparecerá no vídeo.</string>
+    <string name="toast_camera_denied">Sem permissão da câmara: a gravação fica sem a bolha</string>
+    <string name="toast_camera_unavailable">A câmara frontal não está disponível: a gravação fica sem a bolha</string>
+    <string name="setting_capture_mode">O que gravar</string>
+    <string-array name="capture_mode_labels">
+        <item>Ecrã inteiro</item>
+        <item>Uma aplicação</item>
+    </string-array>
+    <string name="setting_control_bubble">Botão flutuante</string>
+    <string name="setting_control_bubble_hint">Um botão sobre as outras aplicações para iniciar, pausar e parar a gravação sem abrir o CaptureCam. Toque nele para ver os controlos; arraste-o para o mover.</string>
+    <string name="setting_hide_bubble">Ocultá-lo durante a gravação</string>
+    <string name="setting_hide_bubble_hint">Para não aparecer no vídeo. Pode recuperá-lo a partir da notificação da gravação.</string>
+    <string name="bubble_overlay_title">Botão flutuante</string>
+    <string name="bubble_overlay_message">Para mostrar o botão flutuante sobre outras aplicações, o CaptureCam precisa da permissão “Apresentar sobre outras aplicações”.</string>
+    <string name="btn_close_bubble">Fechar o botão flutuante</string>
+    <string name="notif_show_bubble">Mostrar botão</string>
+    <string name="notif_camera_show">Mostrar câmara</string>
+    <string name="notif_camera_hide">Ocultar câmara</string>
+    <string name="toast_start_failed">O Android não deixou iniciar a gravação. Abra o CaptureCam e tente novamente.</string>
+    <string name="toast_open_failed">Não foi possível abrir a gravação</string>
+    <string name="toast_save_failed">O Android não deixou o CaptureCam terminar de guardar a gravação</string>
 </resources>

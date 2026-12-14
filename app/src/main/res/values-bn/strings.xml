@@ -117,4 +117,28 @@
 
     <string name="tile_label">স্ক্রিন রেকর্ড</string>
     <string name="tile_stop">থামুন</string>
+    <string name="setting_face_cam">সামনের ক্যামেরার বাবল</string>
+    <string name="setting_face_cam_hint">স্ক্রিনের উপর একটি গোল বাবলে আপনার মুখ দেখায়। সরাতে টেনে আনুন, আকার বদলাতে ট্যাপ করুন। শুধু পুরো স্ক্রিন রেকর্ড করলেই এটি ভিডিওতে দেখা যায়।</string>
+    <string name="face_cam_overlay_title">ক্যামেরা বাবল</string>
+    <string name="face_cam_overlay_message">যে অ্যাপ রেকর্ড করছেন তার উপর ক্যামেরা বাবল দেখাতে CaptureCam-এর “অন্যান্য অ্যাপের উপরে প্রদর্শন” অনুমতি লাগে। এটি না থাকলে ভিডিওতে আপনার মুখ দেখা যাবে না।</string>
+    <string name="toast_camera_denied">ক্যামেরার অনুমতি নেই: ক্যামেরা বাবল ছাড়া রেকর্ড হবে</string>
+    <string name="toast_camera_unavailable">সামনের ক্যামেরা পাওয়া যাচ্ছে না: ক্যামেরা বাবল ছাড়া রেকর্ড হবে</string>
+    <string name="setting_capture_mode">কী রেকর্ড করবেন</string>
+    <string-array name="capture_mode_labels">
+        <item>পুরো স্ক্রিন</item>
+        <item>একটি অ্যাপ</item>
+    </string-array>
+    <string name="setting_control_bubble">ভাসমান বোতাম</string>
+    <string name="setting_control_bubble_hint">অন্য অ্যাপের উপরে একটি বোতাম, যাতে CaptureCam না খুলেই রেকর্ডিং শুরু, বিরতি ও বন্ধ করা যায়। নিয়ন্ত্রণ দেখতে ট্যাপ করুন; সরাতে টেনে আনুন।</string>
+    <string name="setting_hide_bubble">রেকর্ডিংয়ের সময় লুকান</string>
+    <string name="setting_hide_bubble_hint">যাতে এটি ভিডিওতে না আসে। রেকর্ডিংয়ের বিজ্ঞপ্তি থেকে এটি ফিরিয়ে আনতে পারেন।</string>
+    <string name="bubble_overlay_title">ভাসমান বোতাম</string>
+    <string name="bubble_overlay_message">অন্য অ্যাপের উপরে ভাসমান বোতাম দেখাতে CaptureCam-এর “অন্যান্য অ্যাপের উপরে প্রদর্শন” অনুমতি লাগে।</string>
+    <string name="btn_close_bubble">ভাসমান বোতাম বন্ধ করুন</string>
+    <string name="notif_show_bubble">বোতাম দেখান</string>
+    <string name="notif_camera_show">ক্যামেরা দেখান</string>
+    <string name="notif_camera_hide">ক্যামেরা লুকান</string>
+    <string name="toast_start_failed">Android রেকর্ডিং শুরু করতে দেয়নি। CaptureCam খুলে আবার চেষ্টা করুন।</string>
+    <string name="toast_open_failed">রেকর্ডিং খোলা যায়নি</string>
+    <string name="toast_save_failed">Android CaptureCam-কে রেকর্ডিং সংরক্ষণ শেষ করতে দেয়নি</string>
 </resources>

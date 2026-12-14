@@ -116,4 +116,28 @@
 
     <string name="tile_label">Bildschirmaufnahme</string>
     <string name="tile_stop">Stopp</string>
+    <string name="setting_face_cam">Frontkamera-Blase</string>
+    <string name="setting_face_cam_hint">Zeigt dein Gesicht in einer runden Blase über dem Bildschirm. Zum Verschieben ziehen, zum Ändern der Größe antippen. Sie erscheint nur im Video, wenn du den ganzen Bildschirm aufnimmst.</string>
+    <string name="face_cam_overlay_title">Kamerablase</string>
+    <string name="face_cam_overlay_message">Damit die Kamerablase über der App erscheint, die du aufnimmst, braucht CaptureCam die Berechtigung „Über anderen Apps einblenden“. Ohne sie ist dein Gesicht nicht im Video zu sehen.</string>
+    <string name="toast_camera_denied">Keine Kameraberechtigung: Aufnahme ohne Kamerablase</string>
+    <string name="toast_camera_unavailable">Die Frontkamera ist nicht verfügbar: Aufnahme ohne Kamerablase</string>
+    <string name="setting_capture_mode">Was aufnehmen</string>
+    <string-array name="capture_mode_labels">
+        <item>Ganzer Bildschirm</item>
+        <item>Eine App</item>
+    </string-array>
+    <string name="setting_control_bubble">Schwebende Taste</string>
+    <string name="setting_control_bubble_hint">Eine Taste über anderen Apps, um die Aufnahme zu starten, zu pausieren und zu beenden, ohne CaptureCam zu öffnen. Antippen zeigt die Steuerung, Ziehen verschiebt sie.</string>
+    <string name="setting_hide_bubble">Während der Aufnahme ausblenden</string>
+    <string name="setting_hide_bubble_hint">Damit sie nicht im Video erscheint. Über die Aufnahme-Benachrichtigung kannst du sie zurückholen.</string>
+    <string name="bubble_overlay_title">Schwebende Taste</string>
+    <string name="bubble_overlay_message">Damit die schwebende Taste über anderen Apps erscheint, braucht CaptureCam die Berechtigung „Über anderen Apps einblenden“.</string>
+    <string name="btn_close_bubble">Schwebende Taste schließen</string>
+    <string name="notif_show_bubble">Taste zeigen</string>
+    <string name="notif_camera_show">Kamera zeigen</string>
+    <string name="notif_camera_hide">Kamera ausblenden</string>
+    <string name="toast_start_failed">Android hat den Start der Aufnahme nicht erlaubt. Öffne CaptureCam und versuche es erneut.</string>
+    <string name="toast_open_failed">Die Aufnahme konnte nicht geöffnet werden</string>
+    <string name="toast_save_failed">Android hat CaptureCam das Speichern der Aufnahme nicht abschließen lassen</string>
 </resources>

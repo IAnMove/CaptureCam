@@ -116,4 +116,28 @@
 
     <string name="tile_label">Ekranı kaydet</string>
     <string name="tile_stop">Durdur</string>
+    <string name="setting_face_cam">Ön kamera balonu</string>
+    <string name="setting_face_cam_hint">Yüzünüzü ekranın üzerinde yuvarlak bir balonda gösterir. Taşımak için sürükleyin, boyutunu değiştirmek için dokunun. Yalnızca tüm ekranı kaydettiğinizde videoda görünür.</string>
+    <string name="face_cam_overlay_title">Kamera balonu</string>
+    <string name="face_cam_overlay_message">Kamera balonunu kaydettiğiniz uygulamanın üzerinde göstermek için CaptureCam\'in “Diğer uygulamaların üzerinde göster” iznine ihtiyacı var. İzin olmadan yüzünüz videoda görünmez.</string>
+    <string name="toast_camera_denied">Kamera izni yok: kamera balonu olmadan kaydedilecek</string>
+    <string name="toast_camera_unavailable">Ön kamera kullanılamıyor: kamera balonu olmadan kaydedilecek</string>
+    <string name="setting_capture_mode">Ne kaydedilsin</string>
+    <string-array name="capture_mode_labels">
+        <item>Tüm ekran</item>
+        <item>Tek uygulama</item>
+    </string-array>
+    <string name="setting_control_bubble">Kayan düğme</string>
+    <string name="setting_control_bubble_hint">CaptureCam\'i açmadan kaydı başlatmak, duraklatmak ve durdurmak için diğer uygulamaların üzerinde bir düğme. Kontroller için dokunun; taşımak için sürükleyin.</string>
+    <string name="setting_hide_bubble">Kayıt sırasında gizle</string>
+    <string name="setting_hide_bubble_hint">Videoda görünmemesi için. Kayıt bildiriminden geri getirebilirsiniz.</string>
+    <string name="bubble_overlay_title">Kayan düğme</string>
+    <string name="bubble_overlay_message">Kayan düğmeyi diğer uygulamaların üzerinde göstermek için CaptureCam\'in “Diğer uygulamaların üzerinde göster” iznine ihtiyacı var.</string>
+    <string name="btn_close_bubble">Kayan düğmeyi kapat</string>
+    <string name="notif_show_bubble">Düğmeyi göster</string>
+    <string name="notif_camera_show">Kamerayı göster</string>
+    <string name="notif_camera_hide">Kamerayı gizle</string>
+    <string name="toast_start_failed">Android kaydın başlamasına izin vermedi. CaptureCam\'i açıp tekrar deneyin.</string>
+    <string name="toast_open_failed">Kayıt açılamadı</string>
+    <string name="toast_save_failed">Android, CaptureCam\'in kaydı kaydetmeyi bitirmesine izin vermedi</string>
 </resources>

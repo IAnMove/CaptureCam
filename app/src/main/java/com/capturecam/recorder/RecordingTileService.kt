@@ -19,15 +19,19 @@ class RecordingTileService : TileService() {
             RecorderService.send(this, RecorderService.ACTION_STOP)
             return
         }
-        val intent = Intent(this, CaptureActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        if (Build.VERSION.SDK_INT >= 34) {
-            // Con targetSdk 34+ la variante con Intent lanza una excepción.
-            startActivityAndCollapse(
-                PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE)
-            )
-        } else {
-            @Suppress("DEPRECATION") startActivityAndCollapse(intent)
+        // Ya hay una captura abriéndose o la anterior se está guardando: no se abre otra.
+        val intent = CaptureActivity.prepareLaunch(this) ?: return
+        try {
+            if (Build.VERSION.SDK_INT >= 34) {
+                // Con targetSdk 34+ la variante con Intent lanza una excepción.
+                startActivityAndCollapse(
+                    PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+                )
+            } else {
+                @Suppress("DEPRECATION") startActivityAndCollapse(intent)
+            }
+        } catch (_: Exception) {
+            CaptureActivity.clearLaunchGuard()
         }
     }
 

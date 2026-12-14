@@ -116,4 +116,28 @@
 
     <string name="tile_label">Enregistrer l\'écran</string>
     <string name="tile_stop">Arrêter</string>
+    <string name="setting_face_cam">Bulle caméra frontale</string>
+    <string name="setting_face_cam_hint">Affiche votre visage dans une bulle ronde par-dessus l\'écran. Faites-la glisser pour la déplacer et touchez-la pour changer sa taille. Elle n\'apparaît dans la vidéo que si vous enregistrez tout l\'écran.</string>
+    <string name="face_cam_overlay_title">Bulle caméra</string>
+    <string name="face_cam_overlay_message">Pour afficher la bulle caméra par-dessus l\'appli que vous enregistrez, CaptureCam a besoin de l\'autorisation « Afficher par-dessus d\'autres applis ». Sans elle, votre visage n\'apparaîtra pas dans la vidéo.</string>
+    <string name="toast_camera_denied">Caméra non autorisée : enregistrement sans la bulle caméra</string>
+    <string name="toast_camera_unavailable">Caméra frontale indisponible : enregistrement sans la bulle caméra</string>
+    <string name="setting_capture_mode">Zone à enregistrer</string>
+    <string-array name="capture_mode_labels">
+        <item>Tout l\'écran</item>
+        <item>Une appli</item>
+    </string-array>
+    <string name="setting_control_bubble">Bouton flottant</string>
+    <string name="setting_control_bubble_hint">Un bouton par-dessus les autres applis pour lancer, mettre en pause et arrêter l\'enregistrement sans ouvrir CaptureCam. Touchez-le pour voir les commandes ; faites-le glisser pour le déplacer.</string>
+    <string name="setting_hide_bubble">Le masquer pendant l\'enregistrement</string>
+    <string name="setting_hide_bubble_hint">Pour qu\'il n\'apparaisse pas dans la vidéo. Vous pouvez le faire revenir depuis la notification d\'enregistrement.</string>
+    <string name="bubble_overlay_title">Bouton flottant</string>
+    <string name="bubble_overlay_message">Pour afficher le bouton flottant par-dessus les autres applis, CaptureCam a besoin de l\'autorisation « Afficher par-dessus d\'autres applis ».</string>
+    <string name="btn_close_bubble">Fermer le bouton flottant</string>
+    <string name="notif_show_bubble">Afficher le bouton</string>
+    <string name="notif_camera_show">Afficher la caméra</string>
+    <string name="notif_camera_hide">Masquer la caméra</string>
+    <string name="toast_start_failed">Android n\'a pas permis de lancer l\'enregistrement. Ouvrez CaptureCam et réessayez.</string>
+    <string name="toast_open_failed">Impossible d\'ouvrir l\'enregistrement</string>
+    <string name="toast_save_failed">Android n\'a pas laissé CaptureCam finir d\'enregistrer le fichier</string>
 </resources>

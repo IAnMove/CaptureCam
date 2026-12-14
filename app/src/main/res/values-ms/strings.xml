@@ -117,4 +117,28 @@
 
     <string name="tile_label">Rakam skrin</string>
     <string name="tile_stop">Berhenti</string>
+    <string name="setting_face_cam">Gelembung kamera hadapan</string>
+    <string name="setting_face_cam_hint">Menunjukkan wajah anda dalam gelembung bulat di atas skrin. Seret untuk mengalihkannya dan ketik untuk menukar saiznya. Ia hanya muncul dalam video jika anda merakam seluruh skrin.</string>
+    <string name="face_cam_overlay_title">Gelembung kamera</string>
+    <string name="face_cam_overlay_message">Untuk menunjukkan gelembung kamera di atas aplikasi yang dirakam, CaptureCam memerlukan kebenaran “Paparkan di atas apl lain”. Tanpa kebenaran ini, wajah anda tidak akan muncul dalam video.</string>
+    <string name="toast_camera_denied">Tiada kebenaran kamera: rakaman tanpa gelembung kamera</string>
+    <string name="toast_camera_unavailable">Kamera hadapan tidak tersedia: rakaman tanpa gelembung kamera</string>
+    <string name="setting_capture_mode">Apa yang dirakam</string>
+    <string-array name="capture_mode_labels">
+        <item>Seluruh skrin</item>
+        <item>Satu aplikasi</item>
+    </string-array>
+    <string name="setting_control_bubble">Butang terapung</string>
+    <string name="setting_control_bubble_hint">Butang di atas aplikasi lain untuk memulakan, menjeda dan menghentikan rakaman tanpa membuka CaptureCam. Ketik untuk melihat kawalan; seret untuk mengalihkannya.</string>
+    <string name="setting_hide_bubble">Sembunyikan semasa merakam</string>
+    <string name="setting_hide_bubble_hint">Supaya ia tidak muncul dalam video. Anda boleh memaparkannya semula daripada pemberitahuan rakaman.</string>
+    <string name="bubble_overlay_title">Butang terapung</string>
+    <string name="bubble_overlay_message">Untuk menunjukkan butang terapung di atas aplikasi lain, CaptureCam memerlukan kebenaran “Paparkan di atas apl lain”.</string>
+    <string name="btn_close_bubble">Tutup butang terapung</string>
+    <string name="notif_show_bubble">Tunjukkan butang</string>
+    <string name="notif_camera_show">Tunjukkan kamera</string>
+    <string name="notif_camera_hide">Sembunyikan kamera</string>
+    <string name="toast_start_failed">Android tidak membenarkan rakaman bermula. Buka CaptureCam dan cuba lagi.</string>
+    <string name="toast_open_failed">Rakaman tidak dapat dibuka</string>
+    <string name="toast_save_failed">Android tidak membenarkan CaptureCam selesai menyimpan rakaman</string>
 </resources>
