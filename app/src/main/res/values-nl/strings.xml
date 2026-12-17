@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">De frontcamera is niet beschikbaar: opname zonder camerabubbel</string>
     <string name="setting_capture_mode">Wat opnemen</string>
     <string-array name="capture_mode_labels">
-        <item>Hele scherm</item>
-        <item>Eén app</item>
+        <item>Vragen (app of scherm)</item>
+        <item>Alleen hele scherm</item>
     </string-array>
+    <string name="capture_mode_banner">Opname: %s · Wijzigen</string>
     <string name="setting_control_bubble">Zwevende knop</string>
     <string name="setting_control_bubble_hint">Een knop boven andere apps om de opname te starten, pauzeren en stoppen zonder CaptureCam te openen. Tik erop voor de bediening; sleep om hem te verplaatsen.</string>
     <string name="setting_hide_bubble">Verbergen tijdens opname</string>

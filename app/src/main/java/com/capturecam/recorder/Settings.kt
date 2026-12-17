@@ -58,9 +58,9 @@ class Settings(context: Context) {
         get() = prefs.getInt("face_cam_size", 1)
         set(v) = prefs.edit().putInt("face_cam_size", v).apply()
 
-    /** Qué graba el diálogo de Android 14+: [CAPTURE_FULL_SCREEN] o [CAPTURE_SINGLE_APP]. Se recuerda. */
+    /** Qué graba el diálogo de Android 14+: [CAPTURE_ASK] (por defecto) o [CAPTURE_FULL_SCREEN]. Se recuerda. */
     var captureMode: Int
-        get() = prefs.getInt("capture_mode", CAPTURE_FULL_SCREEN)
+        get() = prefs.getInt("capture_mode", CAPTURE_ASK)
         set(v) = prefs.edit().putInt("capture_mode", v).apply()
 
     /** Botón flotante para grabar, pausar y parar sin abrir la app. */
@@ -68,9 +68,9 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("control_bubble", false)
         set(v) = prefs.edit().putBoolean("control_bubble", v).apply()
 
-    /** Ocultar ese botón mientras se graba, para que no salga en el vídeo. Activado por defecto. */
+    /** Ocultar ese botón mientras se graba, para que no salga en el vídeo. Desactivado por defecto (sale semitransparente). */
     var hideBubble: Boolean
-        get() = prefs.getBoolean("hide_bubble", true)
+        get() = prefs.getBoolean("hide_bubble", false)
         set(v) = prefs.edit().putBoolean("hide_bubble", v).apply()
 
     var bubbleX: Float
@@ -92,8 +92,8 @@ class Settings(context: Context) {
         set(v) = prefs.edit().putInt("storage", v).apply()
 
     companion object {
-        const val CAPTURE_FULL_SCREEN = 0
-        const val CAPTURE_SINGLE_APP = 1
+        const val CAPTURE_ASK = 0
+        const val CAPTURE_FULL_SCREEN = 1
 
         /** Lado corto objetivo por posición del spinner; 0 = resolución original. */
         private val SHORT_SIDE = intArrayOf(0, 1080, 720, 480)

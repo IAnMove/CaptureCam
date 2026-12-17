@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">Die Frontkamera ist nicht verfügbar: Aufnahme ohne Kamerablase</string>
     <string name="setting_capture_mode">Was aufnehmen</string>
     <string-array name="capture_mode_labels">
-        <item>Ganzer Bildschirm</item>
-        <item>Eine App</item>
+        <item>Fragen (App oder Bildschirm)</item>
+        <item>Nur ganzer Bildschirm</item>
     </string-array>
+    <string name="capture_mode_banner">Aufnahme: %s · Ändern</string>
     <string name="setting_control_bubble">Schwebende Taste</string>
     <string name="setting_control_bubble_hint">Eine Taste über anderen Apps, um die Aufnahme zu starten, zu pausieren und zu beenden, ohne CaptureCam zu öffnen. Antippen zeigt die Steuerung, Ziehen verschiebt sie.</string>
     <string name="setting_hide_bubble">Während der Aufnahme ausblenden</string>

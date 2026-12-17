@@ -72,6 +72,23 @@
             android:textColor="@color/on_surface_variant"
             android:textSize="16sp" />
 
+        <!-- En Android 14+, enseña el modo recordado justo bajo «Listo para grabar» y deja cambiarlo con un toque. -->
+        <TextView
+            android:id="@+id/tvCaptureMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_button_secondary"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
         <Button
             android:id="@+id/btnPause"
             android:layout_width="wrap_content"

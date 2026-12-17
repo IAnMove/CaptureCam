@@ -125,9 +125,10 @@
     <string name="toast_camera_unavailable">A câmara frontal não está disponível: a gravação fica sem a bolha</string>
     <string name="setting_capture_mode">O que gravar</string>
     <string-array name="capture_mode_labels">
-        <item>Ecrã inteiro</item>
-        <item>Uma aplicação</item>
+        <item>Perguntar (app ou ecrã)</item>
+        <item>Apenas ecrã inteiro</item>
     </string-array>
+    <string name="capture_mode_banner">Gravação: %s · Alterar</string>
     <string name="setting_control_bubble">Botão flutuante</string>
     <string name="setting_control_bubble_hint">Um botão sobre as outras aplicações para iniciar, pausar e parar a gravação sem abrir o CaptureCam. Toque nele para ver os controlos; arraste-o para o mover.</string>
     <string name="setting_hide_bubble">Ocultá-lo durante a gravação</string>

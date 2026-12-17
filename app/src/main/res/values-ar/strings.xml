@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">الكاميرا الأمامية غير متاحة: سيتم التسجيل بدون فقاعة الكاميرا</string>
     <string name="setting_capture_mode">ما الذي تريد تسجيله</string>
     <string-array name="capture_mode_labels">
-        <item>الشاشة بالكامل</item>
-        <item>تطبيق واحد</item>
+        <item>السؤال (تطبيق أو شاشة)</item>
+        <item>الشاشة بالكامل فقط</item>
     </string-array>
+    <string name="capture_mode_banner">التسجيل: %s · تغيير</string>
     <string name="setting_control_bubble">زر عائم</string>
     <string name="setting_control_bubble_hint">زر فوق التطبيقات الأخرى لبدء التسجيل وإيقافه مؤقتًا وإنهائه دون فتح CaptureCam. انقر عليه لعرض عناصر التحكم واسحبه لتحريكه.</string>
     <string name="setting_hide_bubble">إخفاؤه أثناء التسجيل</string>

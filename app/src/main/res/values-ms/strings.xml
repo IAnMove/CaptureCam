@@ -125,9 +125,10 @@
     <string name="toast_camera_unavailable">Kamera hadapan tidak tersedia: rakaman tanpa gelembung kamera</string>
     <string name="setting_capture_mode">Apa yang dirakam</string>
     <string-array name="capture_mode_labels">
-        <item>Seluruh skrin</item>
-        <item>Satu aplikasi</item>
+        <item>Tanya (apl atau skrin)</item>
+        <item>Seluruh skrin sahaja</item>
     </string-array>
+    <string name="capture_mode_banner">Rakaman: %s · Tukar</string>
     <string name="setting_control_bubble">Butang terapung</string>
     <string name="setting_control_bubble_hint">Butang di atas aplikasi lain untuk memulakan, menjeda dan menghentikan rakaman tanpa membuka CaptureCam. Ketik untuk melihat kawalan; seret untuk mengalihkannya.</string>
     <string name="setting_hide_bubble">Sembunyikan semasa merakam</string>

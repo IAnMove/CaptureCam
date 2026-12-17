@@ -29,12 +29,14 @@ class MainActivity : Activity() {
     private lateinit var btnPause: Button
     private lateinit var tvTimer: TextView
     private lateinit var tvState: TextView
+    private lateinit var tvCaptureMode: TextView
     private lateinit var tvSummary: TextView
     private lateinit var tvSavedIn: TextView
     private lateinit var tvEmpty: TextView
     private lateinit var btnAll: View
     private lateinit var recentGrid: LinearLayout
     private lateinit var settingsViews: List<View>
+    private lateinit var spCaptureMode: Spinner
     private lateinit var swFaceCam: Switch
     private lateinit var swControlBubble: Switch
     private lateinit var swHideBubble: Switch
@@ -70,6 +72,7 @@ class MainActivity : Activity() {
         btnPause = findViewById(R.id.btnPause)
         tvTimer = findViewById(R.id.tvTimer)
         tvState = findViewById(R.id.tvState)
+        tvCaptureMode = findViewById(R.id.tvCaptureMode)
         tvSummary = findViewById(R.id.tvSummary)
         tvSavedIn = findViewById(R.id.tvSavedIn)
         tvEmpty = findViewById(R.id.tvEmpty)
@@ -132,10 +135,17 @@ class MainActivity : Activity() {
                 }
             }
         }
-        // Qué grabar (pantalla completa o una app): solo Android 14+ ofrece elegir. Se recuerda la elección.
-        val spCaptureMode = bindSpinner(R.id.spCaptureMode, R.array.capture_mode_labels,
-            settings.captureMode) { settings.captureMode = it }
-        if (android.os.Build.VERSION.SDK_INT < 34) findViewById<View>(R.id.rowCaptureMode).visibility = View.GONE
+        // Qué grabar (preguntar app/pantalla o solo pantalla completa): solo Android 14+. Se recuerda la elección.
+        spCaptureMode = bindSpinner(R.id.spCaptureMode, R.array.capture_mode_labels,
+            settings.captureMode) {
+            settings.captureMode = it
+            renderCaptureMode()
+        }
+        if (android.os.Build.VERSION.SDK_INT < 34) {
+            findViewById<View>(R.id.rowCaptureMode).visibility = View.GONE
+        } else {
+            tvCaptureMode.setOnClickListener { chooseCaptureMode() }
+        }
 
         swControlBubble = findViewById<Switch>(R.id.swControlBubble).apply {
             isChecked = settings.controlBubble
@@ -351,9 +361,34 @@ class MainActivity : Activity() {
         btnPause.visibility = if (canPause) View.VISIBLE else View.GONE
         btnPause.setText(if (phase == Phase.PAUSED) R.string.btn_resume else R.string.btn_pause)
 
+        val showCaptureMode = android.os.Build.VERSION.SDK_INT >= 34 && idle
+        tvCaptureMode.visibility = if (showCaptureMode) View.VISIBLE else View.GONE
+        tvCaptureMode.isEnabled = !saving
+        if (showCaptureMode) renderCaptureMode()
+
         settingsViews.forEach { it.isEnabled = idle && !saving }
         syncSwitches()
         renderSummary()
+    }
+
+    /** Muestra bajo «Listo para grabar» el modo recordado en Android 14+ y permite cambiarlo con un toque. */
+    private fun renderCaptureMode() {
+        val labels = resources.getStringArray(R.array.capture_mode_labels)
+        val label = labels.getOrElse(settings.captureMode) { labels[0] }
+        tvCaptureMode.text = getString(R.string.capture_mode_banner, label)
+    }
+
+    private fun chooseCaptureMode() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.setting_capture_mode)
+            .setSingleChoiceItems(R.array.capture_mode_labels, settings.captureMode) { dialog, which ->
+                settings.captureMode = which
+                spCaptureMode.setSelection(which, false)
+                renderCaptureMode()
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
     }
 
     /** Muestra la resolución real con la que se grabará y la carpeta de destino. */

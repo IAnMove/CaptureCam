@@ -140,6 +140,7 @@ private class ControlBubble(private val context: Context, private val settings: 
 
     private var attached = false
     private var expanded = false
+    private var lastPhase = Phase.IDLE
     /** Posición en pantalla del botón principal (la ventana se desplaza si los controles van a su izquierda). */
     private var anchorX = 0
     private var anchorY = 0
@@ -149,7 +150,7 @@ private class ControlBubble(private val context: Context, private val settings: 
         enableDrag()
         collapseOnOutsideTouch()
         // Con TalkBack se activa con un clic normal.
-        main.setOnClickListener { toggle() }
+        main.setOnClickListener { onMainClick() }
         placeFromSettings()
     }
 
@@ -171,18 +172,55 @@ private class ControlBubble(private val context: Context, private val settings: 
         if (attached) runCatching { windowManager.removeViewImmediate(root) }
         attached = false
         expanded = false
+        lastPhase = Phase.IDLE
     }
 
-    /** Cambia el aspecto (y los controles si están abiertos) según el estado de la grabación. */
+    /** Cambia el aspecto (y los controles) según el estado de la grabación. */
     fun update() {
         val phase = RecorderState.phase
-        val idle = phase == Phase.IDLE
-        main.background = circle(if (idle) 0xE6202124.toInt() else context.getColor(R.color.accent))
-        main.setImageResource(if (phase == Phase.PAUSED) R.drawable.ic_pause else R.drawable.ic_record)
-        main.imageTintList = android.content.res.ColorStateList.valueOf(
-            if (idle) context.getColor(R.color.accent) else 0xFFFFFFFF.toInt()
-        )
-        if (expanded) {
+        val justPaused = phase == Phase.PAUSED && lastPhase != Phase.PAUSED
+        val leftPaused = phase != Phase.PAUSED && lastPhase == Phase.PAUSED
+        lastPhase = phase
+
+        val accent = context.getColor(R.color.accent)
+        when (phase) {
+            Phase.IDLE -> {
+                root.alpha = 1f
+                main.background = circle(0xE6202124.toInt())
+                main.setImageResource(R.drawable.ic_record)
+                main.imageTintList = android.content.res.ColorStateList.valueOf(accent)
+                main.contentDescription = context.getString(R.string.setting_control_bubble)
+            }
+            Phase.COUNTDOWN -> {
+                root.alpha = if (expanded) 1f else RECORDING_ALPHA
+                main.background = circle(accent)
+                main.setImageResource(R.drawable.ic_record)
+                main.imageTintList = android.content.res.ColorStateList.valueOf(0xFFFFFFFF.toInt())
+                main.contentDescription = context.getString(R.string.btn_cancel)
+            }
+            Phase.RECORDING -> {
+                // Discreto y semitransparente mientras graba; un toque pausa al instante sin abrir menú en el vídeo.
+                collapse()
+                root.alpha = RECORDING_ALPHA
+                main.background = circle(0xCC202124.toInt())
+                main.setImageResource(R.drawable.ic_pause)
+                main.imageTintList = android.content.res.ColorStateList.valueOf(0xFFFFFFFF.toInt())
+                main.contentDescription = context.getString(R.string.btn_pause)
+            }
+            Phase.PAUSED -> {
+                // En pausa no se graba nada: se ilumina en color vivo y ofrece Play (reanudar) y Parar.
+                root.alpha = 1f
+                main.background = circle(accent)
+                main.setImageResource(R.drawable.ic_pause)
+                main.imageTintList = android.content.res.ColorStateList.valueOf(0xFFFFFFFF.toInt())
+                main.contentDescription = context.getString(R.string.state_paused)
+            }
+        }
+        if (justPaused) {
+            expand()
+        } else if (leftPaused) {
+            collapse()
+        } else if (expanded) {
             expanded = false
             expand()
         }
@@ -190,11 +228,21 @@ private class ControlBubble(private val context: Context, private val settings: 
 
     // --------------------------------------------------------------- controles
 
+    private fun onMainClick() {
+        // Grabando: un toque pausa al instante (al pausar se ilumina y abre Reanudar + Parar).
+        if (RecorderState.phase == Phase.RECORDING) {
+            RecorderService.send(context, RecorderService.ACTION_TOGGLE_PAUSE)
+        } else {
+            toggle()
+        }
+    }
+
     private fun toggle() = if (expanded) collapse() else expand()
 
     private fun expand() {
         clearItems()
-        val items = when (RecorderState.phase) {
+        val phase = RecorderState.phase
+        val items = when (phase) {
             Phase.IDLE -> listOf(
                 item(R.drawable.ic_record, R.string.btn_record, context.getColor(R.color.accent)) {
                     collapse()
@@ -210,9 +258,12 @@ private class ControlBubble(private val context: Context, private val settings: 
                 item(R.drawable.ic_close, R.string.btn_cancel) { send(RecorderService.ACTION_STOP) },
             )
             Phase.RECORDING, Phase.PAUSED -> buildList {
-                val paused = RecorderState.phase == Phase.PAUSED
-                add(item(if (paused) R.drawable.ic_play else R.drawable.ic_pause,
-                    if (paused) R.string.btn_resume else R.string.btn_pause) {
+                val paused = phase == Phase.PAUSED
+                add(item(
+                    icon = if (paused) R.drawable.ic_play else R.drawable.ic_pause,
+                    label = if (paused) R.string.btn_resume else R.string.btn_pause,
+                    bgColor = if (paused) PLAY_GREEN else DARK_BG,
+                ) {
                     send(RecorderService.ACTION_TOGGLE_PAUSE)
                 })
                 add(item(R.drawable.ic_stop, R.string.btn_stop) { send(RecorderService.ACTION_STOP) })
@@ -220,7 +271,7 @@ private class ControlBubble(private val context: Context, private val settings: 
                     val on = RecorderState.faceCamOn
                     add(item(if (on) R.drawable.ic_videocam_off else R.drawable.ic_videocam,
                         if (on) R.string.notif_camera_hide else R.string.notif_camera_show) {
-                        send(RecorderService.ACTION_TOGGLE_FACECAM)
+                        RecorderService.send(context, RecorderService.ACTION_TOGGLE_FACECAM)
                     })
                 }
             }
@@ -231,16 +282,18 @@ private class ControlBubble(private val context: Context, private val settings: 
             val lp = LinearLayout.LayoutParams(itemSize, itemSize).apply {
                 if (onRight) rightMargin = gap else leftMargin = gap
             }
-            // A la izquierda van en espejo: el primero (grabar, pausar) queda junto al botón.
+            // A la izquierda van en espejo: el primero (grabar, reanudar) queda junto al botón.
             if (onRight) root.addView(view, 0, lp) else root.addView(view, lp)
         }
         expanded = true
+        root.alpha = 1f
         root.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
         params.x = if (onRight) anchorX - (root.measuredWidth - mainSize) else anchorX
         params.y = anchorY - (root.measuredHeight - mainSize) / 2
         apply(clamp = false)
         handler.removeCallbacks(collapseLater)
-        handler.postDelayed(collapseLater, AUTO_COLLAPSE_MS)
+        // En pausa los controles se quedan abiertos hasta reanudar, parar o tocar fuera.
+        if (phase != Phase.PAUSED) handler.postDelayed(collapseLater, AUTO_COLLAPSE_MS)
     }
 
     private fun collapse() {
@@ -248,6 +301,9 @@ private class ControlBubble(private val context: Context, private val settings: 
         if (!expanded) return
         expanded = false
         clearItems()
+        if (RecorderState.phase == Phase.COUNTDOWN || RecorderState.phase == Phase.RECORDING) {
+            root.alpha = RECORDING_ALPHA
+        }
         params.x = anchorX
         params.y = anchorY
         apply(clamp = false)
@@ -259,16 +315,21 @@ private class ControlBubble(private val context: Context, private val settings: 
         }
     }
 
-    private fun item(icon: Int, label: Int, tint: Int = 0xFFFFFFFF.toInt(), onClick: () -> Unit) =
-        ImageView(context).apply {
-            setImageResource(icon)
-            imageTintList = android.content.res.ColorStateList.valueOf(tint)
-            scaleType = ImageView.ScaleType.CENTER_INSIDE
-            setPadding(dp(11), dp(11), dp(11), dp(11))
-            background = circle(0xE6202124.toInt())
-            contentDescription = context.getString(label)
-            setOnClickListener { onClick() }
-        }
+    private fun item(
+        icon: Int,
+        label: Int,
+        tint: Int = 0xFFFFFFFF.toInt(),
+        bgColor: Int = DARK_BG,
+        onClick: () -> Unit,
+    ) = ImageView(context).apply {
+        setImageResource(icon)
+        imageTintList = android.content.res.ColorStateList.valueOf(tint)
+        scaleType = ImageView.ScaleType.CENTER_INSIDE
+        setPadding(dp(11), dp(11), dp(11), dp(11))
+        background = circle(bgColor)
+        contentDescription = context.getString(label)
+        setOnClickListener { onClick() }
+    }
 
     private fun send(action: String) {
         collapse()
@@ -363,5 +424,8 @@ private class ControlBubble(private val context: Context, private val settings: 
 
     companion object {
         private const val AUTO_COLLAPSE_MS = 5_000L
+        private const val RECORDING_ALPHA = 0.42f
+        private const val DARK_BG = 0xE6202124.toInt()
+        private const val PLAY_GREEN = 0xFF2E7D32.toInt()
     }
 }

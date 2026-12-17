@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">Caméra frontale indisponible : enregistrement sans la bulle caméra</string>
     <string name="setting_capture_mode">Zone à enregistrer</string>
     <string-array name="capture_mode_labels">
-        <item>Tout l\'écran</item>
-        <item>Une appli</item>
+        <item>Demander (appli ou écran)</item>
+        <item>Écran entier uniquement</item>
     </string-array>
+    <string name="capture_mode_banner">Capture : %s · Changer</string>
     <string name="setting_control_bubble">Bouton flottant</string>
     <string name="setting_control_bubble_hint">Un bouton par-dessus les autres applis pour lancer, mettre en pause et arrêter l\'enregistrement sans ouvrir CaptureCam. Touchez-le pour voir les commandes ; faites-le glisser pour le déplacer.</string>
     <string name="setting_hide_bubble">Le masquer pendant l\'enregistrement</string>

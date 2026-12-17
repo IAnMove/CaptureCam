@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">無法使用前鏡頭，將不含鏡頭泡泡錄製</string>
     <string name="setting_capture_mode">錄製範圍</string>
     <string-array name="capture_mode_labels">
-        <item>整個螢幕</item>
-        <item>單一應用程式</item>
+        <item>每次詢問（應用程式或螢幕）</item>
+        <item>僅整個螢幕</item>
     </string-array>
+    <string name="capture_mode_banner">錄製範圍：%s · 變更</string>
     <string name="setting_control_bubble">浮動按鈕</string>
     <string name="setting_control_bubble_hint">顯示在其他應用程式上方的按鈕，不必開啟 CaptureCam 就能開始、暫停和停止錄製。輕觸可查看控制項，拖曳即可移動。</string>
     <string name="setting_hide_bubble">錄製時隱藏</string>

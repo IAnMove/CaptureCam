@@ -125,9 +125,10 @@
     <string name="toast_camera_unavailable">সামনের ক্যামেরা পাওয়া যাচ্ছে না: ক্যামেরা বাবল ছাড়া রেকর্ড হবে</string>
     <string name="setting_capture_mode">কী রেকর্ড করবেন</string>
     <string-array name="capture_mode_labels">
-        <item>পুরো স্ক্রিন</item>
-        <item>একটি অ্যাপ</item>
+        <item>জিজ্ঞাসা করুন (অ্যাপ বা স্ক্রিন)</item>
+        <item>শুধু পুরো স্ক্রিন</item>
     </string-array>
+    <string name="capture_mode_banner">রেকর্ডিং: %s · পরিবর্তন</string>
     <string name="setting_control_bubble">ভাসমান বোতাম</string>
     <string name="setting_control_bubble_hint">অন্য অ্যাপের উপরে একটি বোতাম, যাতে CaptureCam না খুলেই রেকর্ডিং শুরু, বিরতি ও বন্ধ করা যায়। নিয়ন্ত্রণ দেখতে ট্যাপ করুন; সরাতে টেনে আনুন।</string>
     <string name="setting_hide_bubble">রেকর্ডিংয়ের সময় লুকান</string>

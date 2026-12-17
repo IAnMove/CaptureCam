@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">ใช้กล้องหน้าไม่ได้: จะบันทึกโดยไม่มีบับเบิลกล้อง</string>
     <string name="setting_capture_mode">สิ่งที่จะบันทึก</string>
     <string-array name="capture_mode_labels">
-        <item>ทั้งหน้าจอ</item>
-        <item>แอปเดียว</item>
+        <item>ถามทุกครั้ง (แอปหรือหน้าจอ)</item>
+        <item>ทั้งหน้าจอเท่านั้น</item>
     </string-array>
+    <string name="capture_mode_banner">การบันทึก: %s · เปลี่ยน</string>
     <string name="setting_control_bubble">ปุ่มลอย</string>
     <string name="setting_control_bubble_hint">ปุ่มที่อยู่เหนือแอปอื่นสำหรับเริ่ม หยุดชั่วคราว และหยุดการบันทึกโดยไม่ต้องเปิด CaptureCam แตะเพื่อดูปุ่มควบคุม ลากเพื่อย้าย</string>
     <string name="setting_hide_bubble">ซ่อนขณะบันทึก</string>

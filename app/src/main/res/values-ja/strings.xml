@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">前面カメラを使用できないため、カメラバブルなしで録画します</string>
     <string name="setting_capture_mode">録画する範囲</string>
     <string-array name="capture_mode_labels">
-        <item>画面全体</item>
-        <item>1 つのアプリ</item>
+        <item>毎回確認（アプリまたは画面）</item>
+        <item>画面全体のみ</item>
     </string-array>
+    <string name="capture_mode_banner">録画対象: %s · 変更</string>
     <string name="setting_control_bubble">フローティングボタン</string>
     <string name="setting_control_bubble_hint">他のアプリの上に表示されるボタンで、CaptureCam を開かずに録画の開始・一時停止・停止ができます。タップで操作ボタン、ドラッグで移動。</string>
     <string name="setting_hide_bubble">録画中は隠す</string>

@@ -117,9 +117,10 @@
     <!-- 1.2: capture mode, floating button, errors -->
     <string name="setting_capture_mode">What to record</string>
     <string-array name="capture_mode_labels">
-        <item>Entire screen</item>
-        <item>One app</item>
+        <item>Ask (app or screen)</item>
+        <item>Entire screen only</item>
     </string-array>
+    <string name="capture_mode_banner">Recording: %s · Change</string>
     <string name="setting_control_bubble">Floating button</string>
     <string name="setting_control_bubble_hint">A button over other apps to start, pause and stop recording without opening CaptureCam. Tap it to see the controls; drag it to move it.</string>
     <string name="setting_hide_bubble">Hide it while recording</string>

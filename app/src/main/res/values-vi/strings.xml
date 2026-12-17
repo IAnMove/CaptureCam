@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">Camera trước không khả dụng: sẽ quay không có bong bóng camera</string>
     <string name="setting_capture_mode">Quay gì</string>
     <string-array name="capture_mode_labels">
-        <item>Toàn màn hình</item>
-        <item>Một ứng dụng</item>
+        <item>Hỏi (ứng dụng hoặc màn hình)</item>
+        <item>Chỉ toàn màn hình</item>
     </string-array>
+    <string name="capture_mode_banner">Ghi hình: %s · Đổi</string>
     <string name="setting_control_bubble">Nút nổi</string>
     <string name="setting_control_bubble_hint">Một nút nằm trên các ứng dụng khác để bắt đầu, tạm dừng và dừng quay mà không cần mở CaptureCam. Chạm để xem các nút điều khiển; kéo để di chuyển.</string>
     <string name="setting_hide_bubble">Ẩn khi đang quay</string>

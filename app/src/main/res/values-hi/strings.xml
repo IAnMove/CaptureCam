@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">फ़्रंट कैमरा उपलब्ध नहीं है: कैमरा बबल के बिना रिकॉर्ड होगा</string>
     <string name="setting_capture_mode">क्या रिकॉर्ड करें</string>
     <string-array name="capture_mode_labels">
-        <item>पूरी स्क्रीन</item>
-        <item>एक ऐप</item>
+        <item>पूछें (ऐप या स्क्रीन)</item>
+        <item>केवल पूरी स्क्रीन</item>
     </string-array>
+    <string name="capture_mode_banner">रिकॉर्डिंग: %s · बदलें</string>
     <string name="setting_control_bubble">फ़्लोटिंग बटन</string>
     <string name="setting_control_bubble_hint">दूसरे ऐप्स के ऊपर एक बटन, जिससे CaptureCam खोले बिना रिकॉर्डिंग शुरू की, रोकी और बंद की जा सके। कंट्रोल देखने के लिए टैप करें; हिलाने के लिए खींचें।</string>
     <string name="setting_hide_bubble">रिकॉर्डिंग के दौरान छिपाएं</string>

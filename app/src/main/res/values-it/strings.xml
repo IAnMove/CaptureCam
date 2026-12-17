@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">Fotocamera frontale non disponibile: registrazione senza la bolla</string>
     <string name="setting_capture_mode">Cosa registrare</string>
     <string-array name="capture_mode_labels">
-        <item>Schermo intero</item>
-        <item>Una app</item>
+        <item>Chiedi (app o schermo)</item>
+        <item>Solo schermo intero</item>
     </string-array>
+    <string name="capture_mode_banner">Registrazione: %s · Cambia</string>
     <string name="setting_control_bubble">Pulsante mobile</string>
     <string name="setting_control_bubble_hint">Un pulsante sopra le altre app per avviare, mettere in pausa e fermare la registrazione senza aprire CaptureCam. Toccalo per vedere i comandi; trascinalo per spostarlo.</string>
     <string name="setting_hide_bubble">Nascondilo durante la registrazione</string>

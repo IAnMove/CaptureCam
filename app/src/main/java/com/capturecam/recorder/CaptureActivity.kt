@@ -105,12 +105,12 @@ class CaptureActivity : Activity() {
     private fun askConsent() {
         val manager = getSystemService(MediaProjectionManager::class.java)
         val intent = if (Build.VERSION.SDK_INT >= 34) {
-            // Se usa el modo elegido la última vez en los ajustes. "Pantalla completa" ya no pasa por el
-            // selector (que siempre empieza en "una app"); "Una app" abre el selector del sistema.
-            if (settings.captureMode == Settings.CAPTURE_SINGLE_APP) {
-                manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForUserChoice())
-            } else {
+            // Por defecto se abre el selector del sistema (una app o pantalla completa);
+            // si el usuario elige «Solo pantalla completa», se recuerda y se salta el selector.
+            if (settings.captureMode == Settings.CAPTURE_FULL_SCREEN) {
                 manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+            } else {
+                manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForUserChoice())
             }
         } else {
             manager.createScreenCaptureIntent()

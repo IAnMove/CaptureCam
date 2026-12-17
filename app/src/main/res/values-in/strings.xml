@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">Kamera depan tidak tersedia: merekam tanpa gelembung kamera</string>
     <string name="setting_capture_mode">Yang direkam</string>
     <string-array name="capture_mode_labels">
-        <item>Seluruh layar</item>
-        <item>Satu aplikasi</item>
+        <item>Tanya (aplikasi atau layar)</item>
+        <item>Hanya seluruh layar</item>
     </string-array>
+    <string name="capture_mode_banner">Rekaman: %s · Ubah</string>
     <string name="setting_control_bubble">Tombol mengambang</string>
     <string name="setting_control_bubble_hint">Tombol di atas aplikasi lain untuk memulai, menjeda, dan menghentikan rekaman tanpa membuka CaptureCam. Ketuk untuk melihat kontrol; seret untuk memindahkannya.</string>
     <string name="setting_hide_bubble">Sembunyikan saat merekam</string>

@@ -125,9 +125,10 @@
     <string name="toast_camera_unavailable">فرنٹ کیمرا دستیاب نہیں: ریکارڈنگ کیمرا ببل کے بغیر ہوگی</string>
     <string name="setting_capture_mode">کیا ریکارڈ کریں</string>
     <string-array name="capture_mode_labels">
-        <item>پوری اسکرین</item>
-        <item>ایک ایپ</item>
+        <item>پوچھیں (ایپ یا اسکرین)</item>
+        <item>صرف پوری اسکرین</item>
     </string-array>
+    <string name="capture_mode_banner">ریکارڈنگ: %s · تبدیل کریں</string>
     <string name="setting_control_bubble">تیرتا بٹن</string>
     <string name="setting_control_bubble_hint">دیگر ایپس کے اوپر ایک بٹن، جس سے CaptureCam کھولے بغیر ریکارڈنگ شروع، موقوف اور بند کی جا سکے۔ کنٹرول دیکھنے کے لیے تھپتھپائیں؛ ہٹانے کے لیے گھسیٹیں۔</string>
     <string name="setting_hide_bubble">ریکارڈنگ کے دوران چھپائیں</string>

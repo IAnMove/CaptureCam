@@ -32,6 +32,7 @@ import android.widget.Toast
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.Executors
 
 /**
  * Servicio en primer plano que hace toda la grabación:
@@ -129,6 +130,7 @@ class RecorderService : Service() {
         if (faceCamAllowed) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
         RecorderState.countdown(if (settings.countdown) COUNTDOWN_SECONDS else 0)
         RecorderState.capturing(false)
+        notifGen++
         val notification = buildNotification()
         try {
             startForeground(NOTIF_ID, notification, type)
@@ -347,6 +349,8 @@ class RecorderService : Service() {
      * bloquear la app (ANR). [then] se llama en el hilo principal al terminar.
      */
     private fun finishRecording(then: () -> Unit): Thread {
+        // Invalida cualquier notify() en cola en cc-notif para no resucitar la notificación al parar.
+        notifGen++
         handler.removeCallbacksAndMessages(countdownToken)
         overlay?.hide()
         overlay = null
@@ -450,7 +454,13 @@ class RecorderService : Service() {
     }
 
     private fun updateNotification() {
-        getSystemService(NotificationManager::class.java).notify(NOTIF_ID, buildNotification())
+        val notification = buildNotification()
+        val gen = notifGen
+        val nm = applicationContext.getSystemService(NotificationManager::class.java)
+        // NotificationManager.notify() es un Binder síncrono que puede provocar ANR en dispositivos lentos.
+        notifExecutor.execute {
+            if (gen == notifGen) runCatching { nm.notify(NOTIF_ID, notification) }
+        }
     }
 
     private fun serviceIntent(action: String, requestCode: Int): PendingIntent =
@@ -582,6 +592,9 @@ class RecorderService : Service() {
         private const val COUNTDOWN_SECONDS = 3
         private const val OVERLAY_GONE_DELAY_MS = 300L
         private const val DESTROY_JOIN_MS = 3_000L
+
+        private val notifExecutor = Executors.newSingleThreadExecutor { Thread(it, "cc-notif") }
+        @Volatile private var notifGen = 0
 
         /** Arranca el servicio con el resultado del diálogo de consentimiento de captura. */
         fun start(context: Context, resultCode: Int, data: Intent) {

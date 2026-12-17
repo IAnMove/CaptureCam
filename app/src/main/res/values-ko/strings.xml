@@ -124,9 +124,10 @@
     <string name="toast_camera_unavailable">전면 카메라를 사용할 수 없어 카메라 버블 없이 녹화합니다</string>
     <string name="setting_capture_mode">녹화 범위</string>
     <string-array name="capture_mode_labels">
-        <item>전체 화면</item>
-        <item>앱 하나</item>
+        <item>매번 묻기 (앱 또는 화면)</item>
+        <item>전체 화면만</item>
     </string-array>
+    <string name="capture_mode_banner">녹화 대상: %s · 변경</string>
     <string name="setting_control_bubble">플로팅 버튼</string>
     <string name="setting_control_bubble_hint">다른 앱 위에 표시되는 버튼으로, CaptureCam을 열지 않고 녹화를 시작·일시중지·중지할 수 있습니다. 탭하면 컨트롤이 나오고, 드래그하면 이동합니다.</string>
     <string name="setting_hide_bubble">녹화 중에는 숨기기</string>
