@@ -4,5 +4,8 @@
     <string name="url_privacy" translatable="false">https://iaen.es/android/capturecam/privacy/</string>
     <string name="url_more" translatable="false">https://iaen.es/android/#apps</string>
     <string name="url_x" translatable="false">https://x.com/theinaog</string>
+    <!-- Valorar la app: la app de Play Store y, si no está, la web. -->
+    <string name="url_play_market" translatable="false">market://details?id=es.iaen.capturecam</string>
+    <string name="url_play_web" translatable="false">https://play.google.com/store/apps/details?id=es.iaen.capturecam</string>
     <string name="handle_x" translatable="false">\@theinaog</string>
 </resources>

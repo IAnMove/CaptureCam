@@ -10,7 +10,7 @@ import android.view.WindowInsets
 import android.widget.TextView
 import android.widget.Toast
 
-/** Versión, enlaces al código, a la política de privacidad, a más apps del autor y a su cuenta de X. */
+/** Versión, valorar en Google Play y enlaces al código, a la privacidad, a más apps del autor y a su X. */
 class AboutActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,6 +33,7 @@ class AboutActivity : Activity() {
             getString(R.string.url_more).removePrefix("https://").substringBefore("/#")
         findViewById<TextView>(R.id.subX).text = getString(R.string.handle_x)
 
+        findViewById<View>(R.id.rowRate).setOnClickListener { PlayStore.open(this) }
         findViewById<View>(R.id.rowSource).setOnClickListener { open(R.string.url_source) }
         findViewById<View>(R.id.rowPrivacy).setOnClickListener { open(R.string.url_privacy) }
         findViewById<View>(R.id.rowMore).setOnClickListener { open(R.string.url_more) }
@@ -46,5 +47,24 @@ class AboutActivity : Activity() {
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this, R.string.toast_no_browser, Toast.LENGTH_SHORT).show()
         }
+    }
+}
+
+/** La ficha de CaptureCam en Google Play. */
+object PlayStore {
+    /**
+     * Primero la app de Play Store (market://) y, si no hay, la web. La app no tiene permiso de internet:
+     * lo abre otra app. Sin resolveActivity, que en Android 11+ exigiría declarar <queries>.
+     */
+    fun open(context: Activity) {
+        for (url in intArrayOf(R.string.url_play_market, R.string.url_play_web)) {
+            try {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(url))))
+                return
+            } catch (e: ActivityNotFoundException) {
+                // Se prueba la siguiente.
+            }
+        }
+        Toast.makeText(context, R.string.toast_no_browser, Toast.LENGTH_SHORT).show()
     }
 }

@@ -6,6 +6,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.media.MediaMetadataRetriever
@@ -31,8 +32,9 @@ import kotlin.math.max
 
 /**
  * Crea una copia más pequeña de una grabación. El original no se toca: lo borra el usuario si quiere.
- * Solo se comprime un vídeo a la vez. El trabajo sigue aunque la pantalla se cierre; si al terminar no
- * hay ninguna pantalla de la app delante, avisa con una notificación.
+ * Solo se comprime un vídeo a la vez. El trabajo sigue aunque la pantalla se cierre ([KeepAliveJob] evita
+ * que Android congele la app al salir); si al terminar no hay ninguna pantalla de la app delante, avisa
+ * con una notificación.
  * Todo el estado se lee y se escribe desde el hilo principal.
  */
 object Compressor {
@@ -69,6 +71,7 @@ object Compressor {
         progress = 0
         pending = null
         val app = context.applicationContext
+        KeepAliveJob.hold(app)
         Thread({
             val result = try {
                 work(app, recording)
@@ -92,6 +95,7 @@ object Compressor {
     private fun finished(app: Context, result: Result) {
         running = false
         cancelling = false
+        KeepAliveJob.release(app)
         val ui = listener
         if (ui != null) {
             pending = result
@@ -101,8 +105,11 @@ object Compressor {
         }
     }
 
-    private fun work(app: Context, rec: Recording): Result {
-        val resolver = app.contentResolver
+    /**
+     * Crea, oculta hasta terminar (IS_PENDING), una copia vacía junto a la grabación: misma carpeta y el
+     * nombre del original con [suffix] («_compressed», «_trimmed»). La usan la compresión y el recorte.
+     */
+    fun newCopy(app: Context, rec: Recording, suffix: String): Uri? {
         val relativePath = relativePathOf(app, rec.uri)
             ?: (Environment.DIRECTORY_MOVIES + "/CaptureCam/")
         val toDownloads = relativePath.startsWith(Environment.DIRECTORY_DOWNLOADS)
@@ -112,12 +119,17 @@ object Compressor {
             "CaptureCam_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
         }
         val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, base + "_compressed.mp4")
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "$base$suffix.mp4")
             put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4")
             put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
-        val outUri = resolver.insert(collection, values) ?: return Result(Outcome.FAILED)
+        return app.contentResolver.insert(collection, values)
+    }
+
+    private fun work(app: Context, rec: Recording): Result {
+        val resolver = app.contentResolver
+        val outUri = newCopy(app, rec, "_compressed") ?: return Result(Outcome.FAILED)
 
         var pfd: ParcelFileDescriptor? = null
         var kept = false
@@ -142,8 +154,7 @@ object Compressor {
             if (rec.sizeBytes > 0 && outBytes >= rec.sizeBytes * NO_GAIN_RATIO) {
                 return Result(Outcome.NO_GAIN, rec.sizeBytes, outBytes)
             }
-            val done = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
-            resolver.update(outUri, done, null, null)
+            if (!publishCopy(app, outUri)) return Result(Outcome.FAILED)
             kept = true
             return Result(Outcome.DONE, rec.sizeBytes, outBytes, outUri)
         } catch (e: VideoCompressor.CancelledException) {
@@ -154,7 +165,24 @@ object Compressor {
         }
     }
 
-    private fun durationOf(pfd: ParcelFileDescriptor): Long {
+    /**
+     * Quita la marca «pendiente» de una copia terminada. Como al guardar una grabación, algunos Galaxy con
+     * Android 14 rechazan la URI de Descargas: se reintenta con la del mismo archivo como vídeo.
+     */
+    fun publishCopy(app: Context, uri: Uri): Boolean {
+        val done = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+        val asVideo = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, ContentUris.parseId(uri))
+        for (target in listOf(uri, asVideo).distinct()) {
+            try {
+                if (app.contentResolver.update(target, done, null, null) > 0) return true
+            } catch (e: Exception) {
+                Log.w(TAG, "No se pudo terminar la copia $target", e)
+            }
+        }
+        return false
+    }
+
+    fun durationOf(pfd: ParcelFileDescriptor): Long {
         val retriever = MediaMetadataRetriever()
         return try {
             retriever.setDataSource(pfd.fileDescriptor)

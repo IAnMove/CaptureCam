@@ -141,4 +141,34 @@
     <string name="toast_start_failed">Android ने रिकॉर्डिंग शुरू नहीं होने दी। CaptureCam खोलें और फिर से कोशिश करें।</string>
     <string name="toast_open_failed">रिकॉर्डिंग नहीं खुल सकी</string>
     <string name="toast_save_failed">Android ने CaptureCam को रिकॉर्डिंग सेव करना पूरा नहीं करने दिया</string>
+
+    <!-- 1.3: valorar la app, recortar, guardar fotograma, parar sola -->
+    <string name="about_rate">Google Play पर रेटिंग दें</string>
+    <string name="about_rate_hint">बस एक पल लगता है और दूसरों को ऐप ढूँढने में मदद मिलती है</string>
+    <string name="rate_hint_text">CaptureCam पसंद आ रहा है? Google Play पर आपकी रेटिंग दूसरों को इसे ढूँढने में मदद करती है।</string>
+    <string name="rate_hint_rate">रेटिंग दें</string>
+    <string name="rate_hint_later">नहीं, धन्यवाद</string>
+    <string name="setting_max_duration">इसके बाद रोकें</string>
+    <string-array name="max_duration_labels">
+        <item>कोई सीमा नहीं</item>
+        <item>1 मिनट</item>
+        <item>5 मिनट</item>
+        <item>10 मिनट</item>
+        <item>30 मिनट</item>
+        <item>1 घंटा</item>
+    </string-array>
+    <string name="setting_stop_screen_off">स्क्रीन बंद होने पर रोकें</string>
+    <string name="btn_trim">ट्रिम करें</string>
+    <string name="btn_save_frame">फ़्रेम सहेजें</string>
+    <string name="trim_start">शुरुआत: %1$s</string>
+    <string name="trim_end">अंत: %1$s</string>
+    <string name="trim_hint">चुनें कि क्या रखना है। कॉपी सबसे नज़दीकी की-फ़्रेम से शुरू होती है, अधिकतम 2 सेकंड पहले। मूल वीडियो नहीं बदलता।</string>
+    <string name="trim_save">कॉपी सहेजें</string>
+    <string name="trim_progress">ट्रिम की गई कॉपी सहेजी जा रही है… %1$d%%</string>
+    <string name="trim_done_title">ट्रिम की गई कॉपी सहेजी गई</string>
+    <string name="trim_open">कॉपी खोलें</string>
+    <string name="trim_failed">यह वीडियो ट्रिम नहीं हो सका</string>
+    <string name="trim_too_short">यह वीडियो ट्रिम करने के लिए बहुत छोटा है</string>
+    <string name="frame_saved">इमेज पिक्चर्स/CaptureCam में सहेजी गई</string>
+    <string name="frame_failed">इमेज सहेजी नहीं जा सकी</string>
 </resources>

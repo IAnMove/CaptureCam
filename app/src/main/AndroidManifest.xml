@@ -68,6 +68,13 @@
             android:name=".BubbleService"
             android:exported="false" />
 
+        <!-- Job de JobScheduler (sin servicio en primer plano ni permisos): evita que Android congele la app
+             mientras comprime o recorta un vídeo con la app en segundo plano. -->
+        <service
+            android:name=".KeepAliveJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <service
             android:name=".RecordingTileService"
             android:exported="true"

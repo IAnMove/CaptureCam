@@ -141,4 +141,34 @@
     <string name="toast_start_failed">Android 不允許開始錄製。請開啟 CaptureCam 再試一次。</string>
     <string name="toast_open_failed">無法開啟錄製內容</string>
     <string name="toast_save_failed">Android 不允許 CaptureCam 完成儲存錄製內容</string>
+
+    <!-- 1.3: valorar la app, recortar, guardar fotograma, parar sola -->
+    <string name="about_rate">在 Google Play 上評分</string>
+    <string name="about_rate_hint">只要一下子，就能幫助更多人找到這個應用程式</string>
+    <string name="rate_hint_text">喜歡 CaptureCam 嗎？在 Google Play 上評分可以幫助更多人找到它。</string>
+    <string name="rate_hint_rate">前往評分</string>
+    <string name="rate_hint_later">不用了，謝謝</string>
+    <string name="setting_max_duration">自動停止</string>
+    <string-array name="max_duration_labels">
+        <item>不限制</item>
+        <item>1 分鐘</item>
+        <item>5 分鐘</item>
+        <item>10 分鐘</item>
+        <item>30 分鐘</item>
+        <item>1 小時</item>
+    </string-array>
+    <string name="setting_stop_screen_off">螢幕關閉時停止</string>
+    <string name="btn_trim">剪輯</string>
+    <string name="btn_save_frame">儲存畫面</string>
+    <string name="trim_start">開始：%1$s</string>
+    <string name="trim_end">結束：%1$s</string>
+    <string name="trim_hint">選擇要保留的部分。副本會從最近的關鍵影格開始，最多提前 2 秒。原始影片不會變更。</string>
+    <string name="trim_save">儲存副本</string>
+    <string name="trim_progress">正在儲存剪輯後的副本… %1$d%%</string>
+    <string name="trim_done_title">已儲存剪輯後的副本</string>
+    <string name="trim_open">開啟副本</string>
+    <string name="trim_failed">無法剪輯這部影片</string>
+    <string name="trim_too_short">這部影片太短，無法剪輯</string>
+    <string name="frame_saved">圖片已儲存至「圖片/CaptureCam」</string>
+    <string name="frame_failed">無法儲存圖片</string>
 </resources>

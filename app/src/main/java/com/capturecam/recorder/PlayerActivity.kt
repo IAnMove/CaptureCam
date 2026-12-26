@@ -1,23 +1,36 @@
 package com.capturecam.recorder
 
+import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.format.Formatter
+import android.view.Gravity
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.View
 import android.view.WindowInsets
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
+import android.widget.LinearLayout
 import android.widget.MediaController
+import android.widget.ProgressBar
+import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import java.util.concurrent.Executors
 
 /**
- * Vista previa de una grabación con acciones para compartirla, abrirla en otra app, comprimirla o borrarla.
+ * Vista previa de una grabación con acciones para compartirla, abrirla en otra app, recortarla, guardar un
+ * fotograma como imagen, comprimirla o borrarla.
  * Usa SurfaceView + MediaPlayer directo en vez de VideoView para liberar el reproductor fuera del hilo
  * principal: VideoView llama a MediaPlayer.reset()/release() en el hilo principal y causaba ANR en segundo plano.
  */
@@ -34,6 +47,27 @@ class PlayerActivity : Activity(), SurfaceHolder.Callback, MediaController.Media
     private var videoWidth = 0
     private var videoHeight = 0
     private val compressUi = CompressUi(this) { }
+    private val main = Handler(Looper.getMainLooper())
+
+    /** La grabación (nombre, tamaño…), leída en segundo plano al abrir. */
+    private var recording: Recording? = null
+
+    private lateinit var bottomBar: View
+    private lateinit var trimPanel: View
+    private lateinit var sbTrimStart: SeekBar
+    private lateinit var sbTrimEnd: SeekBar
+    private lateinit var tvTrimStart: TextView
+    private lateinit var tvTrimEnd: TextView
+    private lateinit var btnTrimSave: View
+    /** El panel de recortar está abierto. */
+    private var trimming = false
+    private var trimDurationMs = 0
+    private var trimDialog: AlertDialog? = null
+    private var trimMessage: TextView? = null
+    private var trimBar: ProgressBar? = null
+    /** OnBackInvokedCallback (Android 13+) que cierra el panel de recortar; Any para no cargar la clase antes. */
+    private var trimBack: Any? = null
+    private var savingFrame = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +88,7 @@ class PlayerActivity : Activity(), SurfaceHolder.Callback, MediaController.Media
         // Los datos se leen en segundo plano: el vídeo empieza a cargar sin esperar.
         Recordings.findAsync(this, uri) { recording ->
             if (isDestroyed) return@findAsync
+            this.recording = recording
             findViewById<TextView>(R.id.tvTitle).text = recording?.dateLabel ?: ""
             findViewById<TextView>(R.id.tvMeta).text = recording?.infoLabel(this) ?: ""
         }
@@ -75,6 +110,31 @@ class PlayerActivity : Activity(), SurfaceHolder.Callback, MediaController.Media
         findViewById<View>(R.id.btnDelete).setOnClickListener {
             Recordings.confirmDelete(this, uri) { finish() }
         }
+        findViewById<View>(R.id.btnFrame).setOnClickListener { saveFrame(uri) }
+
+        bottomBar = findViewById(R.id.bottomBar)
+        trimPanel = findViewById(R.id.trimPanel)
+        sbTrimStart = findViewById(R.id.sbTrimStart)
+        sbTrimEnd = findViewById(R.id.sbTrimEnd)
+        tvTrimStart = findViewById(R.id.tvTrimStart)
+        tvTrimEnd = findViewById(R.id.tvTrimEnd)
+        btnTrimSave = findViewById(R.id.btnTrimSave)
+        findViewById<View>(R.id.btnTrim).setOnClickListener { openTrim() }
+        findViewById<View>(R.id.btnTrimCancel).setOnClickListener { closeTrim() }
+        var checkingTrim = false
+        btnTrimSave.setOnClickListener {
+            if (checkingTrim || Trimmer.running) return@setOnClickListener
+            checkingTrim = true
+            val startMs = sbTrimStart.progress.toLong()
+            val endMs = sbTrimEnd.progress.toLong()
+            // Se vuelve a leer, como al comprimir: el nombre y la carpeta salen de la grabación.
+            Recordings.findAsync(this, uri) { current ->
+                checkingTrim = false
+                if (current != null && !isFinishing && !isDestroyed) startTrim(current, startMs, endMs)
+            }
+        }
+        sbTrimStart.setOnSeekBarChangeListener(trimListener(isStart = true))
+        sbTrimEnd.setOnSeekBarChangeListener(trimListener(isStart = false))
 
         videoContainer = findViewById(R.id.videoContainer)
         surfaceView = findViewById(R.id.video)
@@ -87,7 +147,7 @@ class PlayerActivity : Activity(), SurfaceHolder.Callback, MediaController.Media
             isEnabled = false
         }
         videoContainer.setOnClickListener {
-            if (!prepared) return@setOnClickListener
+            if (!prepared || trimming) return@setOnClickListener
             controller?.let { if (it.isShowing) it.hide() else it.show() }
         }
     }
@@ -114,8 +174,181 @@ class PlayerActivity : Activity(), SurfaceHolder.Callback, MediaController.Media
 
     override fun onDestroy() {
         controller?.hide()
+        interceptBack(false)
+        trimDialog?.let { runCatching { it.dismiss() } }
+        trimDialog = null
         releasePlayerAsync()
         super.onDestroy()
+    }
+
+    // Hace falta además de interceptBack(): sin android:enableOnBackInvokedCallback en el manifiesto, Android
+    // 11 a 15 sigue llamando a onBackPressed (e ignora el OnBackInvokedCallback); con targetSdk 36, Android 16+
+    // usa el OnBackInvokedCallback y ya no llama a esto. No borrar ninguno de los dos.
+    @SuppressLint("GestureBackNavigation")
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        if (trimming) closeTrim() else @Suppress("DEPRECATION") super.onBackPressed()
+    }
+
+    // ------------------------------------------------------------------ recortar
+
+    /** Abre el panel de recortar en lugar de los botones de abajo, con el vídeo en pausa. */
+    private fun openTrim() {
+        if (trimming || Trimmer.running) return
+        val duration = getDuration()
+        if (!prepared || duration < 2 * Rules.MIN_TRIM_MS) {
+            if (prepared) Toast.makeText(this, R.string.trim_too_short, Toast.LENGTH_SHORT).show()
+            return
+        }
+        pause()
+        controller?.hide()
+        trimDurationMs = duration
+        sbTrimStart.max = duration
+        sbTrimEnd.max = duration
+        sbTrimStart.progress = 0
+        sbTrimEnd.progress = duration
+        renderTrim()
+        bottomBar.visibility = View.GONE
+        trimPanel.visibility = View.VISIBLE
+        trimming = true
+        interceptBack(true)
+    }
+
+    private fun closeTrim() {
+        if (!trimming) return
+        trimming = false
+        interceptBack(false)
+        trimPanel.visibility = View.GONE
+        bottomBar.visibility = View.VISIBLE
+    }
+
+    private fun trimListener(isStart: Boolean) = object : SeekBar.OnSeekBarChangeListener {
+        override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
+            if (!fromUser) return
+            val value = if (isStart) {
+                Rules.clampTrimStart(progress, sbTrimEnd.progress)
+            } else {
+                Rules.clampTrimEnd(sbTrimStart.progress, progress, trimDurationMs)
+            }
+            if (value != progress) bar.progress = value
+            // El inicio se enseña donde de verdad empezará la copia (el fotograma clave anterior);
+            // el fin, en el fotograma exacto.
+            previewAt(value, if (isStart) MediaPlayer.SEEK_PREVIOUS_SYNC else MediaPlayer.SEEK_CLOSEST)
+            renderTrim()
+        }
+
+        override fun onStartTrackingTouch(bar: SeekBar) = Unit
+        override fun onStopTrackingTouch(bar: SeekBar) = Unit
+    }
+
+    private fun previewAt(ms: Int, mode: Int) {
+        seekWhenPrepared = ms
+        if (prepared) runCatching { player?.seekTo(ms.toLong(), mode) }
+    }
+
+    private fun renderTrim() {
+        val start = sbTrimStart.progress
+        val end = sbTrimEnd.progress
+        tvTrimStart.text = getString(R.string.trim_start, RecorderService.formatTime(start.toLong()))
+        tvTrimEnd.text = getString(R.string.trim_end, RecorderService.formatTime(end.toLong()))
+        val changes = Rules.trimChangesSomething(start, end, trimDurationMs)
+        btnTrimSave.isEnabled = changes
+        btnTrimSave.alpha = if (changes) 1f else 0.4f
+    }
+
+    private fun startTrim(rec: Recording, startMs: Long, endMs: Long) {
+        closeTrim()
+        showTrimProgress()
+        Trimmer.start(this, rec, startMs, endMs,
+            onProgress = { percent ->
+                trimMessage?.text = getString(R.string.trim_progress, percent)
+                trimBar?.progress = percent
+            },
+            onDone = { result -> trimFinished(result) })
+    }
+
+    private fun showTrimProgress() {
+        val density = resources.displayMetrics.density
+        val pad = (24 * density).toInt()
+        val text = TextView(this).apply {
+            textSize = 16f
+            gravity = Gravity.CENTER_HORIZONTAL
+            text = getString(R.string.trim_progress, 0)
+        }
+        val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100 }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(pad, pad, pad, pad)
+            addView(text, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+            addView(bar, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = pad / 2 })
+        }
+        trimMessage = text
+        trimBar = bar
+        // No se recodifica: suele tardar unos segundos, así que no hace falta botón de cancelar.
+        trimDialog = AlertDialog.Builder(this).setView(content).setCancelable(false).show()
+    }
+
+    private fun trimFinished(result: Trimmer.Result?) {
+        trimDialog?.let { runCatching { it.dismiss() } }
+        trimDialog = null
+        trimMessage = null
+        trimBar = null
+        if (isFinishing || isDestroyed) {
+            // Se cerró el reproductor mientras tanto: basta un aviso.
+            Toast.makeText(applicationContext,
+                if (result != null) R.string.trim_done_title else R.string.trim_failed, Toast.LENGTH_LONG).show()
+            return
+        }
+        if (result == null) {
+            Toast.makeText(this, R.string.trim_failed, Toast.LENGTH_LONG).show()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.trim_done_title)
+            .setMessage(RecorderService.formatTime(result.durationMs) + " · " +
+                Formatter.formatShortFileSize(this, result.sizeBytes))
+            .setNegativeButton(android.R.string.ok, null)
+            .setPositiveButton(R.string.trim_open) { _, _ ->
+                startActivity(PlayerActivity.intent(this, result.uri))
+            }
+            .show()
+    }
+
+    /** Con el panel abierto, «atrás» lo cierra en vez de salir del reproductor (Android 13+). */
+    private fun interceptBack(on: Boolean) {
+        if (Build.VERSION.SDK_INT < 33) return
+        if (on) {
+            if (trimBack != null) return
+            val callback = OnBackInvokedCallback { closeTrim() }
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback)
+            trimBack = callback
+        } else {
+            val callback = trimBack as? OnBackInvokedCallback ?: return
+            trimBack = null
+            onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback)
+        }
+    }
+
+    // ------------------------------------------------------------- fotograma
+
+    /** Guarda como imagen el fotograma que se ve ahora (con el vídeo en pausa). */
+    private fun saveFrame(source: Uri) {
+        if (savingFrame) return
+        savingFrame = true
+        pause()
+        val positionMs = getCurrentPosition().toLong()
+        val name = recording?.name.orEmpty()
+        val app = applicationContext
+        Thread({
+            val saved = Frames.save(app, source, name, positionMs) != null
+            main.post {
+                savingFrame = false
+                Toast.makeText(app, if (saved) R.string.frame_saved else R.string.frame_failed, Toast.LENGTH_LONG).show()
+            }
+        }, "cc-frame").start()
     }
 
     // -------------------------------------------------------- SurfaceHolder.Callback

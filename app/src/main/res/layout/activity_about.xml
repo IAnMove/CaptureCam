@@ -91,6 +91,21 @@
                 android:orientation="vertical">
 
                 <LinearLayout
+                    android:id="@+id/rowRate"
+                    style="@style/AboutRow">
+
+                    <TextView
+                        style="@style/AboutRowTitle"
+                        android:text="@string/about_rate" />
+
+                    <TextView
+                        style="@style/AboutRowSubtitle"
+                        android:text="@string/about_rate_hint" />
+                </LinearLayout>
+
+                <View style="@style/AboutDivider" />
+
+                <LinearLayout
                     android:id="@+id/rowSource"
                     style="@style/AboutRow">
 

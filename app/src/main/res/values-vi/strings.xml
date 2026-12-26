@@ -141,4 +141,34 @@
     <string name="toast_start_failed">Android không cho phép bắt đầu quay. Hãy mở CaptureCam và thử lại.</string>
     <string name="toast_open_failed">Không mở được bản ghi</string>
     <string name="toast_save_failed">Android không cho CaptureCam lưu xong bản ghi</string>
+
+    <!-- 1.3: valorar la app, recortar, guardar fotograma, parar sola -->
+    <string name="about_rate">Đánh giá trên Google Play</string>
+    <string name="about_rate_hint">Chỉ mất một chút và giúp người khác tìm thấy ứng dụng</string>
+    <string name="rate_hint_text">Bạn thích CaptureCam? Một lượt đánh giá trên Google Play giúp người khác tìm thấy ứng dụng.</string>
+    <string name="rate_hint_rate">Đánh giá</string>
+    <string name="rate_hint_later">Không, cảm ơn</string>
+    <string name="setting_max_duration">Dừng sau</string>
+    <string-array name="max_duration_labels">
+        <item>Không giới hạn</item>
+        <item>1 phút</item>
+        <item>5 phút</item>
+        <item>10 phút</item>
+        <item>30 phút</item>
+        <item>1 giờ</item>
+    </string-array>
+    <string name="setting_stop_screen_off">Dừng khi tắt màn hình</string>
+    <string name="btn_trim">Cắt</string>
+    <string name="btn_save_frame">Lưu khung hình</string>
+    <string name="trim_start">Bắt đầu: %1$s</string>
+    <string name="trim_end">Kết thúc: %1$s</string>
+    <string name="trim_hint">Chọn phần muốn giữ. Bản sao bắt đầu từ khung hình chính gần nhất, sớm hơn tối đa 2 giây. Bản gốc không thay đổi.</string>
+    <string name="trim_save">Lưu bản sao</string>
+    <string name="trim_progress">Đang lưu bản sao đã cắt… %1$d%%</string>
+    <string name="trim_done_title">Đã lưu bản sao đã cắt</string>
+    <string name="trim_open">Mở bản sao</string>
+    <string name="trim_failed">Không thể cắt video này</string>
+    <string name="trim_too_short">Video này quá ngắn để cắt</string>
+    <string name="frame_saved">Đã lưu ảnh vào Ảnh/CaptureCam</string>
+    <string name="frame_failed">Không thể lưu ảnh</string>
 </resources>

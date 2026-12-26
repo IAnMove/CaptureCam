@@ -10,11 +10,15 @@ Un grabador de pantalla sencillo y gratuito para Android. **Sin anuncios, sin cu
 - Pause / resume, controls in the notification, a Quick Settings tile and an optional floating button that can hide itself while recording
 - Optional front camera bubble (facecam): drag it anywhere, three sizes, turn it on or off while recording
 - Optional on-screen 3-2-1 countdown
+- Optional auto-stop: after a set time (1 to 60 minutes, pauses not counted) or when the screen turns off
 - Resolution, frame rate, quality and orientation settings
 - Records the sound of the apps you are recording (on by default) and, optionally, the microphone
 - Saves standard MP4 files to `Downloads/CaptureCam` or `Movies/CaptureCam`
 - Built-in gallery: browse recent recordings (with duration and size in MB), preview, share, open with another app or delete (with confirmation)
 - Compress: saves a smaller copy next to the original (same resolution, lower bitrate, audio untouched); the original is never deleted automatically
+- Trim: cut the start and the end and save a copy next to the original, without re-encoding (the copy starts at the nearest keyframe, up to 2 s earlier)
+- Save frame: saves the frame on screen as a full-size PNG in `Pictures/CaptureCam`
+- "Rate on Google Play" in About (opens the Play Store app or website; the app itself still has no internet access)
 - 24 languages
 
 ## Privacy

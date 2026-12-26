@@ -6,11 +6,13 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
@@ -61,6 +63,24 @@ class RecorderService : Service() {
     /** Hay permiso de cámara y de "Aparecer encima": la cara se puede encender durante la grabación. */
     private var faceCamAllowed = false
 
+    /** «Parar al apagar la pantalla»: solo registrado mientras dura una grabación con esa opción. */
+    private var screenOffReceiver: BroadcastReceiver? = null
+
+    /** «Parar después de»: tiempo grabado (sin contar las pausas) tras el que se para sola; 0 = sin límite. */
+    private var maxDurationMs = 0L
+    private val limitCheck = object : Runnable {
+        override fun run() {
+            if (maxDurationMs <= 0 || RecorderState.phase == Phase.IDLE) return
+            val left = maxDurationMs - RecorderState.elapsedMs()
+            if (left <= 0) {
+                Log.i(TAG, "Duración máxima alcanzada")
+                stopRecording()
+            } else {
+                handler.postDelayed(this, left.coerceIn(LIMIT_CHECK_MIN_MS, LIMIT_CHECK_MAX_MS))
+            }
+        }
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -85,6 +105,7 @@ class RecorderService : Service() {
         if (RecorderState.phase != Phase.IDLE) {
             runCatching { finishRecording { }.join(DESTROY_JOIN_MS) }
         }
+        unwatchScreenOff()
         super.onDestroy()
     }
 
@@ -116,6 +137,10 @@ class RecorderService : Service() {
         appAudioEnabled = settings.appAudio && audioGranted
         // La burbuja necesita cámara y "Aparecer encima"; si falta algo se graba sin ella. Con los dos
         // permisos se pide el tipo "camera" aunque empiece apagada, para poder encenderla desde los controles.
+        // Decidido en la 1.3 mantenerlo así: pedir el tipo no abre la cámara ni enciende su indicador (eso solo
+        // pasa al mostrar la burbuja), el manifiesto y la declaración de Play no cambian, y añadir el tipo a
+        // mitad de grabación (startForeground otra vez con la app en segundo plano) no está garantizado en
+        // Android 14+. Ver store/PLAY_CONSOLE.md, «Cambios de la 1.3».
         faceCamAllowed =
             checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
             android.provider.Settings.canDrawOverlays(this)
@@ -175,6 +200,9 @@ class RecorderService : Service() {
             fail()
             return
         }
+
+        maxDurationMs = Rules.maxDurationMs(settings.maxDuration)
+        if (settings.stopOnScreenOff) watchScreenOff()
 
         // La burbuja sale ya durante la cuenta atrás, para poder colocarse antes de que empiece.
         if (faceCamEnabled) showFaceCam()
@@ -307,6 +335,7 @@ class RecorderService : Service() {
             RecorderState.recording()
             updateNotification()
             refreshTile()
+            if (maxDurationMs > 0) handler.postDelayed(limitCheck, LIMIT_CHECK_MAX_MS)
         } catch (e: Exception) {
             Log.e(TAG, "No se pudo empezar a grabar", e)
             fail()
@@ -352,6 +381,8 @@ class RecorderService : Service() {
         // Invalida cualquier notify() en cola en cc-notif para no resucitar la notificación al parar.
         notifGen++
         handler.removeCallbacksAndMessages(countdownToken)
+        handler.removeCallbacks(limitCheck)
+        unwatchScreenOff()
         overlay?.hide()
         overlay = null
         faceCam?.hide()
@@ -405,6 +436,8 @@ class RecorderService : Service() {
         }
         if (markFinished(uri)) {
             RecorderState.lastSaved = uri
+            // Para sugerir valorar la app tras la tercera grabación (lo enseña MainActivity).
+            settings.savedCount = settings.savedCount + 1
             notifySaved(uri)
         } else {
             toast(R.string.toast_save_failed)
@@ -437,6 +470,39 @@ class RecorderService : Service() {
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
         }
+    }
+
+    /**
+     * Para la grabación cuando se apaga la pantalla (botón de encendido o tiempo de espera). ACTION_SCREEN_OFF
+     * solo llega a receptores registrados en código, y solo mientras dura esta grabación.
+     */
+    private fun watchScreenOff() {
+        if (screenOffReceiver != null) return
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                if (intent.action == Intent.ACTION_SCREEN_OFF && RecorderState.phase != Phase.IDLE) {
+                    Log.i(TAG, "Pantalla apagada: se para la grabación")
+                    stopRecording()
+                }
+            }
+        }
+        val filter = IntentFilter(Intent.ACTION_SCREEN_OFF)
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
+            } else {
+                registerReceiver(receiver, filter)
+            }
+            screenOffReceiver = receiver
+        } catch (e: Exception) {
+            Log.w(TAG, "No se pudo vigilar el apagado de la pantalla", e)
+        }
+    }
+
+    private fun unwatchScreenOff() {
+        val receiver = screenOffReceiver ?: return
+        screenOffReceiver = null
+        runCatching { unregisterReceiver(receiver) }
     }
 
     // ---------------------------------------------------------- notificaciones
@@ -592,6 +658,8 @@ class RecorderService : Service() {
         private const val COUNTDOWN_SECONDS = 3
         private const val OVERLAY_GONE_DELAY_MS = 300L
         private const val DESTROY_JOIN_MS = 3_000L
+        private const val LIMIT_CHECK_MIN_MS = 200L
+        private const val LIMIT_CHECK_MAX_MS = 1_000L
 
         private val notifExecutor = Executors.newSingleThreadExecutor { Thread(it, "cc-notif") }
         @Volatile private var notifGen = 0

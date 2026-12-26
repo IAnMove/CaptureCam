@@ -91,6 +91,26 @@ class Settings(context: Context) {
         get() = prefs.getInt("storage", 1)
         set(v) = prefs.edit().putInt("storage", v).apply()
 
+    /** Parar la grabación al apagarse la pantalla. Desactivado por defecto. */
+    var stopOnScreenOff: Boolean
+        get() = prefs.getBoolean("stop_screen_off", false)
+        set(v) = prefs.edit().putBoolean("stop_screen_off", v).apply()
+
+    /** Duración máxima: posición en [Rules.MAX_MINUTES] (0 = sin límite, por defecto). */
+    var maxDuration: Int
+        get() = prefs.getInt("max_duration", 0)
+        set(v) = prefs.edit().putInt("max_duration", v).apply()
+
+    /** Grabaciones guardadas desde la 1.3; sirve para sugerir una sola vez valorar la app. */
+    var savedCount: Int
+        get() = prefs.getInt("saved_count", 0)
+        set(v) = prefs.edit().putInt("saved_count", v).apply()
+
+    /** Ya se enseñó la sugerencia de valorar la app en Google Play. */
+    var rateHintShown: Boolean
+        get() = prefs.getBoolean("rate_hint_shown", false)
+        set(v) = prefs.edit().putBoolean("rate_hint_shown", v).apply()
+
     companion object {
         const val CAPTURE_ASK = 0
         const val CAPTURE_FULL_SCREEN = 1

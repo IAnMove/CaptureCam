@@ -141,4 +141,34 @@
     <string name="toast_start_failed">Android により録画を開始できませんでした。CaptureCam を開いてもう一度お試しください。</string>
     <string name="toast_open_failed">録画を開けませんでした</string>
     <string name="toast_save_failed">Android により CaptureCam は録画の保存を完了できませんでした</string>
+
+    <!-- 1.3: valorar la app, recortar, guardar fotograma, parar sola -->
+    <string name="about_rate">Google Play で評価する</string>
+    <string name="about_rate_hint">すぐに終わり、ほかの人がアプリを見つける助けになります</string>
+    <string name="rate_hint_text">CaptureCam を気に入っていただけましたか？Google Play での評価は、ほかの人がこのアプリを見つける助けになります。</string>
+    <string name="rate_hint_rate">評価する</string>
+    <string name="rate_hint_later">今はしない</string>
+    <string name="setting_max_duration">自動停止</string>
+    <string-array name="max_duration_labels">
+        <item>制限なし</item>
+        <item>1分</item>
+        <item>5分</item>
+        <item>10分</item>
+        <item>30分</item>
+        <item>1時間</item>
+    </string-array>
+    <string name="setting_stop_screen_off">画面がオフになったら停止</string>
+    <string name="btn_trim">トリミング</string>
+    <string name="btn_save_frame">フレームを保存</string>
+    <string name="trim_start">開始: %1$s</string>
+    <string name="trim_end">終了: %1$s</string>
+    <string name="trim_hint">残す部分を選んでください。コピーは最も近いキーフレーム（最大2秒前）から始まります。元の動画は変更されません。</string>
+    <string name="trim_save">コピーを保存</string>
+    <string name="trim_progress">トリミングしたコピーを保存中… %1$d%%</string>
+    <string name="trim_done_title">トリミングしたコピーを保存しました</string>
+    <string name="trim_open">コピーを開く</string>
+    <string name="trim_failed">この動画をトリミングできませんでした</string>
+    <string name="trim_too_short">この動画は短すぎてトリミングできません</string>
+    <string name="frame_saved">画像を ピクチャ/CaptureCam に保存しました</string>
+    <string name="frame_failed">画像を保存できませんでした</string>
 </resources>

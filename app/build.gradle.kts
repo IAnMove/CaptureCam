@@ -19,8 +19,8 @@ android {
         applicationId = "es.iaen.capturecam"
         minSdk = 30
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     signingConfigs {
@@ -64,3 +64,7 @@ android {
 
 // Sin dependencias a propósito: solo el framework de Android.
 // Sin SDKs de publicidad, analíticas ni red.
+dependencies {
+    // Solo para las pruebas en la JVM (app/src/test); no entra en la app.
+    testImplementation("junit:junit:4.13.2")
+}

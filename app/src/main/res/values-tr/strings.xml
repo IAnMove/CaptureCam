@@ -141,4 +141,34 @@
     <string name="toast_start_failed">Android kaydın başlamasına izin vermedi. CaptureCam\'i açıp tekrar deneyin.</string>
     <string name="toast_open_failed">Kayıt açılamadı</string>
     <string name="toast_save_failed">Android, CaptureCam\'in kaydı kaydetmeyi bitirmesine izin vermedi</string>
+
+    <!-- 1.3: valorar la app, recortar, guardar fotograma, parar sola -->
+    <string name="about_rate">Google Play\'de puan ver</string>
+    <string name="about_rate_hint">Bir dakikanızı alır ve başkalarının uygulamayı bulmasına yardımcı olur</string>
+    <string name="rate_hint_text">CaptureCam\'i beğendiniz mi? Google Play\'de vereceğiniz puan, başkalarının uygulamayı bulmasına yardımcı olur.</string>
+    <string name="rate_hint_rate">Puan ver</string>
+    <string name="rate_hint_later">Hayır, teşekkürler</string>
+    <string name="setting_max_duration">Şu süreden sonra durdur</string>
+    <string-array name="max_duration_labels">
+        <item>Sınır yok</item>
+        <item>1 dk</item>
+        <item>5 dk</item>
+        <item>10 dk</item>
+        <item>30 dk</item>
+        <item>1 sa</item>
+    </string-array>
+    <string name="setting_stop_screen_off">Ekran kapanınca durdur</string>
+    <string name="btn_trim">Kırp</string>
+    <string name="btn_save_frame">Kareyi kaydet</string>
+    <string name="trim_start">Başlangıç: %1$s</string>
+    <string name="trim_end">Bitiş: %1$s</string>
+    <string name="trim_hint">Saklamak istediğiniz kısmı seçin. Kopya en yakın anahtar karede başlar, en fazla 2 saniye önce. Orijinal değişmez.</string>
+    <string name="trim_save">Kopyayı kaydet</string>
+    <string name="trim_progress">Kırpılmış kopya kaydediliyor… %1$d%%</string>
+    <string name="trim_done_title">Kırpılmış kopya kaydedildi</string>
+    <string name="trim_open">Kopyayı aç</string>
+    <string name="trim_failed">Bu video kırpılamadı</string>
+    <string name="trim_too_short">Bu video kırpmak için çok kısa</string>
+    <string name="frame_saved">Görüntü Resimler/CaptureCam klasörüne kaydedildi</string>
+    <string name="frame_failed">Görüntü kaydedilemedi</string>
 </resources>

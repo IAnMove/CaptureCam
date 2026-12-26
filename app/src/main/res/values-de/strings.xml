@@ -141,4 +141,34 @@
     <string name="toast_start_failed">Android hat den Start der Aufnahme nicht erlaubt. Öffne CaptureCam und versuche es erneut.</string>
     <string name="toast_open_failed">Die Aufnahme konnte nicht geöffnet werden</string>
     <string name="toast_save_failed">Android hat CaptureCam das Speichern der Aufnahme nicht abschließen lassen</string>
+
+    <!-- 1.3: valorar la app, recortar, guardar fotograma, parar sola -->
+    <string name="about_rate">Bei Google Play bewerten</string>
+    <string name="about_rate_hint">Dauert nur einen Moment und hilft anderen, die App zu finden</string>
+    <string name="rate_hint_text">Gefällt dir CaptureCam? Eine Bewertung bei Google Play hilft anderen, die App zu finden.</string>
+    <string name="rate_hint_rate">Bewerten</string>
+    <string name="rate_hint_later">Nein, danke</string>
+    <string name="setting_max_duration">Stoppen nach</string>
+    <string-array name="max_duration_labels">
+        <item>Kein Limit</item>
+        <item>1 Min.</item>
+        <item>5 Min.</item>
+        <item>10 Min.</item>
+        <item>30 Min.</item>
+        <item>1 Std.</item>
+    </string-array>
+    <string name="setting_stop_screen_off">Stoppen, wenn der Bildschirm ausgeht</string>
+    <string name="btn_trim">Kürzen</string>
+    <string name="btn_save_frame">Bild speichern</string>
+    <string name="trim_start">Anfang: %1$s</string>
+    <string name="trim_end">Ende: %1$s</string>
+    <string name="trim_hint">Wähle aus, was du behalten willst. Die Kopie beginnt am nächsten Keyframe, bis zu 2 Sekunden früher. Das Original bleibt unverändert.</string>
+    <string name="trim_save">Kopie speichern</string>
+    <string name="trim_progress">Gekürzte Kopie wird gespeichert… %1$d%%</string>
+    <string name="trim_done_title">Gekürzte Kopie gespeichert</string>
+    <string name="trim_open">Kopie öffnen</string>
+    <string name="trim_failed">Video konnte nicht gekürzt werden</string>
+    <string name="trim_too_short">Dieses Video ist zu kurz zum Kürzen</string>
+    <string name="frame_saved">Bild gespeichert unter Bilder/CaptureCam</string>
+    <string name="frame_failed">Bild konnte nicht gespeichert werden</string>
 </resources>

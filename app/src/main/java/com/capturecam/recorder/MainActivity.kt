@@ -40,6 +40,7 @@ class MainActivity : Activity() {
     private lateinit var swFaceCam: Switch
     private lateinit var swControlBubble: Switch
     private lateinit var swHideBubble: Switch
+    private lateinit var rateCard: View
 
     private val handler = Handler(Looper.getMainLooper())
     private var started = false
@@ -91,6 +92,16 @@ class MainActivity : Activity() {
             RecorderService.send(this, RecorderService.ACTION_TOGGLE_PAUSE)
         }
         btnAll.setOnClickListener { startActivity(Intent(this, HistoryActivity::class.java)) }
+
+        // Sugerencia de valorar la app: sale una sola vez (ver maybeShowRateHint) y se quita con cualquiera
+        // de sus dos botones. Al girar la pantalla se conserva si estaba a la vista.
+        rateCard = findViewById(R.id.rateCard)
+        if (savedInstanceState?.getBoolean(STATE_RATE_CARD) == true) rateCard.visibility = View.VISIBLE
+        findViewById<View>(R.id.btnRateNow).setOnClickListener {
+            rateCard.visibility = View.GONE
+            PlayStore.open(this)
+        }
+        findViewById<View>(R.id.btnRateLater).setOnClickListener { rateCard.visibility = View.GONE }
         findViewById<View>(R.id.tvAbout).setOnClickListener {
             startActivity(Intent(this, AboutActivity::class.java))
         }
@@ -120,6 +131,12 @@ class MainActivity : Activity() {
                 settings.countdown = checked
                 if (checked && !canDrawOverlay()) askOverlayPermission(onSkip = null)
             }
+        }
+        val spMaxDuration = bindSpinner(R.id.spMaxDuration, R.array.max_duration_labels,
+            settings.maxDuration) { settings.maxDuration = it }
+        val swStopScreenOff = findViewById<Switch>(R.id.swStopScreenOff).apply {
+            isChecked = settings.stopOnScreenOff
+            setOnCheckedChangeListener { _, checked -> settings.stopOnScreenOff = checked }
         }
         swFaceCam = findViewById<Switch>(R.id.swFaceCam).apply {
             isChecked = settings.faceCam
@@ -171,7 +188,7 @@ class MainActivity : Activity() {
         tvEmpty.visibility = View.GONE
 
         settingsViews = listOf(spCaptureMode, spResolution, spFps, spQuality, spOrientation, spStorage,
-            swAppAudio, swMic, swCountdown, swFaceCam, swHideBubble)
+            swAppAudio, swMic, swCountdown, spMaxDuration, swStopScreenOff, swFaceCam, swHideBubble)
     }
 
     override fun onRequestPermissionsResult(
@@ -198,6 +215,7 @@ class MainActivity : Activity() {
             if (RecorderState.phase == Phase.IDLE) {
                 recentsRetries = 0
                 renderRecents()
+                maybeShowRateHint()
             }
         }
         compressUi.attach()
@@ -212,8 +230,14 @@ class MainActivity : Activity() {
         if (settings.controlBubble) BubbleService.refresh(this) else BubbleService.stop(this)
         render()
         renderRecents()
+        maybeShowRateHint()
         handler.removeCallbacks(ticker)
         if (RecorderState.phase == Phase.RECORDING) handler.post(ticker)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_RATE_CARD, rateCard.visibility == View.VISIBLE)
     }
 
     override fun onStop() {
@@ -231,6 +255,17 @@ class MainActivity : Activity() {
     }
 
     private fun canDrawOverlay() = android.provider.Settings.canDrawOverlays(this)
+
+    /**
+     * Tras la tercera grabación guardada sugiere, una sola vez y sin diálogo, valorar la app en Google Play.
+     * Se marca como enseñada en cuanto aparece, aunque el usuario no la toque.
+     */
+    private fun maybeShowRateHint() {
+        if (RecorderState.phase != Phase.IDLE || RecorderState.saving) return
+        if (!Rules.shouldShowRateHint(settings.savedCount, settings.rateHintShown)) return
+        settings.rateHintShown = true
+        rateCard.visibility = View.VISIBLE
+    }
 
     /** Empieza el flujo de grabación; la primera vez, antes explica el permiso de la cuenta atrás. */
     private fun startRecordingFlow() {
@@ -448,6 +483,7 @@ class MainActivity : Activity() {
         private const val RECENTS_RETRY_MS = 500L
         private const val MAX_RECENTS_RETRIES = 10
         private const val REQ_CAMERA = 10
+        private const val STATE_RATE_CARD = "rate_card"
 
         private var instance: WeakReference<MainActivity>? = null
 

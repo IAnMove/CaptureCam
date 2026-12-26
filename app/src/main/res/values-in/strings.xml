@@ -141,4 +141,34 @@
     <string name="toast_start_failed">Android tidak mengizinkan rekaman dimulai. Buka CaptureCam dan coba lagi.</string>
     <string name="toast_open_failed">Rekaman tidak dapat dibuka</string>
     <string name="toast_save_failed">Android tidak mengizinkan CaptureCam menyelesaikan penyimpanan rekaman</string>
+
+    <!-- 1.3: valorar la app, recortar, guardar fotograma, parar sola -->
+    <string name="about_rate">Beri rating di Google Play</string>
+    <string name="about_rate_hint">Hanya sebentar dan membantu orang lain menemukan aplikasi ini</string>
+    <string name="rate_hint_text">Suka CaptureCam? Rating di Google Play membantu orang lain menemukannya.</string>
+    <string name="rate_hint_rate">Beri rating</string>
+    <string name="rate_hint_later">Tidak, terima kasih</string>
+    <string name="setting_max_duration">Berhenti setelah</string>
+    <string-array name="max_duration_labels">
+        <item>Tanpa batas</item>
+        <item>1 mnt</item>
+        <item>5 mnt</item>
+        <item>10 mnt</item>
+        <item>30 mnt</item>
+        <item>1 jam</item>
+    </string-array>
+    <string name="setting_stop_screen_off">Berhenti saat layar mati</string>
+    <string name="btn_trim">Pangkas</string>
+    <string name="btn_save_frame">Simpan bingkai</string>
+    <string name="trim_start">Awal: %1$s</string>
+    <string name="trim_end">Akhir: %1$s</string>
+    <string name="trim_hint">Pilih bagian yang ingin disimpan. Salinan dimulai dari keyframe terdekat, paling lama 2 detik lebih awal. Video asli tidak berubah.</string>
+    <string name="trim_save">Simpan salinan</string>
+    <string name="trim_progress">Menyimpan salinan yang dipangkas… %1$d%%</string>
+    <string name="trim_done_title">Salinan yang dipangkas disimpan</string>
+    <string name="trim_open">Buka salinan</string>
+    <string name="trim_failed">Video ini tidak dapat dipangkas</string>
+    <string name="trim_too_short">Video ini terlalu pendek untuk dipangkas</string>
+    <string name="frame_saved">Gambar disimpan di Gambar/CaptureCam</string>
+    <string name="frame_failed">Gambar tidak dapat disimpan</string>
 </resources>

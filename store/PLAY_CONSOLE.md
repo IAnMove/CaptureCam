@@ -104,6 +104,30 @@ frontal», pulse Grabar, acepte el aviso y muestre la burbuja moviéndose sobre 
 No he podido comprobar si Play exige una declaración específica para `SYSTEM_ALERT_WINDOW`. Si el revisor lo cuestiona,
 la alternativa es retirar ese permiso y la cuenta atrás en pantalla (quedaría solo en la notificación).
 
+## 6 bis. Cambios de la 1.3 (versionCode 4)
+
+- **Sin permisos nuevos ni tipos de servicio en primer plano nuevos.** El manifiesto pide lo mismo que la 1.2 y sigue
+  sin `INTERNET`. No hay que tocar las declaraciones de la sección 5 ni la de seguridad de los datos: las copias
+  recortadas y los fotogramas (PNG en `Pictures/CaptureCam`) se quedan en el móvil.
+- **Compresión y recorte con la app en segundo plano.** Antes, un hilo suelto: en Android 14+ la app quedaba congelada
+  al salir y la copia se paraba. Ahora, mientras trabaja, la app tiene en marcha un job de JobScheduler sin
+  restricciones (`KeepAliveJob`, `BIND_JOB_SERVICE`). No es un servicio en primer plano, así que **no necesita
+  declaración en Play** (se descartó el tipo `mediaProcessing`, que sí la pide y solo existe en Android 15+). El
+  sistema puede parar el job (Doze, batería baja o, si va justo de recursos, a los 10 minutos); entonces se vuelve a
+  programar y, en el peor caso, la copia sigue al volver a la app, como antes. El aviso «mantén la app abierta» se
+  deja igual hasta comprobarlo en móviles reales.
+- **Tipo `camera` del servicio: se mantiene como en la 1.2.** Se pide siempre que estén concedidos la cámara y
+  «Aparecer encima», aunque la burbuja empiece apagada. Pedirlo solo con la burbuja activa obligaría a quitar la
+  opción de encenderla a mitad de grabación o a añadir el tipo después con `startForeground` desde segundo plano,
+  algo que Android 14+ puede rechazar y que no se ha podido probar. Pedir el tipo no abre la cámara ni enciende su
+  indicador (eso solo pasa al mostrar la burbuja), y la declaración de Play es la misma porque el manifiesto ya
+  declara `camera`. Si un revisor lo cuestiona, el experimento pendiente es pedirlo solo con la burbuja activa y,
+  al encenderla durante la grabación, llamar otra vez a `startForeground` con el tipo `camera` dentro de un
+  `try/catch`.
+- **«Valorar en Google Play»** abre `market://details?id=es.iaen.capturecam` y, si no hay Play Store, la web. La
+  sugerencia sale una sola vez, como tarjeta en la pantalla principal, tras la tercera grabación guardada.
+- **Pruebas JVM:** `app/src/test` usa JUnit 4 solo como `testImplementation`; no entra en la app.
+
 ## 7. Prueba cerrada (cuenta personal)
 
 1. Producción → pruebas → **Pruebas cerradas** → crear pista, subir el `.aab`.
