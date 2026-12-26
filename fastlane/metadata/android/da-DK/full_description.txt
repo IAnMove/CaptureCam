@@ -1,0 +1,38 @@
+CaptureCam er en simpel, gratis skærmoptager uden annoncer, konti eller internetadgang. Dine optagelser forlader aldrig din telefon.
+
+OPTAG HVAD DU VIL
+• Optag hele din skærm eller kun én app
+• Sæt på pause og genoptag når som helst
+• Valgfri 3-2-1 nedtælling på skærmen, så du kan gøre dig klar
+• Hurtigindstillingsfelt til at starte og stoppe uden at åbne appen
+• Betjeningselementer direkte i notifikationen
+• Valgfri flydende knap og rund boble med frontkameraet (facecam). Dit ansigt optages kun, når du optager hele skærmen
+
+DINE VIDEOER, DIN MÅDE
+• Vælg opløsning (op til din skærms oprindelige størrelse), billeder pr. sekund og kvalitet
+• Stående, liggende eller automatisk orientering
+• Optager app-lyd (tændt som standard) og eventuelt mikrofonen
+• Gemt som standard MP4-filer i Film eller Downloads, klar til deling
+• Kan stoppe af sig selv efter 1 min til 1 t, eller når skærmen slukkes
+
+INDBYGGET GALLERI
+• Gennemse dine seneste optagelser i et rent gitter
+• Forhåndsvis dem inde i appen
+• Del, åbn med en anden app eller slet med et tryk
+• Komprimer eller beskær en optagelse: der gemmes en kopi, og originalen bevares
+• Gem et hvilket som helst billede fra en optagelse
+
+PRIVAT BY DESIGN
+• Ingen annoncer og ingen sporingsværktøjer
+• Appen har ikke engang internettilladelse, så den kan ikke sende noget nogen steder hen
+• Gratis og open source
+
+GODT AT VIDE
+• Kræver Android 11 eller nyere
+• App-lyd afhænger af hver app: apps der blokerer lydoptagelse, og beskyttet indhold, optages uden lyd
+• Apps der blokerer skærmoptagelse (nogle bank- eller videoapps) vil fremstå sorte
+• Den valgfri tilladelse "Vis over andre apps" bruges kun til nedtællingen, kameraboblen og den flydende knap
+
+Spørgsmål eller ideer? Find kildekoden og kontaktoplysninger inde i appen under "Om CaptureCam".
+
+Appens brugerflade er på engelsk.

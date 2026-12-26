@@ -1,0 +1,38 @@
+CaptureCam je jednostavan, besplatan snimač zaslona bez reklama, bez računa i bez pristupa internetu. Vaše snimke nikada ne napuštaju vaš telefon.
+
+SNIMITE ŠTO ŽELITE
+• Snimite cijeli zaslon ili samo jednu aplikaciju
+• Zaustavite i nastavite u bilo kojem trenutku
+• Opcionalno odbrojavanje 3-2-1 na zaslonu kako biste se mogli pripremiti
+• Pločica u Brzim postavkama za pokretanje i zaustavljanje bez otvaranja aplikacije
+• Kontrole direktno u obavijesti
+• Neobavezni plutajući gumb i okrugli oblačić prednje kamere (facecam). Vaše se lice snima samo kad snimate cijeli zaslon
+
+VAŠI VIDEOZAPISI, NA VAŠ NAČIN
+• Odaberite rezoluciju (do izvorne veličine vašeg zaslona), broj slika u sekundi i kvalitetu
+• Portretna, pejzažna ili automatska orijentacija
+• Snima zvuk aplikacije (zadano uključeno) i, opcionalno, mikrofon
+• Spremljeno kao standardne MP4 datoteke u Filmovima ili Preuzimanjima, spremno za dijeljenje
+• Može se sam zaustaviti nakon 1 min do 1 h ili kad se zaslon ugasi
+
+UGRAĐENA GALERIJA
+• Pregledajte svoje nedavne snimke u preglednoj mreži
+• Pregledajte ih unutar aplikacije
+• Podijelite, otvorite s drugom aplikacijom ili izbrišite jednim dodirom
+• Komprimirajte ili skratite snimku: sprema se kopija, a izvornik ostaje
+• Spremite bilo koji kadar snimke kao sliku
+
+PRIVATNOST PO DIZAJNU
+• Bez reklama i bez programa za praćenje
+• Aplikacija nema čak ni dozvolu za internet, tako da ne može ništa slati nikamo
+• Besplatno i otvorenog koda
+
+DOBRO JE ZNATI
+• Zahtijeva Android 11 ili noviji
+• Zvuk aplikacije ovisi o svakoj aplikaciji: aplikacije koje blokiraju snimanje zvuka i zaštićeni sadržaj snimaju se bez zvuka
+• Aplikacije koje blokiraju snimanje zaslona (neke bankarske ili video aplikacije) će se prikazivati crno
+• Opcionalna dozvola "Prikaz preko drugih aplikacija" koristi se samo za odbrojavanje, oblačić kamere i plutajući gumb
+
+Imate pitanja ili ideje? Pronađite izvorni kod i kontakt podatke unutar aplikacije, pod "O aplikaciji CaptureCam".
+
+Sučelje aplikacije je na engleskom jeziku.

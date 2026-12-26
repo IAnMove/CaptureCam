@@ -1,0 +1,38 @@
+CaptureCam on yksinkertainen, ilmainen näytön tallennusohjelma ilman mainoksia, tilejä tai internetyhteyttä. Tallenteet eivät koskaan poistu puhelimestasi.
+
+TALLENNA MITÄ HALUAT
+• Tallenna koko näyttö tai vain yksi sovellus
+• Keskeytä ja jatka milloin tahansa
+• Valinnainen näytöllä näkyvä 3-2-1-lähtölaskenta, jotta voit valmistautua
+• Pika-asetusten ruutu aloittamiseen ja lopettamiseen ilman sovelluksen avaamista
+• Ohjaimet suoraan ilmoituksessa
+• Valinnainen kelluva painike ja pyöreä etukameran kupla (facecam). Kasvosi tallentuvat vain, kun tallennat koko näytön
+
+VIDEOSI, TAVALLASI
+• Valitse tarkkuus (näyttösi alkuperäiseen kokoon asti), kuvataajuus ja laatu
+• Pysty-, vaaka- tai automaattinen suunta
+• Tallentaa sovelluksen äänen (oletuksena päällä) ja halutessasi mikrofonin
+• Tallennetaan tavallisina MP4-tiedostoina Elokuvat- tai Lataukset-kansioon, valmiina jaettavaksi
+• Voi pysähtyä itsestään 1 min – 1 tunnin kuluttua tai kun näyttö sammuu
+
+SISÄÄNRAKENNETTU GALLERIA
+• Selaa viimeisimpiä tallenteitasi selkeässä ruudukossa
+• Esikatsele niitä sovelluksessa
+• Jaa, avaa toisella sovelluksella tai poista napauttamalla
+• Pakkaa tai leikkaa tallennetta: kopio tallennetaan ja alkuperäinen säilyy
+• Tallenna mikä tahansa tallenteen ruutu kuvana
+
+YKSITYINEN SUUNNITTELULTAAN
+• Ei mainoksia eikä seurantaa
+• Sovelluksella ei ole edes internet-lupaa, joten se ei voi lähettää mitään minnekään
+• Ilmainen ja avoimen lähdekoodin
+
+HYVÄ TIETÄÄ
+• Vaatii Android 11:n tai uudemman
+• Sovelluksen ääni riippuu jokaisesta sovelluksesta: sovellukset, jotka estävät äänenkaappauksen, ja suojattu sisältö tallennetaan ilman ääntä
+• Sovellukset, jotka estävät näytönkaappauksen (jotkin pankki- tai videosovellukset) näkyvät mustina
+• Valinnaista "Näytä muiden sovellusten päällä" -lupaa käytetään vain lähtölaskentaan, kamerakuplaan ja kelluvaan painikkeeseen
+
+Kysymyksiä tai ideoita? Löydät lähdekoodin ja yhteystiedot sovelluksen sisältä kohdasta "Tietoja CaptureCam".
+
+Sovelluksen käyttöliittymä on englanniksi.

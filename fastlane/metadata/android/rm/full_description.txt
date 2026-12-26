@@ -1,0 +1,38 @@
+CaptureCam è in simpel e gratuit program per registrar tes visur senza reclamas, senza contos e senza access ad internet. Tias registraziuns restan sempre sin tes telefonin.
+
+REGISTRESCHA QUAI CHE TI VULS
+• Registrescha tut tes visur u mo ina app
+• Pausa e cuntinuescha da tut temp
+• Cuntà 3-2-1 opziunal sin il visur per ta preparar
+• Chaglina en ils parameters sveltrs per cumenzar e finir senza avrir l'app
+• Controlla direct en la notificaziun
+• Buttun flottant e bulla radunda cun la camera frontala (facecam), opziunals. Tia fatscha vegn registrada mo cun registrar l'entir visur
+
+TIAS VIDEOS, A TIA MODA
+• Tscherna la resuluziun (fin a la grondezza nativa da tes visur), ils cudeschs per secunda e la qualitad
+• Furmat vertical, orizontal u orientaziun automatica
+• Registrescha il tun da l'app (activ per standard) e, opziunalmain, il microfon
+• Memorisà sco datotecas MP4 standards en films u telechargiadas, prontà per cundivider
+• Po sa fermar da sasez suenter 1 min fin 1 h, u cura che il visur sa stizza
+
+GALLARIA INTEGRADA
+• Tschercha tias registraziuns recentas en ina graticla netta
+• Prevista enavant en l'app
+• Cundivida, avra cun in'autra app u stizza cun in clic
+• Cumprimer u scursanir ina registraziun: ina copia vegn memorisada e l'original resta
+• Memorisar mintga maletg d'ina registraziun sco foto
+
+PRIVAT PER DESIGN
+• Naginas reclamas e nagins tracer
+• L'app na ha betg ina giada la permissiun d'internet, aschia ch'ella na po betg trametter nagut nua ch'i saja
+• Gratuita ed open source
+
+BON DA SAVAIR
+• Dovra Android 11 u pli nov
+• Il tun da l'app dependa da mintga app: apps che blocchan la registraziun audio e cuntegn protegì vegnan registrads senza tun
+• Apps che blocchan la registraziun dal visur (tschertas apps da bancas u da video) vegnan mussadas sco nair
+• La permissiun opziunala «Mussar sur autras apps» vegn duvrada mo per il cuntà enavos, la bulla da la camera ed il buttun flottant
+
+Dumondas u ideas? Chattà il code da funtauna e detagls da contact en l'app sut «Davart CaptureCam».
+
+L'interfatscha da l'app è en englais.

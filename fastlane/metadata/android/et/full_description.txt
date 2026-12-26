@@ -1,0 +1,38 @@
+CaptureCam on lihtne, tasuta ekraanisalvesti ilma reklaamide, kontode ja internetiühenduseta. Sinu salvestused ei lahku kunagi su telefonist.
+
+SALVESTA, MIDA SOOVID
+• Salvesta kogu ekraani või ainult ühe rakenduse tööd
+• Paus ja jätkamine igal ajal
+• Valikuline ekraani peal kuvatav 3-2-1 loendus, et saaksid valmis
+• Kiirseadete paneel salvestamise alustamiseks ja peatamiseks ilma rakendust avamata
+• Juhtnupud otse teavituses
+• Valikuline ujuv nupp ja ümmargune esikaamera mull (facecam). Sinu nägu salvestub ainult siis, kui salvestad kogu ekraani
+
+SINU VIDEOD, SINU MOODI
+• Vali eraldusvõime (kuni ekraani algsuuruseni), kaadrisagedus ja kvaliteet
+• Püst-, rõht- või automaatne paigutus
+• Salvestab rakenduse heli (vaikimisi sisse lülitatud) ja valikuliselt mikrofoni
+• Salvestatakse standardsete MP4-failidena kausta Movies või Downloads, valmis jagamiseks
+• Võib ise peatuda 1 min kuni 1 h pärast või ekraani kustumisel
+
+SISSEEHITATUD GALERII
+• Sirvi oma hiljutisi salvestusi puhas võrgustikus
+• Vaata eelvaadet rakenduses
+• Jaga, ava teise rakendusega või kustuta ühe puudutusega
+• Tihenda või kärbi salvestist: salvestatakse koopia ja originaal jääb alles
+• Salvesta salvestise mis tahes kaader pildina
+
+PRIVAATSUST ARVESTAV DISAIN
+• Ei reklaame ega jälgijaid
+• Rakendusel pole isegi internetiluba, seega ei saa see midagi kuhugi saata
+• Tasuta ja avatud lähtekoodiga
+
+HEA TEADA
+• Nõuab Android 11 või uuemat
+• Rakenduse heli sõltub iga rakenduse seadetest: rakendused, mis blokeerivad helisalvestuse, ja kaitstud sisu salvestatakse ilma helita
+• Rakendused, mis blokeerivad ekraanisalvestuse (mõned panga- või videorakendused), kuvatakse mustana
+• Valikulist luba „Kuva teiste rakenduste peal“ kasutatakse ainult loenduse, kaameramulli ja ujuva nupu jaoks
+
+Küsimused või ideed? Leia lähtekood ja kontaktandmed rakenduses jaotises „Teave CaptureCam kohta".
+
+Rakenduse liides on inglise keeles.

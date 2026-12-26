@@ -1,0 +1,4 @@
+• Opsyonal na lumulutang na button at bilog na bubble ng front camera (facecam). Makukunan lang ang mukha mo kapag buong screen ang nire-record
+• I-compress o putulin ang recording: may ise-save na kopya at mananatili ang orihinal
+• I-save ang kahit anong frame ng recording bilang larawan
+• Puwedeng kusang huminto pagkalipas ng 1 min hanggang 1 oras, o kapag namatay ang screen

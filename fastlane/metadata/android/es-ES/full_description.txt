@@ -1,41 +1,40 @@
-CaptureCam es un grabador de pantalla sencillo y gratuito, sin anuncios, sin cuentas y sin acceso a internet. Tus grabaciones no salen de tu móvil.
+CaptureCam es un grabador de pantalla gratuito y de código abierto, sin anuncios y sin marca de agua. Graba la pantalla de tu móvil con el sonido interno de las apps y, si quieres, también con el micrófono. Sin cuentas y sin acceso a internet: tus vídeos no salen de tu móvil salvo que tú los compartas.
+
+Este grabador de pantalla está pensado para ser sencillo: un toque en el botón de Ajustes rápidos, cuenta atrás de 3, 2, 1 y a grabar. Úsalo para grabar partidas, tutoriales, videollamadas o cualquier cosa que quieras enseñar. Y sin marca de agua: este grabador de pantalla deja tus vídeos limpios y listos para compartir.
 
 GRABA LO QUE QUIERAS
 • Graba toda la pantalla o solo una app
 • Pausa y reanuda cuando quieras
-• Cuenta atrás opcional de 3, 2, 1 en pantalla para prepararte
+• Cuenta atrás opcional de 3, 2, 1 en pantalla
 • Ajuste rápido para empezar y parar sin abrir la app
 • Controles en la propia notificación
-• «Botón flotante» opcional para empezar, pausar y parar sin abrir la app. Puede ocultarse mientras grabas y volver desde la notificación
-• «Burbuja con cámara frontal» opcional (facecam): tu cara en una burbuja redonda encima de la pantalla. Arrástrala donde quieras y tócala para cambiar su tamaño
+• «Botón flotante» opcional para empezar, pausar y parar sin abrir la app
+• «Burbuja con cámara frontal» opcional (facecam): tu cara en una burbuja redonda encima de la pantalla. Arrástrala donde quieras y tócala para cambiar su tamaño. Solo sale en el vídeo cuando grabas la pantalla completa
 
 TUS VÍDEOS, A TU MANERA
-• Elige resolución (hasta el tamaño nativo de tu pantalla), fotogramas por segundo y calidad
+• Elige resolución (hasta la nativa de tu pantalla), fotogramas por segundo y calidad
 • Orientación vertical, horizontal o automática
-• Graba el sonido de las apps (audio interno, activado por defecto) y, si quieres, el micrófono
-• Sin marca de agua y sin límite de tiempo
-• Puede parar sola al cabo de 1 min a 1 h, o al apagar la pantalla
-• Se guardan como archivos MP4 estándar en Películas o Descargas, listos para compartir
+• Sonido interno de las apps (activado por defecto) y micrófono opcional
+• Archivos MP4 estándar en Películas o Descargas, sin marca de agua
+• Sin límite de tiempo, o que pare sola al cabo de 1 min a 1 h, o al apagar la pantalla
 
 GALERÍA INTEGRADA
-• Mira tus grabaciones recientes en una cuadrícula limpia
+• Mira tus grabaciones en una cuadrícula
 • Previsualízalas dentro de la app
 • Comparte, abre con otra app o elimina con un toque
-• Comprimir: guarda una copia más pequeña de un vídeo junto al original, que se conserva
 • Recortar: quédate solo con la parte que quieras. Guarda una copia sin recodificar y el original se conserva
+• Comprimir: guarda una copia más pequeña junto al original
 • Guarda cualquier fotograma de una grabación como imagen
 
 PRIVADA POR DISEÑO
-• Sin anuncios ni rastreadores
-• La app ni siquiera tiene permiso de internet, así que no puede enviar nada a ningún sitio
-• La cámara solo se usa mientras la burbuja de la cámara está activada, y su imagen solo se guarda dentro de tu vídeo
-• Gratuita y de código abierto
+• Sin anuncios, sin rastreadores y sin cuentas
+• La app ni siquiera tiene permiso de internet: no puede enviar nada a ningún sitio
+• La cámara solo se usa mientras la burbuja está activada, y su imagen solo se guarda dentro de tu vídeo
+• Código abierto con licencia Apache-2.0: https://github.com/IAnMove/CaptureCam
 
 CONVIENE SABER
 • Requiere Android 11 o superior
-• El sonido de las apps depende de cada app: las que bloquean la captura de audio y el contenido protegido se graban sin sonido
-• Las apps que bloquean la captura de pantalla (algunas bancarias o de vídeo) se verán en negro
-• Tu cara solo sale en el vídeo cuando grabas la pantalla completa
-• El permiso opcional «Aparecer encima» solo se usa para mostrar la cuenta atrás, la burbuja de la cámara y el botón flotante
-
-¿Dudas o ideas? Encuentra el código fuente y los datos de contacto dentro de la app, en «Acerca de CaptureCam».
+• El contenido protegido y las apps que bloquean la captura de audio se graban sin sonido
+• Las apps que bloquean la captura de pantalla (algunas bancarias o de vídeo) se ven en negro
+• El permiso opcional «Aparecer encima» solo se usa para la cuenta atrás, la burbuja de la cámara y el botón flotante
+• Disponible en 24 idiomas

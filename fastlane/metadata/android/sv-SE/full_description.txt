@@ -1,0 +1,38 @@
+CaptureCam är en enkel, gratis skärminspelare utan annonser, utan konton och utan internetåtkomst. Dina inspelningar lämnar aldrig din telefon.
+
+SPELA IN VAD DU VILL
+• Spela in hela skärmen eller bara en app
+• Pausa och återuppta när som helst
+• Valfri nedräkning 3-2-1 på skärmen, så du kan förbereda dig
+• Snabbinställningsruta för att starta och stoppa utan att öppna appen
+• Kontroller direkt i aviseringen
+• Valfri flytande knapp och rund bubbla med frontkameran (facecam). Ditt ansikte spelas bara in när du spelar in hela skärmen
+
+DINA VIDEOR, PÅ DITT SÄTT
+• Välj upplösning (upp till skärmens ursprungliga storlek), bildrutor per sekund och kvalitet
+• Stående, liggande eller automatisk orientering
+• Spelar in appljud (på som standard) och, valfritt, mikrofonen
+• Sparas som vanliga MP4-filer i Filmer eller Hämtade filer, redo att delas
+• Kan stoppa av sig själv efter 1 min till 1 tim, eller när skärmen släcks
+
+INBYGGT GALLERI
+• Bläddra bland dina senaste inspelningar i ett rent rutnät
+• Förhandsgranska dem inuti appen
+• Dela, öppna med en annan app eller radera med en tryckning
+• Komprimera eller klipp en inspelning: en kopia sparas och originalet finns kvar
+• Spara valfri bildruta ur en inspelning som bild
+
+PRIVAT I GRUNDEN
+• Inga annonser och inga spårare
+• Appen har inte ens internetbehörighet, så den kan inte skicka något någonstans
+• Gratis och öppen källkod
+
+BRA ATT VETA
+• Kräver Android 11 eller nyare
+• Appljud beror på varje app: appar som blockerar ljudinspelning och skyddat innehåll spelas in utan ljud
+• Appar som blockerar skärminspelning (vissa bank- eller videoappar) kommer att visas svarta
+• Den valfria behörigheten "Visa över andra appar" används endast för nedräkningen, kamerabubblan och den flytande knappen
+
+Frågor eller idéer? Hitta källkoden och kontaktuppgifter i appen, under "Om CaptureCam".
+
+Appens gränssnitt är på engelska.

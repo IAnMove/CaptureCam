@@ -1,0 +1,38 @@
+CaptureCam është një regjistrues ekrani i thjeshtë dhe falas pa reklama, pa llogari dhe pa qasje në internet. Regjistrimet e tua nuk largohen kurrë nga telefoni yt.
+
+REGJISTRO ÇKA TË DUASH
+• Regjistro të gjithë ekranin ose vetëm një aplikacion
+• Ndërprit dhe vazhdo në çdo moment
+• Numëratje mbrapsht 3-2-1 në ekran (opsionale), që të mund të përgatitesh
+• Pllakëz në Cilësimet e Shpejta për të filluar dhe ndaluar pa hapur aplikacionin
+• Kontrolle direkt në njoftim
+• Opsionale: buton pluskues dhe flluskë e rrumbullakët me kamerën e përparme (facecam). Fytyra jote regjistrohet vetëm kur regjistron gjithë ekranin
+
+VIDEOT E TUA, SI TI I DO
+• Zgjidh rezolucionin (deri në madhësinë origjinale të ekranit tënd), kuadrot për sekondë dhe cilësinë
+• Orientim portret, peizazh ose automatik
+• Regjistron zërin e aplikacionit (i aktivizuar si parazgjedhje) dhe, me dëshirë, mikrofonin
+• Ruhen si skedarë të standardit MP4 në Filma ose Shkarkime, gati për t'u ndarë
+• Mund të ndalet vetë pas 1 min deri në 1 orë, ose kur fiket ekrani
+
+GALERI E INTEGRUAR
+• Shfleto regjistrimet e tua të fundit në një rrjet të pastër
+• Shikoji paraprakisht brenda aplikacionit
+• Ndaj, hap me një aplikacion tjetër ose fshi me një prekje
+• Ngjesh ose shkurto një regjistrim: ruhet një kopje dhe origjinali mbetet
+• Ruaj çdo kuadër të regjistrimit si imazh
+
+PRIVAT SIPAS DIZAJNIT
+• Pa reklama dhe pa gjurmues
+• Aplikacioni nuk ka as lejen e internetit, prandaj nuk mund të dërgojë asgjë askund
+• Falas dhe me burim të hapur
+
+MIRË PËR T'U DITUR
+• Kërkon Android 11 ose më të ri
+• Zëri i aplikacionit varet nga çdo aplikacion: aplikacionet që bllokojnë regjistrimin e audios dhe përmbajtjen e mbrojtur regjistroren pa zë
+• Aplikacionet që bllokojnë regjistrimin e ekranit (disa aplikacione bankare ose video) do të shfaqen të zeza
+• Leja opsionale "Shfaq mbi aplikacione të tjera" përdoret vetëm për numërimin mbrapsht, flluskën e kamerës dhe butonin pluskues
+
+Pyetje ose ide? Gjej kodin burimor dhe detajet e kontaktit brenda aplikacionit, nën "Rreth CaptureCam".
+
+Ndërfaqja e aplikacionit është në anglisht.

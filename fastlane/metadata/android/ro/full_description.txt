@@ -1,0 +1,38 @@
+CaptureCam este un înregistrator de ecran simplu și gratuit, fără reclame, fără conturi și fără acces la internet. Înregistrările tale nu părăsesc niciodată telefonul.
+
+ÎNREGISTREAZĂ CE VREI
+• Înregistrează tot ecranul sau doar o aplicație
+• Pune pauză și reia oricând
+• Numărătoare inversă 3-2-1 opțională pe ecran, ca să te pregătești
+• Plachetă în Setări rapide pentru a porni și opri fără a deschide aplicația
+• Comenzi direct în notificare
+• Opțional: buton plutitor și bulă rotundă cu camera frontală (facecam). Fața ta apare doar când înregistrezi tot ecranul
+
+VIDEOCLIPURILE TALE, CUM VREI TU
+• Alege rezoluția (până la dimensiunea nativă a ecranului), cadrele pe secundă și calitatea
+• Orientare portret, peisaj sau automată
+• Înregistrează sunetul aplicației (activat implicit) și, opțional, microfonul
+• Salvate ca fișiere MP4 standard în Movies sau Downloads, gata de partajat
+• Se poate opri singură după 1 min până la 1 h sau când se stinge ecranul
+
+GALERIE INTEGRATĂ
+• Răsfoiește înregistrările recente într-o grilă curată
+• Previzualizează-le în aplicație
+• Partajează, deschide cu altă aplicație sau șterge cu o atingere
+• Comprimă sau taie o înregistrare: se salvează o copie, iar originalul se păstrează
+• Salvează orice cadru al unei înregistrări ca imagine
+
+PRIVAT PRIN DESIGN
+• Fără reclame și fără urmăritori
+• Aplicația nu are nici măcar permisiunea de internet, deci nu poate trimite nimic nicăieri
+• Gratuită și open source
+
+BINE DE ȘTIUT
+• Necesită Android 11 sau mai nou
+• Sunetul aplicației depinde de fiecare aplicație: aplicațiile care blochează captura audio și conținutul protejat sunt înregistrate fără sunet
+• Aplicațiile care blochează captura ecranului (unele aplicații bancare sau video) vor apărea negre
+• Permisiunea opțională „Afișare peste alte aplicații“ este folosită doar pentru numărătoarea inversă, bula camerei și butonul plutitor
+
+Întrebări sau idei? Găsește codul sursă și detaliile de contact în aplicație, la secțiunea „Despre CaptureCam".
+
+Interfața aplicației este în limba engleză.

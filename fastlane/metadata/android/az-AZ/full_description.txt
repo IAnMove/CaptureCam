@@ -1,0 +1,38 @@
+CaptureCam sadə, pulsuz ekran yazıcısıdır, heç bir reklam, hesab və internet girişi yoxdur. Qeydləriniz heç vaxt telefonunuzdan çıxmır.
+
+İSTƏDİYİNİZİ QEYD EDİN
+• Bütün ekranınızı və ya yalnız bir tətbiqi qeyd edin
+• İstənilən vaxt fasilə verin və davam edin
+• Hazırlaşa bilməniz üçün ekranda ixtiyari 3-2-1 geri sayım
+• Tətbiqi açmadan başlatmaq və dayandırmaq üçün Sürətli Parametrlər xanası
+• Bildiriş panelində birbaşa idarəetmə
+• İstəyə bağlı üzən düymə və dəyirmi ön kamera qabarcığı (facecam). Üzünüz yalnız bütün ekranı yazanda görünür
+
+VİDEOLARINIZ, SİZİN ÜSLUBUNUZDAKI
+• Təsvir ayırdetməsini (ekranınızın əsl ölçüsünə qədər), saniyədə kadr sayını və keyfiyyəti seçin
+• Portret, landşaft və ya avtomatik oriyentasiya
+• Tətbiq səsini (default olaraq açıqdır) və ixtiyari olaraq mikrofonu qeyd edir
+• Filmlər və ya Yükləmələr qovluğunda standart MP4 faylları kimi saxlanılır, paylaşmağa hazırdır
+• 1 dəqiqədən 1 saata qədər vaxtdan sonra və ya ekran sönəndə özü dayana bilər
+
+DAXİLİ QALEREYa
+• Son qeydlərinizi təmiz şəbəkə görünüşündə nəzərdən keçirin
+• Onları tətbiq daxilində önizləyin
+• Bir toxunuşla paylaşın, başqa tətbiqlə açın və ya silin
+• Yazını sıxın və ya kəsin: surət saxlanılır, orijinal qalır
+• Yazının istənilən kadrını şəkil kimi saxlayın
+
+DİZAYN OLARAQ ŞƏXSİ
+• Reklam və izləyicilər yoxdur
+• Tətbiqdə hətta internet icazəsi belə yoxdur, ona görə heç bir məlumat heç yerə göndərə bilməz
+• Pulsuz və açıq mənbəli
+
+BİLMƏK YAXŞIDIR
+• Android 11 və ya daha yeni versiya tələb olunur
+• Tətbiq səsi hər bir tətbiqdən asılıdır: səs çəkilişini bloklayan tətbiqlər və qorunan məzmun səssiz qeyd edilir
+• Ekran çəkilişini bloklayan tətbiqlər (bəzi bank və ya video tətbiqləri) qara görünəcək
+• İxtiyari "Digər tətbiqlərin üzərində göstər" icazəsi yalnız geri sayım, kamera qabarcığı və üzən düymə üçün istifadə olunur
+
+Suallarınız və ya fikirləriniz var? Mənbə kodunu və əlaqə məlumatlarını tətbiq daxilində "CaptureCam haqqında" bölməsində tapa bilərsiniz.
+
+Tətbiqin interfeysi ingilis dilindədir.

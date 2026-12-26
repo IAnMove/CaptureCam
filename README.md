@@ -46,7 +46,7 @@ The app has no dependencies beyond the Android framework.
 | --- | --- |
 | `app/src/main/java/com/capturecam/recorder` | App code (Kotlin) |
 | `app/src/main/res/values-*` | Translations |
-| `fastlane/metadata/android/` | Google Play listing in [fastlane supply](https://docs.fastlane.tools/actions/supply/) layout: texts and release notes in 24 languages, screenshots and graphics |
+| `fastlane/metadata/android/` | Google Play listing in [fastlane supply](https://docs.fastlane.tools/actions/supply/) layout: texts and release notes in 87 languages, screenshots and graphics |
 | `store/PLAY_CONSOLE.md` | Step-by-step guide to the Play Console (in Spanish) |
 | `tools/check_i18n.py` | Validates translations and Play listing length limits |
 | `tools/make_graphics.sh` | Regenerates the Play icon and feature graphic |

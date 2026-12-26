@@ -1,0 +1,4 @@
+• Volitelné plovoucí tlačítko a kulatá bublina přední kamery (facecam). Váš obličej se nahraje, jen když nahráváte celou obrazovku
+• Komprimujte nebo zkraťte nahrávku: uloží se kopie a originál zůstane
+• Uložte libovolný snímek nahrávky jako obrázek
+• Může se samo zastavit po 1 min až 1 h nebo při zhasnutí obrazovky

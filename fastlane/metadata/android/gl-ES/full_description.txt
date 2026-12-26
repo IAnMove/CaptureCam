@@ -1,0 +1,38 @@
+CaptureCam é un gravador de pantalla simple e gratuíto sen anuncios, sen contas e sen acceso a internet. As túas gravacións nunca saen do teu teléfono.
+
+GRAVA O QUE QUEIRAS
+• Grava toda a pantalla ou só unha aplicación
+• Pausa e retoma en calquera momento
+• Conta atrás opcional 3-2-1 na pantalla, para que te prepares
+• Mosaico de Axustes rápidos para iniciar e deter sen abrir a aplicación
+• Controis directamente na notificación
+• Botón flotante e burbulla redonda coa cámara frontal (facecam), opcionais. A túa cara só sae cando gravas a pantalla completa
+
+OS TEUS VÍDEOS, Á TÚA MANEIRA
+• Escolle resolución (ata o tamaño nativo da túa pantalla), fotogramas por segundo e calidade
+• Orientación vertical, horizontal ou automática
+• Grava o son da aplicación (activado por defecto) e, opcionalmente, o micrófono
+• Gardado como ficheiros MP4 estándar en Películas ou Descargas, listos para compartir
+• Pode parar soa ao cabo de 1 min a 1 h, ou ao apagar a pantalla
+
+GALERÍA INTEGRADA
+• Explora as túas gravacións recentes nunha grade limpa
+• Previsualizaas dentro da aplicación
+• Comparte, abre con outra aplicación ou elimina cun toque
+• Comprime ou recorta unha gravación: gárdase unha copia e o orixinal consérvase
+• Garda calquera fotograma dunha gravación como imaxe
+
+PRIVADO POR DESEÑO
+• Sen anuncios e sen rastrexadores
+• A aplicación nin sequera ten permiso de internet, polo que non pode enviar nada a ningures
+• Gratuíta e de código aberto
+
+BO SABER
+• Require Android 11 ou superior
+• O son da aplicación depende de cada aplicación: as aplicacións que bloquean a captura de audio e o contido protexido grávanse sen son
+• As aplicacións que bloquean a captura de pantalla (algunhas aplicacións bancarias ou de vídeo) aparecerán en negro
+• O permiso opcional «Mostrar sobre outras aplicacións» só se usa para a conta atrás, a burbulla da cámara e o botón flotante
+
+Tes preguntas ou ideas? Atopa o código fonte e os datos de contacto dentro da aplicación, en «Acerca de CaptureCam».
+
+A interface da aplicación está en inglés.

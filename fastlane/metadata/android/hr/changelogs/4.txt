@@ -1,0 +1,4 @@
+• Neobavezni plutajući gumb i okrugli oblačić prednje kamere (facecam). Vaše se lice snima samo kad snimate cijeli zaslon
+• Komprimirajte ili skratite snimku: sprema se kopija, a izvornik ostaje
+• Spremite bilo koji kadar snimke kao sliku
+• Može se sam zaustaviti nakon 1 min do 1 h ili kad se zaslon ugasi

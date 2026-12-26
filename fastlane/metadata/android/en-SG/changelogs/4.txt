@@ -1,0 +1,1 @@
+New: trim the start and end of a recording (saved as a copy, without re-encoding), save any frame as an image, stop recording automatically after a set time or when the screen turns off, and "Rate on Google Play" in About.

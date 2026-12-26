@@ -1,0 +1,4 @@
+• Opsionale: buton pluskues dhe flluskë e rrumbullakët me kamerën e përparme (facecam). Fytyra jote regjistrohet vetëm kur regjistron gjithë ekranin
+• Ngjesh ose shkurto një regjistrim: ruhet një kopje dhe origjinali mbetet
+• Ruaj çdo kuadër të regjistrimit si imazh
+• Mund të ndalet vetë pas 1 min deri në 1 orë, ose kur fiket ekrani

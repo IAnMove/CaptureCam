@@ -1,1 +1,1 @@
-Screen recorder with internal audio & facecam. No watermark, no ads, no internet
+Screen recorder, no ads or watermark. Internal audio, facecam, open source

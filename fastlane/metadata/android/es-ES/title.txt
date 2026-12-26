@@ -1,1 +1,1 @@
-CaptureCam: Grabar pantalla
+CaptureCam: Grabador pantalla

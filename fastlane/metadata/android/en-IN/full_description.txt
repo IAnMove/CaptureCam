@@ -1,0 +1,40 @@
+CaptureCam is a free, open-source screen recorder with no ads and no watermark. Record your phone's screen with internal app audio and, if you want, the microphone too. No accounts and no internet access: your videos never leave your phone unless you share them.
+
+This screen recorder is built to be simple: tap the Quick Settings tile, get a 3-2-1 countdown and you're recording. Use it to capture gameplay, tutorials, video calls or anything you want to show. And with no watermark, this screen recorder keeps your videos clean and ready to share.
+
+RECORD WHAT YOU WANT
+• Record your whole screen or just one app
+• Pause and resume at any time
+• Optional on-screen 3-2-1 countdown
+• Quick Settings tile to start and stop without opening the app
+• Controls right in the notification
+• Optional "Floating button" to start, pause and stop without opening the app
+• Optional "Front camera bubble" (facecam): your face in a round bubble over the screen. Drag it anywhere and tap it to change its size. It only appears in the video when you record the entire screen
+
+YOUR VIDEOS, YOUR WAY
+• Choose resolution (up to your screen's native size), frame rate and quality
+• Portrait, landscape or automatic orientation
+• Internal app audio (on by default) and optional microphone
+• Standard MP4 files in Movies or Downloads, with no watermark
+• No time limit, or stop on its own after 1 min to 1 h, or when the screen turns off
+
+BUILT-IN GALLERY
+• Browse your recordings in a clean grid
+• Preview them inside the app
+• Share, open with another app or delete in a tap
+• Trim: keep only the part you want. It saves a copy without re-encoding, and the original is kept
+• Compress: saves a smaller copy next to the original
+• Save any frame of a recording as an image
+
+PRIVATE BY DESIGN
+• No ads, no trackers, no accounts
+• The app doesn't even have the internet permission: it cannot send anything anywhere
+• The camera is only used while the camera bubble is on, and its image is only saved inside your video
+• Open source under the Apache-2.0 license: https://github.com/IAnMove/CaptureCam
+
+GOOD TO KNOW
+• Requires Android 11 or newer
+• Protected content and apps that block audio capture are recorded without sound
+• Apps that block screen capture (some banking or video apps) appear black
+• The optional "Display over other apps" permission is only used for the countdown, the camera bubble and the floating button
+• Available in 24 languages

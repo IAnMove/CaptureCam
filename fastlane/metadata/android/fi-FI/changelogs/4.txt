@@ -1,0 +1,4 @@
+• Valinnainen kelluva painike ja pyöreä etukameran kupla (facecam). Kasvosi tallentuvat vain, kun tallennat koko näytön
+• Pakkaa tai leikkaa tallennetta: kopio tallennetaan ja alkuperäinen säilyy
+• Tallenna mikä tahansa tallenteen ruutu kuvana
+• Voi pysähtyä itsestään 1 min – 1 tunnin kuluttua tai kun näyttö sammuu

@@ -1,0 +1,38 @@
+A CaptureCam egy egyszerű, ingyenes képernyőfelvevő alkalmazás hirdetések, fiókok és internetkapcsolat nélkül. A felvételeid sosem hagyják el a telefonodat.
+
+RÖGZÍTSD, AMIT CSAK AKARSZ
+• Vedd fel a teljes képernyőt vagy csak egy alkalmazást
+• Szüneteltesd és folytasd bármikor
+• Opcionális 3-2-1 visszaszámlálás a képernyőn, hogy felkészülhess
+• Gyorsbeállítások csempe az indításhoz és leállításhoz az alkalmazás megnyitása nélkül
+• Vezérlők közvetlenül az értesítésben
+• Választható lebegő gomb és kerek előlapikamera-buborék (facecam). Az arca csak a teljes képernyő rögzítésekor kerül a videóba
+
+A VIDEÓID, AHOGY TE AKAROD
+• Válaszd ki a felbontást (a képernyőd natív méretéig), a képkockaszámot és a minőséget
+• Álló, fekvő vagy automatikus tájolás
+• Rögzíti az alkalmazás hangját (alapértelmezetten be van kapcsolva) és opcionálisan a mikrofont
+• Szabványos MP4 fájlként mentve a Filmek vagy Letöltések mappába, megosztásra készen
+• Magától leállhat 1 perc–1 óra után vagy a képernyő kikapcsolásakor
+
+BEÉPÍTETT GALÉRIA
+• Böngészd a legutóbbi felvételeidet egy átlátható rácsban
+• Nézd meg őket előnézetben az alkalmazásban
+• Oszd meg, nyisd meg másik alkalmazással vagy töröld egyetlen érintéssel
+• Tömörítsen vagy vágjon meg egy felvételt: másolat készül, az eredeti megmarad
+• Mentse a felvétel bármely képkockáját képként
+
+TERVEZETTEN PRIVÁT
+• Nincsenek hirdetések és követők
+• Az alkalmazásnak nincs is internet engedélye, így semmit sem tud sehová küldeni
+• Ingyenes és nyílt forráskódú
+
+JÓ, HA TUDOD
+• Android 11 vagy újabb verzió szükséges
+• Az alkalmazáshang az egyes alkalmazásoktól függ: az alkalmazások, amelyek blokkolják a hangfelvételt, és a védett tartalmak hang nélkül kerülnek rögzítésre
+• Az alkalmazások, amelyek blokkolják a képernyőfelvételt (néhány banki vagy videóalkalmazás), feketén jelennek meg
+• Az opcionális „Megjelenítés más alkalmazások felett“ engedély csak a visszaszámláláshoz, a kamerabuborékhoz és a lebegő gombhoz kell
+
+Kérdéseid vagy ötleteid vannak? A forráskódot és az elérhetőségeket az alkalmazásban találod a „CaptureCam névjegye" alatt.
+
+Az alkalmazás felülete angol nyelvű.

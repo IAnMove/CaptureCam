@@ -35,13 +35,13 @@ versión. Cualquier herramienta (fastlane, un script, un bot o tú a mano) puede
 
 | Campo | Valor |
 | --- | --- |
-| Nombre y descripciones | `fastlane/metadata/android/<idioma>/title.txt`, `short_description.txt`, `full_description.txt` (24 idiomas: los 20 de la 1.0 más `bn-BD`, `ur`, `ms` y `pt-PT`) |
-| Notas de la versión | `fastlane/metadata/android/<idioma>/changelogs/4.txt` (1.3) y `3.txt` (1.2), en los 24 idiomas; ≤ 500 caracteres |
+| Nombre y descripciones | `fastlane/metadata/android/<idioma>/title.txt`, `short_description.txt`, `full_description.txt` (87 idiomas: 74 textos y 13 variantes copiadas; la interfaz de la app está en 24) |
+| Notas de la versión | `fastlane/metadata/android/<idioma>/changelogs/4.txt` (1.3, en los 87 idiomas) y `3.txt` (1.2, en 24); ≤ 500 caracteres |
 | Idioma predeterminado | English (en-US) |
 | Categoría | Herramientas (Tools) |
 | Icono | `fastlane/metadata/android/en-US/images/icon.png` |
 | Imagen destacada | `fastlane/metadata/android/en-US/images/featureGraphic.png` |
-| Capturas de teléfono | `fastlane/metadata/android/en-US/images/phoneScreenshots/` (7, orden 1 a 7). `es-ES` tiene 8 y los otros 18 idiomas de la 1.0, 4 propias; `bn-BD`, `ur`, `ms` y `pt-PT` no llevan y Play enseña las de `en-US` |
+| Capturas de teléfono | `fastlane/metadata/android/en-US/images/phoneScreenshots/` (7, orden 1 a 7). `es-ES` tiene 8 (4 son copias pequeñas de 360×640 de las otras 4) y los otros 18 idiomas de la 1.0, 4 propias; el resto no lleva y Play enseña las de `en-US`. **Al actualizar la ficha, sube solo los textos**: las imágenes que ya hay en Play son las mismas, mejor ordenadas y sin las copias pequeñas |
 | Correo de contacto | El que prefieras; **es público** en la ficha |
 | Política de privacidad | `https://iaen.es/android/capturecam/privacy/` (el texto original está en `PRIVACY.md`) |
 | Sitio web | `https://iaen.es/android/capturecam/` |

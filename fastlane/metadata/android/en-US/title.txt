@@ -1,1 +1,1 @@
-CaptureCam: Screen Recorder
+Screen Recorder - CaptureCam

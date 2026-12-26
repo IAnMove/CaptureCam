@@ -1,0 +1,38 @@
+Ang CaptureCam ay simpleng, libreng screen recorder na walang ads, walang accounts at walang internet access. Hindi kailanman aalis ang iyong mga recording sa iyong telepono.
+
+I-RECORD ANG GUSTO MO
+• I-record ang buong screen o isang app lang
+• Mag-pause at mag-resume anumang oras
+• Opsyonal na on-screen 3-2-1 countdown, para makapaghanda ka
+• Quick Settings tile para magsimula at huminto nang hindi binubuksan ang app
+• Mga kontrol sa loob mismo ng notification
+• Opsyonal na lumulutang na button at bilog na bubble ng front camera (facecam). Makukunan lang ang mukha mo kapag buong screen ang nire-record
+
+ANG IYONG MGA VIDEO, SA PARAAN MO
+• Pumili ng resolution (hanggang sa native size ng iyong screen), frames per second at kalidad
+• Portrait, landscape o automatic na orientation
+• Nire-record ang tunog ng app (naka-on by default) at, opsyonal, ang mikropono
+• Naka-save bilang standard na MP4 files sa Movies o Downloads, handang i-share
+• Puwedeng kusang huminto pagkalipas ng 1 min hanggang 1 oras, o kapag namatay ang screen
+
+BUILT-IN NA GALLERY
+• Mag-browse ng iyong mga kamakailang recording sa malinis na grid
+• I-preview ang mga ito sa loob ng app
+• Mag-share, buksan gamit ang ibang app o mag-delete sa isang tap
+• I-compress o putulin ang recording: may ise-save na kopya at mananatili ang orihinal
+• I-save ang kahit anong frame ng recording bilang larawan
+
+PRIBADO SA DISENYO
+• Walang ads at walang trackers
+• Wala pa ngang internet permission ang app, kaya hindi nito maipapadala kahit ano kahit saan
+• Libre at open source
+
+MAGANDANG MALAMAN
+• Nangangailangan ng Android 11 o mas bago
+• Ang tunog ng app ay nakadepende sa bawat app: ang mga app na nag-block ng audio capture, at protected na content, ay nire-record nang walang tunog
+• Ang mga app na nag-block ng screen capture (ilang banking o video apps) ay lalabas na itim
+• Ang opsyonal na "Display over other apps" permission ay ginagamit lang para sa countdown, camera bubble at lumulutang na button
+
+May mga tanong o ideya? Hanapin ang source code at contact details sa loob ng app, sa ilalim ng "About CaptureCam".
+
+Nasa Ingles ang interface ng app.

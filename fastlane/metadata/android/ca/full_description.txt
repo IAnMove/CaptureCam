@@ -1,0 +1,38 @@
+CaptureCam és un gravador de pantalla senzill i gratuït sense anuncis, sense comptes i sense accés a internet. Les gravacions no surten mai del teu telèfon.
+
+GRAVA EL QUE VULGUIS
+• Grava tota la pantalla o només una aplicació
+• Pausa i reprèn en qualsevol moment
+• Compte enrere opcional de 3-2-1 a la pantalla per preparar-te
+• Mosaic de Configuració ràpida per iniciar i aturar sense obrir l'aplicació
+• Controls directament a la notificació
+• Botó flotant i bombolla rodona amb la càmera frontal (facecam), opcionals. La teva cara només surt quan graves tota la pantalla
+
+ELS TEUS VÍDEOS, A LA TEVA MANERA
+• Tria la resolució (fins a la mida nativa de la pantalla), fotogrames per segon i qualitat
+• Orientació vertical, horitzontal o automàtica
+• Grava l'àudio de les aplicacions (activat per defecte) i, opcionalment, el micròfon
+• Desat com a fitxers MP4 estàndard a Pel·lícules o Descàrregues, llest per compartir
+• Pot aturar-se sola al cap d'1 min a 1 h, o en apagar la pantalla
+
+GALERIA INTEGRADA
+• Explora les gravacions recents en una quadrícula neta
+• Previsualitza-les dins de l'aplicació
+• Comparteix, obre amb una altra aplicació o elimina amb un toc
+• Comprimeix o retalla una gravació: es desa una còpia i l'original es conserva
+• Desa qualsevol fotograma d'una gravació com a imatge
+
+PRIVAT PER DISSENY
+• Sense anuncis i sense rastrejadors
+• L'aplicació ni tan sols té permís d'internet, així que no pot enviar res enlloc
+• Gratuït i de codi obert
+
+BO DE SABER
+• Requereix Android 11 o superior
+• L'àudio de les aplicacions depèn de cada aplicació: les aplicacions que bloquegen la captura d'àudio i el contingut protegit es graven sense so
+• Les aplicacions que bloquegen la captura de pantalla (algunes aplicacions bancàries o de vídeo) es veuran negres
+• El permís opcional "Mostrar sobre altres aplicacions" només s'utilitza per al compte enrere, la bombolla de la càmera i el botó flotant
+
+Tens preguntes o idees? Troba el codi font i les dades de contacte dins de l'aplicació, a "Quant a CaptureCam".
+
+La interfície de l'aplicació està en anglès.

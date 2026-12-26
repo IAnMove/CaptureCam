@@ -1,0 +1,38 @@
+CaptureCam je preprost, brezplačen snemalnik zaslona brez oglasov, računov in dostopa do interneta. Vaši posnetki nikoli ne zapustijo telefona.
+
+POSNEMITE, KAR ŽELITE
+• Posnemite celoten zaslon ali le eno aplikacijo
+• Kadar koli začasno ustavite in nadaljujte
+• Izbirno odštevanje 3-2-1 na zaslonu, da se lahko pripravite
+• Ploščica v Hitrih nastavitvah za začetek in ustavitev brez odpiranja aplikacije
+• Kontrole neposredno v obvestilu
+• Izbirni lebdeči gumb in okrogel mehurček sprednje kamere (facecam). Vaš obraz se posname le, ko snemate celoten zaslon
+
+VAŠI VIDEOPOSNETKI, VAŠA IZBIRA
+• Izberite ločljivost (do izvirne velikosti zaslona), sličice na sekundo in kakovost
+• Pokončna, ležeča ali samodejna usmeritev
+• Posname zvok aplikacije (privzeto vklopljeno) in po želji mikrofon
+• Shranjeno kot standardne datoteke MP4 v Filmih ali Prenosih, pripravljene za deljenje
+• Lahko se ustavi sam po 1 min do 1 h ali ko se zaslon ugasne
+
+VGRAJENA GALERIJA
+• Prebrskajte nedavne posnetke v pregledni mreži
+• Predogled v aplikaciji
+• Delite, odprite z drugo aplikacijo ali izbrišite z enim dotikom
+• Stisnite ali obrežite posnetek: shrani se kopija, izvirnik pa ostane
+• Shranite katero koli sličico posnetka kot sliko
+
+ZASEBNOST PO ZASNOVI
+• Brez oglasov in sledilcev
+• Aplikacija nima niti dovoljenja za internet, zato ne more ničesar poslati nikamor
+• Brezplačna in odprtokodna
+
+DOBRO JE VEDETI
+• Zahteva Android 11 ali novejši
+• Zvok aplikacije je odvisen od posamezne aplikacije: aplikacije, ki blokirajo zajem zvoka, in zaščitene vsebine se posnamejo brez zvoka
+• Aplikacije, ki blokirajo zajem zaslona (nekatere bančne ali video aplikacije), bodo prikazane črno
+• Izbirno dovoljenje »Prikaz prek drugih aplikacij« se uporablja samo za odštevanje, mehurček kamere in lebdeči gumb
+
+Vprašanja ali ideje? Izvorno kodo in kontaktne podatke najdete v aplikaciji pod »O aplikaciji CaptureCam«.
+
+Vmesnik aplikacije je v angleščini.

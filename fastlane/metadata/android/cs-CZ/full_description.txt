@@ -1,0 +1,38 @@
+CaptureCam je jednoduchý, bezplatný nástroj pro záznam obrazovky bez reklam, účtů a přístupu k internetu. Vaše nahrávky nikdy neopustí váš telefon.
+
+NAHRÁVEJTE, CO CHCETE
+• Nahrávejte celou obrazovku nebo jen jednu aplikaci
+• Pozastavte a obnovte kdykoli
+• Volitelné odpočítávání 3-2-1 na obrazovce, abyste se mohli připravit
+• Dlaždice Rychlého nastavení pro spuštění a zastavení bez otevření aplikace
+• Ovládání přímo v oznámení
+• Volitelné plovoucí tlačítko a kulatá bublina přední kamery (facecam). Váš obličej se nahraje, jen když nahráváte celou obrazovku
+
+VAŠE VIDEA, VÁŠ ZPŮSOB
+• Vyberte rozlišení (až do nativní velikosti vaší obrazovky), snímky za sekundu a kvalitu
+• Na výšku, na šířku nebo automatická orientace
+• Nahrává zvuk aplikací (ve výchozím nastavení zapnuto) a volitelně i mikrofon
+• Uloženo jako standardní soubory MP4 ve složce Filmy nebo Stažené soubory, připravené ke sdílení
+• Může se samo zastavit po 1 min až 1 h nebo při zhasnutí obrazovky
+
+VESTAVĚNÁ GALERIE
+• Procházejte své poslední nahrávky v přehledné mřížce
+• Zobrazujte je uvnitř aplikace
+• Sdílejte, otevřete v jiné aplikaci nebo smažte jedním klepnutím
+• Komprimujte nebo zkraťte nahrávku: uloží se kopie a originál zůstane
+• Uložte libovolný snímek nahrávky jako obrázek
+
+SOUKROMÍ OD ZÁKLADU
+• Žádné reklamy a žádné sledování
+• Aplikace nemá ani oprávnění k internetu, takže nemůže nic nikam posílat
+• Bezplatná a open source
+
+DOBRÉ VĚDĚT
+• Vyžaduje Android 11 nebo novější
+• Zvuk aplikací závisí na každé aplikaci: aplikace, které blokují zachycení zvuku, a chráněný obsah se nahrávají bez zvuku
+• Aplikace, které blokují zachycení obrazovky (některé bankovní aplikace nebo aplikace pro video), se zobrazí jako černé
+• Volitelné oprávnění „Zobrazení přes jiné aplikace“ se používá pouze pro odpočítávání, bublinu kamery a plovoucí tlačítko
+
+Máte otázky nebo nápady? Zdrojový kód a kontaktní údaje najdete v aplikaci v části „O aplikaci CaptureCam".
+
+Rozhraní aplikace je v angličtině.
