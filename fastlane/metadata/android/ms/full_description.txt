@@ -1,0 +1,41 @@
+CaptureCam ialah perakam skrin yang ringkas dan percuma, tanpa iklan, tanpa akaun dan tanpa akses internet. Rakaman anda tidak pernah keluar dari telefon anda.
+
+RAKAM APA YANG ANDA MAHU
+• Rakam seluruh skrin atau satu apl sahaja
+• Jeda dan sambung semula pada bila-bila masa
+• Kira detik 3-2-1 pada skrin (pilihan) supaya anda sempat bersedia
+• Jubin Tetapan Pantas untuk mula dan berhenti merakam tanpa membuka apl
+• Kawalan terus dalam pemberitahuan
+• “Butang terapung” pilihan untuk mula, jeda dan berhenti merakam tanpa membuka apl. Butang ini boleh bersembunyi semasa merakam dan dipanggil semula dari pemberitahuan
+• “Gelembung kamera hadapan” pilihan (facecam): wajah anda dalam gelembung bulat di atas skrin. Seret ke mana-mana dan ketik untuk menukar saiznya
+
+VIDEO ANDA, CARA ANDA
+• Pilih resolusi (sehingga saiz asal skrin anda), bingkai sesaat dan kualiti
+• Orientasi potret, landskap atau automatik
+• Merakam bunyi apl, iaitu audio dalaman (aktif secara lalai), dan mikrofon jika mahu
+• Tiada tera air dan tiada had masa
+• Boleh berhenti sendiri selepas 1 minit hingga 1 jam, atau apabila skrin dimatikan
+• Disimpan sebagai fail MP4 standard dalam folder Filem atau Muat turun, sedia untuk dikongsi
+
+GALERI TERBINA DALAM
+• Lihat rakaman terkini anda dalam grid yang kemas
+• Pratonton terus dalam apl
+• Kongsi, buka dengan apl lain atau padam dengan satu ketikan
+• Mampatkan: menyimpan salinan video yang lebih kecil di sebelah video asal, dan video asal dikekalkan
+• Potong: simpan bahagian yang anda mahu sahaja. Salinan disimpan tanpa pengekodan semula dan yang asal dikekalkan
+• Simpan mana-mana bingkai rakaman sebagai imej
+
+PRIVASI SEJAK AWAL
+• Tiada iklan dan tiada penjejak
+• Apl ini langsung tiada kebenaran internet, jadi ia tidak boleh menghantar apa-apa ke mana-mana
+• Kamera hanya digunakan semasa gelembung kamera dihidupkan, dan imejnya hanya disimpan di dalam video anda
+• Percuma dan sumber terbuka
+
+PERLU TAHU
+• Memerlukan Android 11 atau lebih tinggi
+• Bunyi apl bergantung pada setiap apl: apl yang menyekat rakaman audio dan kandungan yang dilindungi dirakam tanpa bunyi
+• Apl yang menyekat tangkapan skrin (seperti sesetengah apl perbankan atau video) akan kelihatan hitam
+• Wajah anda hanya muncul dalam video apabila anda merakam seluruh skrin
+• Kebenaran pilihan “Paparkan di atas apl lain” hanya digunakan untuk kira detik pada skrin, gelembung kamera dan butang terapung
+
+Ada soalan atau idea? Kod sumber dan maklumat hubungan ada di dalam apl, di bawah “Perihal CaptureCam”.

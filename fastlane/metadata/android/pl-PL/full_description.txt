@@ -6,27 +6,36 @@ NAGRYWAJ, CO CHCESZ
 • Opcjonalne odliczanie 3, 2, 1 na ekranie, które daje czas na przygotowanie
 • Kafelek w Szybkich ustawieniach – start i stop bez otwierania aplikacji
 • Przyciski sterowania bezpośrednio w powiadomieniu
+• Opcjonalny „Pływający przycisk” do rozpoczynania, wstrzymywania i zatrzymywania nagrywania bez otwierania aplikacji. Może się ukrywać podczas nagrywania i wracać z powiadomienia
+• Opcjonalna „Bańka z przednim aparatem” (facecam): Twoja twarz w okrągłej bańce nad ekranem. Przeciągnij ją w dowolne miejsce i dotknij, aby zmienić jej rozmiar
 
 TWOJE FILMY PO TWOJEMU
 • Wybierz rozdzielczość (do natywnego rozmiaru ekranu), liczbę klatek na sekundę i jakość
 • Orientacja pionowa, pozioma lub automatyczna
-• Nagrywa dźwięk aplikacji (domyślnie włączone) i opcjonalnie mikrofon
+• Nagrywa dźwięk aplikacji, czyli dźwięk wewnętrzny (domyślnie włączone), i opcjonalnie mikrofon
+• Bez znaku wodnego i bez limitu czasu
+• Może zatrzymać się samo po czasie od 1 min do 1 godz. lub po wyłączeniu ekranu
 • Zapis w standardowych plikach MP4 w folderze Filmy lub Pobrane, gotowych do udostępnienia
 
 WBUDOWANA GALERIA
 • Przeglądaj ostatnie nagrania w przejrzystej siatce
 • Podglądaj je w aplikacji
 • Udostępniaj, otwieraj w innej aplikacji lub usuwaj jednym dotknięciem
+• Kompresuj: zapisuje mniejszą kopię filmu obok oryginału, który zostaje zachowany
+• Przytnij: zostaw tylko wybraną część. Zapisuje kopię bez ponownego kodowania, a oryginał pozostaje
+• Zapisz dowolną klatkę nagrania jako obraz
 
 PRYWATNOŚĆ OD PODSTAW
 • Bez reklam i bez modułów śledzących
 • Aplikacja nie ma nawet uprawnienia do internetu, więc nie może niczego nigdzie wysłać
+• Aparat jest używany tylko wtedy, gdy bańka z aparatem jest włączona, a jego obraz trafia wyłącznie do Twojego filmu
 • Bezpłatna i o otwartym kodzie źródłowym
 
 WARTO WIEDZIEĆ
 • Wymaga systemu Android 11 lub nowszego
 • Dźwięk aplikacji zależy od danej aplikacji: aplikacje blokujące przechwytywanie dźwięku i treści chronione są nagrywane bez dźwięku
 • Aplikacje blokujące przechwytywanie ekranu (np. niektóre bankowe lub wideo) będą widoczne jako czarny ekran
-• Opcjonalne uprawnienie „Wyświetlanie nad innymi aplikacjami” służy wyłącznie do pokazywania odliczania na ekranie
+• Twoja twarz pojawia się w filmie tylko podczas nagrywania całego ekranu
+• Opcjonalne uprawnienie „Wyświetlanie nad innymi aplikacjami” służy wyłącznie do pokazywania odliczania na ekranie, bańki z aparatem i pływającego przycisku
 
 Pytania lub pomysły? Kod źródłowy i dane kontaktowe znajdziesz w aplikacji, w sekcji „O aplikacji CaptureCam”.

@@ -6,27 +6,36 @@ REGISTRA CIÒ CHE VUOI
 • Conto alla rovescia 3-2-1 sullo schermo (facoltativo), per prepararti
 • Riquadro nelle Impostazioni rapide per avviare e fermare la registrazione senza aprire l'app
 • Controlli direttamente nella notifica
+• «Pulsante mobile» facoltativo per avviare, mettere in pausa e fermare la registrazione senza aprire l'app. Può nascondersi mentre registri e tornare dalla notifica
+• «Bolla fotocamera frontale» facoltativa (facecam): il tuo volto in una bolla rotonda sopra lo schermo. Trascinala dove vuoi e toccala per cambiarne le dimensioni
 
 I TUOI VIDEO, A MODO TUO
 • Scegli la risoluzione (fino alle dimensioni native dello schermo), i fotogrammi al secondo e la qualità
 • Orientamento verticale, orizzontale o automatico
-• Registra l'audio delle app (attivo per impostazione predefinita) e, se vuoi, il microfono
+• Registra l'audio delle app (audio interno, attivo per impostazione predefinita) e, se vuoi, il microfono
+• Nessuna filigrana e nessun limite di durata
+• Può interrompersi da sola dopo un tempo da 1 min a 1 h, o quando lo schermo si spegne
 • Salvati come file MP4 standard in Film o Download, pronti da condividere
 
 GALLERIA INTEGRATA
 • Sfoglia le registrazioni recenti in una griglia ordinata
 • Guardane l'anteprima direttamente nell'app
 • Condividi, apri con un'altra app o elimina con un tocco
+• Comprimi: salva una copia più leggera di un video accanto all'originale, che viene conservato
+• Taglia: tieni solo la parte che vuoi. Salva una copia senza ricodifica e l'originale resta
+• Salva qualsiasi fotogramma di una registrazione come immagine
 
 PRIVACY FIN DALL'INIZIO
 • Nessuna pubblicità e nessun tracker
 • L'app non ha nemmeno il permesso di accedere a internet, quindi non può inviare nulla da nessuna parte
+• La fotocamera si usa solo mentre la bolla è attiva e la sua immagine viene salvata solo all'interno del video
 • Gratuita e open source
 
 DA SAPERE
 • Richiede Android 11 o versioni successive
 • L'audio delle app dipende da ciascuna app: quelle che bloccano l'acquisizione audio e i contenuti protetti vengono registrati senza audio
 • Le app che bloccano l'acquisizione dello schermo (alcune app bancarie o video) appariranno nere
-• L'autorizzazione facoltativa «Mostra sopra altre app» serve solo per mostrare il conto alla rovescia sullo schermo
+• Il tuo volto compare nel video solo quando registri lo schermo intero
+• L'autorizzazione facoltativa «Mostra sopra altre app» serve solo per il conto alla rovescia sullo schermo, la bolla della fotocamera e il pulsante mobile
 
 Domande o idee? Trovi il codice sorgente e i contatti nell'app, in «Informazioni su CaptureCam».

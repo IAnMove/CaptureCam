@@ -101,11 +101,13 @@ def png_size(f):
 
 def check_images(lang_dir):
     """Reglas de Google Play: 2 a 8 capturas, lados de 320 a 3840 px y proporción máxima 2:1;
-    icono de 512x512 e imagen destacada de 1024x500."""
+    icono de 512x512 e imagen destacada de 1024x500. Las capturas son obligatorias en en-US y es-ES; los
+    demás idiomas pueden no llevar ninguna (Play enseña entonces las del idioma por defecto)."""
     errors = []
     images = lang_dir / "images"
     pngs = sorted((images / "phoneScreenshots").glob("*.png"))
-    if not 2 <= len(pngs) <= 8:
+    optional = lang_dir.name not in ("en-US", "es-ES")
+    if not (2 <= len(pngs) <= 8 or (optional and not pngs)):
         errors.append(f"{lang_dir.name}/images/phoneScreenshots: {len(pngs)} capturas (deben ser de 2 a 8)")
     for f in pngs:
         w, h = png_size(f)

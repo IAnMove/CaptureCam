@@ -1,0 +1,41 @@
+O CaptureCam é um gravador de ecrã simples e gratuito, sem anúncios, sem contas e sem acesso à internet. As suas gravações nunca saem do seu telemóvel.
+
+GRAVE O QUE QUISER
+• Grave o ecrã inteiro ou apenas uma aplicação
+• Pause e retome quando quiser
+• Contagem decrescente opcional de 3, 2, 1 no ecrã, para se preparar
+• Mosaico nas Definições rápidas para iniciar e parar sem abrir a aplicação
+• Controlos diretamente na notificação
+• “Botão flutuante” opcional para iniciar, pausar e parar sem abrir a aplicação. Pode ocultar-se enquanto grava e voltar a partir da notificação
+• “Bolha da câmara frontal” opcional (facecam): o seu rosto numa bolha redonda por cima do ecrã. Arraste-a para onde quiser e toque nela para mudar o tamanho
+
+OS SEUS VÍDEOS, À SUA MANEIRA
+• Escolha a resolução (até ao tamanho nativo do ecrã), as imagens por segundo e a qualidade
+• Orientação vertical, horizontal ou automática
+• Grava o som das aplicações (áudio interno, ativado por predefinição) e, se quiser, o microfone
+• Sem marca de água e sem limite de tempo
+• Pode parar sozinha após 1 min a 1 h, ou ao desligar o ecrã
+• Guardados como ficheiros MP4 padrão em Filmes ou Transferências, prontos a partilhar
+
+GALERIA INTEGRADA
+• Veja as gravações recentes numa grelha simples
+• Pré-visualize-as dentro da aplicação
+• Partilhe, abra com outra aplicação ou elimine com um toque
+• Comprimir: guarda uma cópia mais pequena de um vídeo ao lado do original, que é mantido
+• Cortar: fique só com a parte que quiser. Guarda uma cópia sem recodificar e o original é mantido
+• Guarde qualquer fotograma de uma gravação como imagem
+
+PRIVACIDADE DE RAIZ
+• Sem anúncios e sem rastreadores
+• A aplicação nem sequer tem a permissão de internet, por isso não consegue enviar nada para lado nenhum
+• A câmara só é utilizada enquanto a bolha da câmara está ativada, e a imagem só fica guardada dentro do seu vídeo
+• Gratuita e de código aberto
+
+BOM SABER
+• Requer Android 11 ou superior
+• O som das aplicações depende de cada uma: as que bloqueiam a captura de áudio e os conteúdos protegidos são gravados sem som
+• As aplicações que bloqueiam a captura de ecrã (algumas de bancos ou de vídeo) aparecem a preto
+• O seu rosto só aparece no vídeo quando grava o ecrã inteiro
+• A permissão opcional “Apresentar sobre outras aplicações” só é utilizada para a contagem decrescente no ecrã, a bolha da câmara e o botão flutuante
+
+Dúvidas ou ideias? Encontre o código-fonte e os contactos dentro da aplicação, em “Acerca do CaptureCam”.

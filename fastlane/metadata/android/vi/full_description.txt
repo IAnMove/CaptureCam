@@ -6,27 +6,36 @@ QUAY THEO Ý BẠN
 • Đếm ngược 3-2-1 trên màn hình (tùy chọn) để bạn kịp chuẩn bị
 • Ô Cài đặt nhanh để bắt đầu và dừng mà không cần mở ứng dụng
 • Điều khiển ngay trong thông báo
+• “Nút nổi” tùy chọn để bắt đầu, tạm dừng và dừng quay mà không cần mở ứng dụng. Nút có thể tự ẩn khi đang quay và hiện lại từ thông báo
+• “Bong bóng camera trước” tùy chọn (facecam): khuôn mặt bạn trong một bong bóng tròn trên màn hình. Kéo đến bất cứ đâu và chạm để đổi kích thước
 
 VIDEO THEO CÁCH CỦA BẠN
 • Chọn độ phân giải (tối đa bằng kích thước gốc của màn hình), số khung hình/giây và chất lượng
 • Hướng dọc, ngang hoặc tự động
-• Ghi âm thanh của ứng dụng (bật theo mặc định) và ghi micrô nếu muốn
+• Ghi âm thanh của ứng dụng (âm thanh nội bộ, bật theo mặc định) và ghi micrô nếu muốn
+• Không có logo hay hình mờ, không giới hạn thời gian
+• Có thể tự dừng sau 1 phút đến 1 giờ, hoặc khi tắt màn hình
 • Lưu thành tệp MP4 chuẩn trong thư mục Phim hoặc Tải xuống, sẵn sàng để chia sẻ
 
 THƯ VIỆN TÍCH HỢP
 • Xem các bản ghi gần đây trong một lưới gọn gàng
 • Xem trước ngay trong ứng dụng
 • Chia sẻ, mở bằng ứng dụng khác hoặc xóa chỉ với một chạm
+• Nén: lưu một bản sao nhỏ hơn của video bên cạnh bản gốc, bản gốc vẫn được giữ nguyên
+• Cắt: chỉ giữ phần bạn muốn. Lưu một bản sao không cần mã hóa lại và bản gốc vẫn được giữ
+• Lưu bất kỳ khung hình nào của bản ghi thành ảnh
 
 RIÊNG TƯ TỪ THIẾT KẾ
 • Không quảng cáo, không trình theo dõi
 • Ứng dụng thậm chí không có quyền truy cập internet nên không thể gửi bất cứ thứ gì đi đâu
+• Camera chỉ được dùng khi bong bóng camera đang bật, và hình ảnh chỉ được lưu bên trong video của bạn
 • Miễn phí và mã nguồn mở
 
 CẦN BIẾT
 • Yêu cầu Android 11 trở lên
 • Âm thanh ứng dụng tùy thuộc vào từng ứng dụng: ứng dụng chặn ghi âm và nội dung được bảo vệ sẽ được ghi không có tiếng
 • Ứng dụng chặn quay màn hình (một số ứng dụng ngân hàng hoặc video) sẽ hiện màn hình đen
-• Quyền tùy chọn “Hiển thị trên các ứng dụng khác” chỉ được dùng để hiện bộ đếm ngược trên màn hình
+• Khuôn mặt bạn chỉ xuất hiện trong video khi bạn quay toàn màn hình
+• Quyền tùy chọn “Hiển thị trên các ứng dụng khác” chỉ được dùng để hiện bộ đếm ngược trên màn hình, bong bóng camera và nút nổi
 
 Có câu hỏi hoặc ý tưởng? Bạn sẽ thấy mã nguồn và thông tin liên hệ trong ứng dụng, tại mục “Giới thiệu CaptureCam”.

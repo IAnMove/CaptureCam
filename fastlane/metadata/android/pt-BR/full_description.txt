@@ -6,27 +6,36 @@ GRAVE O QUE QUISER
 • Contagem regressiva opcional de 3, 2, 1 na tela, para você se preparar
 • Bloco nas Configurações rápidas para iniciar e parar sem abrir o app
 • Controles direto na notificação
+• “Botão flutuante” opcional para iniciar, pausar e parar sem abrir o app. Ele pode se ocultar enquanto você grava e voltar pela notificação
+• “Bolha da câmera frontal” opcional (facecam): seu rosto em uma bolha redonda sobre a tela. Arraste para onde quiser e toque para mudar o tamanho
 
 SEUS VÍDEOS, DO SEU JEITO
 • Escolha a resolução (até o tamanho nativo da sua tela), os quadros por segundo e a qualidade
 • Orientação retrato, paisagem ou automática
-• Grava o som dos apps (ativado por padrão) e, opcionalmente, o microfone
+• Grava o som dos apps (áudio interno, ativado por padrão) e, opcionalmente, o microfone
+• Sem marca d'água e sem limite de tempo
+• Pode parar sozinho depois de 1 min a 1 h, ou ao desligar a tela
 • Salvos como arquivos MP4 padrão em Filmes ou Downloads, prontos para compartilhar
 
 GALERIA INTEGRADA
 • Veja suas gravações recentes em uma grade limpa
 • Visualize-as dentro do app
 • Compartilhe, abra em outro app ou exclua com um toque
+• Comprimir: salva uma cópia menor de um vídeo ao lado do original, que é mantido
+• Cortar: fique só com a parte que quiser. Salva uma cópia sem recodificar e o original é mantido
+• Salve qualquer quadro de uma gravação como imagem
 
 PRIVADO POR NATUREZA
 • Sem anúncios e sem rastreadores
 • O app nem tem a permissão de internet, então não consegue enviar nada para lugar nenhum
+• A câmera só é usada enquanto a bolha da câmera está ativada, e a imagem dela só é salva dentro do seu vídeo
 • Gratuito e de código aberto
 
 BOM SABER
 • Requer Android 11 ou mais recente
 • O som dos apps depende de cada app: apps que bloqueiam a captura de áudio e conteúdo protegido são gravados sem som
 • Apps que bloqueiam a captura de tela (alguns apps bancários ou de vídeo) aparecerão pretos
-• A permissão opcional “Exibir sobre outros apps” só é usada para mostrar a contagem regressiva na tela
+• Seu rosto só aparece no vídeo quando você grava a tela inteira
+• A permissão opcional “Exibir sobre outros apps” só é usada para a contagem regressiva na tela, a bolha da câmera e o botão flutuante
 
 Dúvidas ou ideias? Encontre o código-fonte e os dados de contato dentro do app, em “Sobre o CaptureCam”.

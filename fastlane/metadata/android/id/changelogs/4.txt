@@ -1,0 +1,4 @@
+• Pangkas: simpan hanya bagian yang Anda mau. Salinan disimpan tanpa enkode ulang dan aslinya tetap ada
+• Simpan bingkai mana pun dari rekaman sebagai gambar
+• Bisa berhenti sendiri setelah 1 menit hingga 1 jam, atau saat layar mati
+• Tentang: Beri rating di Google Play

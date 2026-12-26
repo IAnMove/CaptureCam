@@ -6,27 +6,36 @@ NIMM AUF, WAS DU WILLST
 • Optionaler 3-2-1-Countdown auf dem Bildschirm, damit du dich vorbereiten kannst
 • Kachel in den Schnelleinstellungen zum Starten und Stoppen, ohne die App zu öffnen
 • Steuerung direkt in der Benachrichtigung
+• Optionale „Schwebende Taste“ zum Starten, Pausieren und Stoppen, ohne die App zu öffnen. Sie kann sich während der Aufnahme ausblenden und über die Benachrichtigung zurückkommen
+• Optionale „Frontkamera-Blase“ (Facecam): dein Gesicht in einer runden Blase über dem Bildschirm. Zieh sie an eine beliebige Stelle und tippe darauf, um ihre Größe zu ändern
 
 DEINE VIDEOS, AUF DEINE ART
 • Wähle Auflösung (bis zur nativen Größe deines Displays), Bilder pro Sekunde und Qualität
 • Hochformat, Querformat oder automatische Ausrichtung
-• Nimmt den Ton der Apps auf (standardmäßig an) und optional das Mikrofon
+• Nimmt den Ton der Apps auf (interner Ton, standardmäßig an) und optional das Mikrofon
+• Kein Wasserzeichen und kein Zeitlimit
+• Stoppt auf Wunsch von selbst nach 1 Min. bis 1 Std. oder wenn der Bildschirm ausgeht
 • Gespeichert als Standard-MP4-Dateien in Filme oder Downloads, bereit zum Teilen
 
 INTEGRIERTE GALERIE
 • Durchstöbere deine letzten Aufnahmen in einem übersichtlichen Raster
 • Sieh sie dir direkt in der App an
 • Teile, öffne mit einer anderen App oder lösche mit einem Fingertipp
+• Komprimieren: speichert eine kleinere Kopie eines Videos neben dem Original, das erhalten bleibt
+• Kürzen: Behalte nur den Teil, den du willst. Es wird eine Kopie ohne Neukodierung gespeichert, das Original bleibt erhalten
+• Jedes Einzelbild einer Aufnahme als Bild speichern
 
 PRIVATSPHÄRE VON ANFANG AN
 • Keine Werbung und keine Tracker
 • Die App hat nicht einmal die Internetberechtigung und kann daher nichts irgendwohin senden
+• Die Kamera wird nur verwendet, solange die Kamera-Blase eingeschaltet ist, und ihr Bild wird nur in deinem Video gespeichert
 • Kostenlos und Open Source
 
 GUT ZU WISSEN
 • Erfordert Android 11 oder neuer
 • Der App-Ton hängt von der jeweiligen App ab: Apps, die die Tonaufnahme sperren, und geschützte Inhalte werden ohne Ton aufgenommen
 • Apps, die Bildschirmaufnahmen blockieren (z. B. manche Banking- oder Video-Apps), erscheinen schwarz
-• Die optionale Berechtigung „Über anderen Apps einblenden“ wird nur für den Countdown auf dem Bildschirm verwendet
+• Dein Gesicht erscheint nur im Video, wenn du den ganzen Bildschirm aufnimmst
+• Die optionale Berechtigung „Über anderen Apps einblenden“ wird nur für den Countdown auf dem Bildschirm, die Kamera-Blase und die schwebende Taste verwendet
 
 Fragen oder Ideen? Den Quellcode und die Kontaktdaten findest du in der App unter „Über CaptureCam“.

@@ -6,27 +6,36 @@ REKAM SESUAI KEINGINANMU
 • Hitung mundur 3-2-1 di layar (opsional) agar kamu bisa bersiap
 • Ubin Setelan Cepat untuk memulai dan menghentikan rekaman tanpa membuka aplikasi
 • Kontrol langsung di notifikasi
+• “Tombol mengambang” opsional untuk memulai, menjeda, dan menghentikan rekaman tanpa membuka aplikasi. Tombol ini bisa bersembunyi saat merekam dan muncul lagi dari notifikasi
+• “Gelembung kamera depan” opsional (facecam): wajahmu dalam gelembung bulat di atas layar. Seret ke mana saja dan ketuk untuk mengubah ukurannya
 
 VIDEO SESUAI SELERAMU
 • Pilih resolusi (hingga ukuran asli layarmu), frame per detik, dan kualitas
 • Orientasi potret, lanskap, atau otomatis
-• Merekam suara aplikasi (aktif secara default) dan, jika mau, mikrofon
+• Merekam suara aplikasi (audio internal, aktif secara default) dan, jika mau, mikrofon
+• Tanpa watermark dan tanpa batas waktu
+• Bisa berhenti sendiri setelah 1 menit hingga 1 jam, atau saat layar mati
 • Disimpan sebagai file MP4 standar di Film atau Download, siap dibagikan
 
 GALERI BAWAAN
 • Telusuri rekaman terbaru dalam tampilan kisi yang rapi
 • Pratinjau langsung di dalam aplikasi
 • Bagikan, buka dengan aplikasi lain, atau hapus hanya dengan satu ketukan
+• Kompres: menyimpan salinan video yang lebih kecil di samping aslinya, yang tetap disimpan
+• Pangkas: simpan hanya bagian yang Anda mau. Salinan disimpan tanpa enkode ulang dan aslinya tetap ada
+• Simpan bingkai mana pun dari rekaman sebagai gambar
 
 PRIVASI SEJAK AWAL
 • Tanpa iklan dan tanpa pelacak
 • Aplikasi ini bahkan tidak memiliki izin internet, jadi tidak bisa mengirim apa pun ke mana pun
+• Kamera hanya digunakan saat gelembung kamera aktif, dan gambarnya hanya tersimpan di dalam videomu
 • Gratis dan open source
 
 PERLU DIKETAHUI
 • Membutuhkan Android 11 atau yang lebih baru
 • Suara aplikasi bergantung pada tiap aplikasi: aplikasi yang memblokir perekaman audio dan konten yang dilindungi terekam tanpa suara
 • Aplikasi yang memblokir tangkapan layar (misalnya sebagian aplikasi perbankan atau video) akan tampak hitam
-• Izin opsional “Tampilkan di atas aplikasi lain” hanya digunakan untuk menampilkan hitung mundur di layar
+• Wajahmu hanya muncul di video saat kamu merekam seluruh layar
+• Izin opsional “Tampilkan di atas aplikasi lain” hanya digunakan untuk hitung mundur di layar, gelembung kamera, dan tombol mengambang
 
 Ada pertanyaan atau ide? Temukan kode sumber dan info kontak di dalam aplikasi, pada “Tentang CaptureCam”.

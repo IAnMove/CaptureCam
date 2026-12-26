@@ -4,7 +4,8 @@ Todo lo que hay que rellenar al publicar, con los textos listos para copiar.
 Los datos de la ficha (títulos, descripciones, capturas, gráficos) están en `fastlane/metadata/android/<idioma>/`, con la
 estructura de [fastlane supply](https://docs.fastlane.tools/actions/supply/): `title.txt`, `short_description.txt`,
 `full_description.txt` e `images/` (`icon.png` y `featureGraphic.png` solo en el idioma por defecto, `en-US`;
-`phoneScreenshots/` en cada idioma). Cualquier herramienta (fastlane, un script, un bot o tú a mano) puede leerla tal cual.
+`phoneScreenshots/` en los idiomas que tienen capturas propias) y `changelogs/<versionCode>.txt` con las notas de cada
+versión. Cualquier herramienta (fastlane, un script, un bot o tú a mano) puede leerla tal cual.
 
 ## 1. Antes de subir nada
 
@@ -14,14 +15,16 @@ estructura de [fastlane supply](https://docs.fastlane.tools/actions/supply/): `t
 3. **Web `iaen.es/android` publicada (11-oct-2026).** La política de privacidad y la página de la app viven en
    `https://iaen.es/android/capturecam/privacy/` y `https://iaen.es/android/capturecam/` (repo `IAnMove/home`,
    rama `main`, se despliega sola en ~90 s). Play exige la política en una URL pública antes de enviar, y la app
-   enlaza a ella desde «Acerca de». Falta que el repositorio `https://github.com/IAnMove/CaptureCam` exista y sea
-   público: la app y la web enlazan al código fuente (hoy ese enlace da 404).
-4. Añadir un archivo `LICENSE` al repositorio. La ficha dice «gratuita y de código abierto».
+   enlaza a ella desde «Acerca de». La app y la web enlazan también al repositorio público
+   `https://github.com/IAnMove/CaptureCam`.
+4. El repositorio incluye `LICENSE` (Apache 2.0) y `NOTICE`. La ficha dice «gratuita y de código abierto» en todos los idiomas.
 5. El identificador `es.iaen.capturecam` es **permanente** una vez publicada la app.
 
 ## 2. Subir la app
 
 - Archivo: `app/build/outputs/bundle/release/app-release.aab` (`./gradlew bundleRelease`).
+- La 1.3 (`versionCode 4`) ya está compilada y firmada: `capturecam-1.3-4.aab`, en la release `v1.3` del repositorio.
+  SHA-256 del archivo: `5fba6cd750d37cc5d859ec886139f71c77612c89627753d20f0887d4a6f73d7e`.
 - Activa **Play App Signing** cuando te lo pida: Google guarda la clave final y tú conservas la **clave de subida**
   (`~/keystores/capturecam-upload.jks` + `keystore.properties`). **Haz copia de seguridad de las dos cosas** en un sitio
   distinto de este ordenador (gestor de contraseñas o disco cifrado). Si perdieras la clave de subida habría que pedir
@@ -32,12 +35,13 @@ estructura de [fastlane supply](https://docs.fastlane.tools/actions/supply/): `t
 
 | Campo | Valor |
 | --- | --- |
-| Nombre y descripciones | `fastlane/metadata/android/<idioma>/title.txt`, `short_description.txt`, `full_description.txt` (20 idiomas) |
+| Nombre y descripciones | `fastlane/metadata/android/<idioma>/title.txt`, `short_description.txt`, `full_description.txt` (24 idiomas: los 20 de la 1.0 más `bn-BD`, `ur`, `ms` y `pt-PT`) |
+| Notas de la versión | `fastlane/metadata/android/<idioma>/changelogs/4.txt` (1.3) y `3.txt` (1.2), en los 24 idiomas; ≤ 500 caracteres |
 | Idioma predeterminado | English (en-US) |
 | Categoría | Herramientas (Tools) |
 | Icono | `fastlane/metadata/android/en-US/images/icon.png` |
 | Imagen destacada | `fastlane/metadata/android/en-US/images/featureGraphic.png` |
-| Capturas de teléfono | `fastlane/metadata/android/en-US/images/phoneScreenshots/` (7, orden 1 a 7). Los demás idiomas tienen 4 capturas propias |
+| Capturas de teléfono | `fastlane/metadata/android/en-US/images/phoneScreenshots/` (7, orden 1 a 7). `es-ES` tiene 8 y los otros 18 idiomas de la 1.0, 4 propias; `bn-BD`, `ur`, `ms` y `pt-PT` no llevan y Play enseña las de `en-US` |
 | Correo de contacto | El que prefieras; **es público** en la ficha |
 | Política de privacidad | `https://iaen.es/android/capturecam/privacy/` (el texto original está en `PRIVACY.md`) |
 | Sitio web | `https://iaen.es/android/capturecam/` |

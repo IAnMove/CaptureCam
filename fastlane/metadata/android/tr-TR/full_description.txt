@@ -6,27 +6,36 @@ CaptureCam; reklamsız, hesapsız ve internet erişimi olmadan çalışan basit 
 • Hazırlanabilmeniz için isteğe bağlı, ekranda 3-2-1 geri sayımı
 • Uygulamayı açmadan kaydı başlatıp durdurmak için Hızlı Ayarlar kutucuğu
 • Kontroller doğrudan bildirimde
+• İsteğe bağlı “Kayan düğme”: uygulamayı açmadan kaydı başlatın, duraklatın ve durdurun. Kayıt sırasında gizlenebilir ve bildirimden geri getirilebilir
+• İsteğe bağlı “Ön kamera balonu” (facecam): yüzünüz ekranın üzerinde yuvarlak bir balonda. İstediğiniz yere sürükleyin, boyutunu değiştirmek için dokunun
 
 VİDEOLARINIZ, SİZİN TARZINIZDA
 • Çözünürlüğü (ekranınızın yerel boyutuna kadar), saniyedeki kare sayısını ve kaliteyi seçin
 • Dikey, yatay veya otomatik ekran yönü
-• Uygulama sesini kaydeder (varsayılan olarak açık) ve isteğe bağlı olarak mikrofonu
+• Uygulama sesini, yani dahili sesi kaydeder (varsayılan olarak açık) ve isteğe bağlı olarak mikrofonu
+• Filigran yok, süre sınırı yok
+• 1 dk ile 1 sa arasında bir süre sonra veya ekran kapanınca kendiliğinden durabilir
 • Standart MP4 dosyaları olarak Filmler veya İndirilenler klasörüne kaydedilir, paylaşıma hazır
 
 YERLEŞİK GALERİ
 • Son kayıtlarınıza sade bir ızgarada göz atın
 • Uygulamanın içinde önizleyin
 • Tek dokunuşla paylaşın, başka bir uygulamayla açın veya silin
+• Sıkıştır: bir videonun daha küçük bir kopyasını orijinalin yanına kaydeder, orijinal korunur
+• Kırp: yalnızca istediğiniz bölümü tutun. Yeniden kodlamadan bir kopya kaydeder, orijinali korunur
+• Kaydın istediğiniz karesini resim olarak kaydedin
 
 TASARIMDAN GİZLİLİK
 • Reklam ve izleyici yok
 • Uygulamada internet izni bile yok, bu yüzden hiçbir yere hiçbir şey gönderemez
+• Kamera yalnızca kamera balonu açıkken kullanılır ve görüntüsü yalnızca videonuzun içine kaydedilir
 • Ücretsiz ve açık kaynaklı
 
 BİLMENİZ GEREKENLER
 • Android 11 veya üzeri gerekir
 • Uygulama sesi her uygulamaya bağlıdır: ses yakalamayı engelleyen uygulamalar ve korumalı içerikler sessiz kaydedilir
 • Ekran yakalamayı engelleyen uygulamalar (bazı bankacılık veya video uygulamaları) siyah görünür
-• İsteğe bağlı “Diğer uygulamaların üzerinde göster” izni yalnızca ekrandaki geri sayımı göstermek için kullanılır
+• Yüzünüz videoda yalnızca tüm ekranı kaydettiğinizde görünür
+• İsteğe bağlı “Diğer uygulamaların üzerinde göster” izni yalnızca ekrandaki geri sayım, kamera balonu ve kayan düğme için kullanılır
 
 Sorularınız veya fikirleriniz mi var? Kaynak kodunu ve iletişim bilgilerini uygulamanın içinde “CaptureCam hakkında” bölümünde bulabilirsiniz.

@@ -6,27 +6,36 @@ RECORD WHAT YOU WANT
 • Optional on-screen 3-2-1 countdown, so you can get ready
 • Quick Settings tile to start and stop without opening the app
 • Controls right in the notification
+• Optional "Floating button" to start, pause and stop without opening the app. It can hide itself while you record and come back from the notification
+• Optional "Front camera bubble" (facecam): your face in a round bubble over the screen. Drag it anywhere and tap it to change its size
 
 YOUR VIDEOS, YOUR WAY
 • Choose resolution (up to your screen's native size), frames per second and quality
 • Portrait, landscape or automatic orientation
-• Records app sound (on by default) and, optionally, the microphone
+• Records app sound (internal audio, on by default) and, optionally, the microphone
+• No watermark and no time limit
+• Stop on its own after 1 min to 1 h, or when the screen turns off
 • Saved as standard MP4 files in Movies or Downloads, ready to share
 
 BUILT-IN GALLERY
 • Browse your recent recordings in a clean grid
 • Preview them inside the app
 • Share, open with another app or delete in a tap
+• Compress: saves a smaller copy of a video next to the original, which is kept
+• Trim: keep only the part you want. It saves a copy without re-encoding, and the original is kept
+• Save any frame of a recording as an image
 
 PRIVATE BY DESIGN
 • No ads and no trackers
 • The app doesn't even have the internet permission, so it cannot send anything anywhere
+• The camera is only used while the camera bubble is on, and its image is only saved inside your video
 • Free and open source
 
 GOOD TO KNOW
 • Requires Android 11 or newer
 • App sound depends on each app: apps that block audio capture, and protected content, are recorded without sound
 • Apps that block screen capture (some banking or video apps) will appear black
-• The optional "Display over other apps" permission is only used to show the on-screen countdown
+• Your face only appears in the video when you record the entire screen
+• The optional "Display over other apps" permission is only used for the on-screen countdown, the camera bubble and the floating button
 
 Questions or ideas? Find the source code and contact details inside the app, under "About CaptureCam".
