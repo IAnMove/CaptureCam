@@ -6,7 +6,7 @@ REGJISTRO ÇKA TË DUASH
 • Numëratje mbrapsht 3-2-1 në ekran (opsionale), që të mund të përgatitesh
 • Pllakëz në Cilësimet e Shpejta për të filluar dhe ndaluar pa hapur aplikacionin
 • Kontrolle direkt në njoftim
-• Opsionale: buton pluskues dhe flluskë e rrumbullakët me kamerën e përparme (facecam). Fytyra jote regjistrohet vetëm kur regjistron gjithë ekranin
+• Opsionale: buton pluskues dhe flluskë e rrumbullakët me kamerën e përparme (facecam)
 
 VIDEOT E TUA, SI TI I DO
 • Zgjidh rezolucionin (deri në madhësinë origjinale të ekranit tënd), kuadrot për sekondë dhe cilësinë

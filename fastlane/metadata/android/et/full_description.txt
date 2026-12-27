@@ -6,7 +6,7 @@ SALVESTA, MIDA SOOVID
 • Valikuline ekraani peal kuvatav 3-2-1 loendus, et saaksid valmis
 • Kiirseadete paneel salvestamise alustamiseks ja peatamiseks ilma rakendust avamata
 • Juhtnupud otse teavituses
-• Valikuline ujuv nupp ja ümmargune esikaamera mull (facecam). Sinu nägu salvestub ainult siis, kui salvestad kogu ekraani
+• Valikuline ujuv nupp ja ümmargune esikaamera mull (facecam)
 
 SINU VIDEOD, SINU MOODI
 • Vali eraldusvõime (kuni ekraani algsuuruseni), kaadrisagedus ja kvaliteet

@@ -6,7 +6,7 @@ OPTAG HVAD DU VIL
 • Valgfri 3-2-1 nedtælling på skærmen, så du kan gøre dig klar
 • Hurtigindstillingsfelt til at starte og stoppe uden at åbne appen
 • Betjeningselementer direkte i notifikationen
-• Valgfri flydende knap og rund boble med frontkameraet (facecam). Dit ansigt optages kun, når du optager hele skærmen
+• Valgfri flydende knap og rund boble med frontkameraet (facecam)
 
 DINE VIDEOER, DIN MÅDE
 • Vælg opløsning (op til din skærms oprindelige størrelse), billeder pr. sekund og kvalitet

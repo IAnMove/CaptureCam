@@ -6,7 +6,7 @@ I-RECORD ANG GUSTO MO
 • Opsyonal na on-screen 3-2-1 countdown, para makapaghanda ka
 • Quick Settings tile para magsimula at huminto nang hindi binubuksan ang app
 • Mga kontrol sa loob mismo ng notification
-• Opsyonal na lumulutang na button at bilog na bubble ng front camera (facecam). Makukunan lang ang mukha mo kapag buong screen ang nire-record
+• Opsyonal na lumulutang na button at bilog na bubble ng front camera (facecam)
 
 ANG IYONG MGA VIDEO, SA PARAAN MO
 • Pumili ng resolution (hanggang sa native size ng iyong screen), frames per second at kalidad

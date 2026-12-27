@@ -1,0 +1,1 @@
+Nuevo: recorta el principio y el final de una grabación (se guarda una copia, sin recodificar), guarda cualquier fotograma como imagen, para la grabación sola tras un tiempo o al apagar la pantalla, y «Valorar en Google Play» en «Acerca de». Burbuja con la cámara frontal: tu cara sale en el vídeo, también al grabar una sola app.

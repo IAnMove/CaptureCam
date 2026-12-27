@@ -1,0 +1,4 @@
+• Botón flotante e burbulla redonda coa cámara frontal (facecam), opcionais
+• Comprime ou recorta unha gravación: gárdase unha copia e o orixinal consérvase
+• Garda calquera fotograma dunha gravación como imaxe
+• Pode parar soa ao cabo de 1 min a 1 h, ou ao apagar a pantalla

@@ -1,0 +1,4 @@
+• Valfri flytande knapp och rund bubbla med frontkameran (facecam)
+• Komprimera eller klipp en inspelning: en kopia sparas och originalet finns kvar
+• Spara valfri bildruta ur en inspelning som bild
+• Kan stoppa av sig själv efter 1 min till 1 tim, eller när skärmen släcks

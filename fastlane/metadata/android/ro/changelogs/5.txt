@@ -1,0 +1,4 @@
+• Opțional: buton plutitor și bulă rotundă cu camera frontală (facecam)
+• Comprimă sau taie o înregistrare: se salvează o copie, iar originalul se păstrează
+• Salvează orice cadru al unei înregistrări ca imagine
+• Se poate opri singură după 1 min până la 1 h sau când se stinge ecranul

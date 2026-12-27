@@ -1,0 +1,4 @@
+• Kırp: yalnızca istediğiniz bölümü tutun. Yeniden kodlamadan bir kopya kaydeder, orijinali korunur
+• Kaydın istediğiniz karesini resim olarak kaydedin
+• 1 dk ile 1 sa arasında bir süre sonra veya ekran kapanınca kendiliğinden durabilir
+• Hakkında: Google Play'de puan ver

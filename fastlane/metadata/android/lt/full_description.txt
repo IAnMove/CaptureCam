@@ -6,7 +6,7 @@ CaptureCam – tai paprastas, nemokamas ekrano įrašymo įrankis be reklamų, p
 • Pasirenkamas atgalinis skaičiavimas ekrane 3-2-1, kad galėtumėte pasiruošti
 • Greito pasiekimo plytėlė, leidžianti pradėti ir sustabdyti neatidarant programos
 • Valdymas tiesiai pranešime
-• Pasirenkamas plūduriuojantis mygtukas ir apvalus priekinės kameros burbulas (facecam). Jūsų veidas įrašomas tik įrašant visą ekraną
+• Pasirenkamas plūduriuojantis mygtukas ir apvalus priekinės kameros burbulas (facecam)
 
 JŪSŲ VAIZDO ĮRAŠAI, JŪSŲ BŪDU
 • Pasirinkite raišką (iki ekrano natūralaus dydžio), kadrų per sekundę skaičių ir kokybę

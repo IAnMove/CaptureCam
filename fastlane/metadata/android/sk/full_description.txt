@@ -6,7 +6,7 @@ NAHRÁVAJTE, ČO CHCETE
 • Voliteľné odpočítavanie 3-2-1 na obrazovke, aby ste sa mohli pripraviť
 • Dlaždica v Rýchlych nastaveniach na spustenie a zastavenie bez otvárania aplikácie
 • Ovládanie priamo v oznámení
-• Voliteľné plávajúce tlačidlo a okrúhla bublina prednej kamery (facecam). Vaša tvár sa nahrá, len keď nahrávate celú obrazovku
+• Voliteľné plávajúce tlačidlo a okrúhla bublina prednej kamery (facecam)
 
 VAŠE VIDEÁ, VAŠÍM SPÔSOBOM
 • Vyberte si rozlíšenie (až do natívnej veľkosti obrazovky), snímky za sekundu a kvalitu

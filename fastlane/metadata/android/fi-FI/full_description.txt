@@ -6,7 +6,7 @@ TALLENNA MITÄ HALUAT
 • Valinnainen näytöllä näkyvä 3-2-1-lähtölaskenta, jotta voit valmistautua
 • Pika-asetusten ruutu aloittamiseen ja lopettamiseen ilman sovelluksen avaamista
 • Ohjaimet suoraan ilmoituksessa
-• Valinnainen kelluva painike ja pyöreä etukameran kupla (facecam). Kasvosi tallentuvat vain, kun tallennat koko näytön
+• Valinnainen kelluva painike ja pyöreä etukameran kupla (facecam)
 
 VIDEOSI, TAVALLASI
 • Valitse tarkkuus (näyttösi alkuperäiseen kokoon asti), kuvataajuus ja laatu

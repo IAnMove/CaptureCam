@@ -6,7 +6,7 @@ SPELA IN VAD DU VILL
 • Valfri nedräkning 3-2-1 på skärmen, så du kan förbereda dig
 • Snabbinställningsruta för att starta och stoppa utan att öppna appen
 • Kontroller direkt i aviseringen
-• Valfri flytande knapp och rund bubbla med frontkameran (facecam). Ditt ansikte spelas bara in när du spelar in hela skärmen
+• Valfri flytande knapp och rund bubbla med frontkameran (facecam)
 
 DINA VIDEOR, PÅ DITT SÄTT
 • Välj upplösning (upp till skärmens ursprungliga storlek), bildrutor per sekund och kvalitet

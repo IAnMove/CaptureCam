@@ -6,7 +6,7 @@ SNIMITE ŠTO ŽELITE
 • Opcionalno odbrojavanje 3-2-1 na zaslonu kako biste se mogli pripremiti
 • Pločica u Brzim postavkama za pokretanje i zaustavljanje bez otvaranja aplikacije
 • Kontrole direktno u obavijesti
-• Neobavezni plutajući gumb i okrugli oblačić prednje kamere (facecam). Vaše se lice snima samo kad snimate cijeli zaslon
+• Neobavezni plutajući gumb i okrugli oblačić prednje kamere (facecam)
 
 VAŠI VIDEOZAPISI, NA VAŠ NAČIN
 • Odaberite rezoluciju (do izvorne veličine vašeg zaslona), broj slika u sekundi i kvalitetu

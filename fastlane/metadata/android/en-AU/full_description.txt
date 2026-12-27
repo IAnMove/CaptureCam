@@ -9,7 +9,7 @@ RECORD WHAT YOU WANT
 • Quick Settings tile to start and stop without opening the app
 • Controls right in the notification
 • Optional "Floating button" to start, pause and stop without opening the app
-• Optional "Front camera bubble" (facecam): your face in a round bubble over the screen. Drag it anywhere and tap it to change its size. It only appears in the video when you record the entire screen
+• Optional "Front camera bubble" (facecam): your face in a round bubble over the screen. Drag it anywhere and tap it to change its size
 
 YOUR VIDEOS, YOUR WAY
 • Choose resolution (up to your screen's native size), frame rate and quality

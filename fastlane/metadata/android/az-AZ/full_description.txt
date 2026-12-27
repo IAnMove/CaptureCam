@@ -6,7 +6,7 @@ CaptureCam sadə, pulsuz ekran yazıcısıdır, heç bir reklam, hesab və inter
 • Hazırlaşa bilməniz üçün ekranda ixtiyari 3-2-1 geri sayım
 • Tətbiqi açmadan başlatmaq və dayandırmaq üçün Sürətli Parametrlər xanası
 • Bildiriş panelində birbaşa idarəetmə
-• İstəyə bağlı üzən düymə və dəyirmi ön kamera qabarcığı (facecam). Üzünüz yalnız bütün ekranı yazanda görünür
+• İstəyə bağlı üzən düymə və dəyirmi ön kamera qabarcığı (facecam)
 
 VİDEOLARINIZ, SİZİN ÜSLUBUNUZDAKI
 • Təsvir ayırdetməsini (ekranınızın əsl ölçüsünə qədər), saniyədə kadr sayını və keyfiyyəti seçin

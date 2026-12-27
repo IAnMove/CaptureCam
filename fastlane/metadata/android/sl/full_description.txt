@@ -6,7 +6,7 @@ POSNEMITE, KAR ŽELITE
 • Izbirno odštevanje 3-2-1 na zaslonu, da se lahko pripravite
 • Ploščica v Hitrih nastavitvah za začetek in ustavitev brez odpiranja aplikacije
 • Kontrole neposredno v obvestilu
-• Izbirni lebdeči gumb in okrogel mehurček sprednje kamere (facecam). Vaš obraz se posname le, ko snemate celoten zaslon
+• Izbirni lebdeči gumb in okrogel mehurček sprednje kamere (facecam)
 
 VAŠI VIDEOPOSNETKI, VAŠA IZBIRA
 • Izberite ločljivost (do izvirne velikosti zaslona), sličice na sekundo in kakovost

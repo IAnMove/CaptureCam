@@ -1,0 +1,5 @@
+• «Botón flotante» y burbuja redonda con la cámara frontal (facecam), opcionales
+• Comprime o recorta una grabación: se guarda una copia y el original se conserva
+• Guarda cualquier fotograma de una grabación como imagen
+• Puede parar sola al cabo de 1 min a 1 h, o al apagar la pantalla
+• Tu cara sale también al grabar una sola app

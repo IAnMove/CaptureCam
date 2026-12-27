@@ -6,7 +6,7 @@ CaptureCam este un înregistrator de ecran simplu și gratuit, fără reclame, f
 • Numărătoare inversă 3-2-1 opțională pe ecran, ca să te pregătești
 • Plachetă în Setări rapide pentru a porni și opri fără a deschide aplicația
 • Comenzi direct în notificare
-• Opțional: buton plutitor și bulă rotundă cu camera frontală (facecam). Fața ta apare doar când înregistrezi tot ecranul
+• Opțional: buton plutitor și bulă rotundă cu camera frontală (facecam)
 
 VIDEOCLIPURILE TALE, CUM VREI TU
 • Alege rezoluția (până la dimensiunea nativă a ecranului), cadrele pe secundă și calitatea

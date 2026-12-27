@@ -9,7 +9,7 @@ GRABA LO QUE QUIERAS
 • Ajuste rápido para empezar y parar sin abrir la app
 • Controles en la propia notificación
 • «Botón flotante» opcional para empezar, pausar y parar sin abrir la app
-• «Burbuja con cámara frontal» opcional (facecam): tu cara en una burbuja redonda encima de la pantalla. Arrástrala donde quieras y tócala para cambiar su tamaño. Solo sale en el vídeo cuando grabas la pantalla completa
+• «Burbuja con cámara frontal» opcional (facecam): tu cara en una burbuja redonda encima de la pantalla. Arrástrala donde quieras y tócala para cambiar su tamaño
 
 TUS VÍDEOS, A TU MANERA
 • Elige resolución (hasta la nativa de tu pantalla), fotogramas por segundo y calidad

@@ -1,0 +1,4 @@
+• Valgfri flydende knap og rund boble med frontkameraet (facecam)
+• Komprimer eller beskær en optagelse: der gemmes en kopi, og originalen bevares
+• Gem et hvilket som helst billede fra en optagelse
+• Kan stoppe af sig selv efter 1 min til 1 t, eller når skærmen slukkes

@@ -6,7 +6,7 @@ RÖGZÍTSD, AMIT CSAK AKARSZ
 • Opcionális 3-2-1 visszaszámlálás a képernyőn, hogy felkészülhess
 • Gyorsbeállítások csempe az indításhoz és leállításhoz az alkalmazás megnyitása nélkül
 • Vezérlők közvetlenül az értesítésben
-• Választható lebegő gomb és kerek előlapikamera-buborék (facecam). Az arca csak a teljes képernyő rögzítésekor kerül a videóba
+• Választható lebegő gomb és kerek előlapikamera-buborék (facecam)
 
 A VIDEÓID, AHOGY TE AKAROD
 • Válaszd ki a felbontást (a képernyőd natív méretéig), a képkockaszámot és a minőséget
