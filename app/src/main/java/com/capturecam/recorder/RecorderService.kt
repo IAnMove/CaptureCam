@@ -130,6 +130,7 @@ class RecorderService : Service() {
             @Suppress("DEPRECATION") intent.getParcelableExtra(EXTRA_DATA)
         }
         if (data == null) {
+            VisibleAnchor.hide()
             RecorderState.capturing(false)
             stopSelf()
             return
@@ -215,6 +216,9 @@ class RecorderService : Service() {
 
         maxDurationMs = Rules.maxDurationMs(settings.maxDuration)
         if (settings.stopOnScreenOff) watchScreenOff()
+
+        // La cámara y el micrófono ya están concedidos a este servicio mientras dure.
+        VisibleAnchor.hide()
 
         // La burbuja sale ya durante la cuenta atrás, para poder colocarse antes de que empiece.
         if (faceCamEnabled) showFaceCam()
@@ -434,6 +438,7 @@ class RecorderService : Service() {
     private fun finishRecording(then: () -> Unit): Thread {
         // Invalida cualquier notify() en cola en cc-notif para no resucitar la notificación al parar.
         notifGen++
+        VisibleAnchor.hide()
         handler.removeCallbacksAndMessages(countdownToken)
         handler.removeCallbacks(limitCheck)
         unwatchScreenOff()

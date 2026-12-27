@@ -84,7 +84,10 @@ class CaptureActivity : Activity() {
         handler.removeCallbacks(giveUp)
         if (active === this && !isChangingConfigurations) {
             active = null
-            if (!startedService) RecorderState.capturing(false)
+            if (!startedService) {
+                RecorderState.capturing(false)
+                VisibleAnchor.hide()
+            }
         }
         super.onDestroy()
     }
@@ -103,6 +106,7 @@ class CaptureActivity : Activity() {
     }
 
     private fun askConsent() {
+        VisibleAnchor.show(this)
         val manager = getSystemService(MediaProjectionManager::class.java)
         val intent = if (Build.VERSION.SDK_INT >= 34) {
             // Por defecto se abre el selector del sistema (una app o pantalla completa);
