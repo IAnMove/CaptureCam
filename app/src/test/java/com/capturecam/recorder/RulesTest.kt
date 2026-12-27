@@ -87,4 +87,31 @@ class RulesTest {
         assertFalse(Rules.trimDurationValid(outMs = 0, spanMs = 5_000))
         assertFalse(Rules.trimDurationValid(outMs = 3_000, spanMs = 10_000))
     }
+
+    private fun bubble(x: Int, y: Int) = FacePlacement(x, y, 200, 1000, 2000, 480, 640, 0f, 5f)
+
+    @Test
+    fun faceSitsWhereTheUserSeesIt() {
+        // La app ocupa toda la pantalla y el vídeo va a la mitad.
+        assertEquals(Circle(100f, 300f, 50f), Rules.faceInVideo(bubble(100, 500), 1000, 2000, 500, 1000))
+    }
+
+    @Test
+    fun faceStaysInsideTheAppWithBands() {
+        // App apaisada en un vídeo vertical: 500x250 centrado, con bandas de 375 arriba y abajo.
+        val p = FacePlacement(1800, 800, 200, 2000, 1000, 480, 640, -90f, 5f)
+        assertEquals(Circle(475f, 600f, 25f), Rules.faceInVideo(p, 2000, 1000, 500, 1000))
+    }
+
+    @Test
+    fun faceKeepsItsCornerInASmallerWindow() {
+        // App a media pantalla: la burbuja de la esquina inferior derecha sigue en la suya.
+        assertEquals(Circle(900f, 1400f, 100f), Rules.faceInVideo(bubble(800, 1800), 1000, 1000, 1000, 2000))
+    }
+
+    @Test
+    fun faceImageIsCroppedNotStretched() {
+        assertEquals(1f to 0.75f, Rules.faceCrop(480, 640))
+        assertEquals(0.75f to 1f, Rules.faceCrop(640, 480))
+    }
 }

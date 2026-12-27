@@ -37,7 +37,8 @@ import kotlin.math.roundToInt
 
 /**
  * Burbuja redonda con la cámara delantera, por encima de cualquier app, para que la cara salga
- * en la grabación de pantalla completa. Se arrastra a donde se quiera y un toque cambia el tamaño.
+ * en la grabación. Si se graba una sola app, la burbuja no sale en la captura y la cara la pinta
+ * [FaceCompositor] a partir de [placement] y de [recordInto]. Se arrastra a donde se quiera y un toque cambia el tamaño.
  *
  * Necesita "Aparecer encima" (SYSTEM_ALERT_WINDOW) y el permiso de cámara; el servicio que la
  * muestra tiene que estar en primer plano con el tipo "camera" para poder usar la cámara de fondo.
@@ -66,6 +67,15 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
     private var previewSize: Size? = null
     private var sensorOrientation = 270
     private var opening = false
+    /** Segunda salida de la cámara, para pintar la cara en el vídeo. Solo se toca en el hilo de la cámara. */
+    private var recordTexture: SurfaceTexture? = null
+    private var recordSurface: Surface? = null
+    private var pendingRecord: Pair<SurfaceTexture, Surface>? = null
+
+    /** Dónde está la burbuja y cómo va girada su imagen; null si no hay. Se lee desde otros hilos. */
+    @Volatile var placement: FacePlacement? = null
+        private set
+
     private var forceQuit: Runnable? = null
     @Volatile private var closed = false
 
@@ -106,7 +116,7 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
             // Aro blanco fino para que la burbuja se distinga sobre fondos oscuros.
             foreground = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
-                setStroke((2 * density).roundToInt(), 0xE6FFFFFF.toInt())
+                setStroke((RING_DP * density).roundToInt(), 0xE6FFFFFF.toInt())
             }
         }
 
@@ -132,6 +142,7 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
             container = bubble
             params = lp
             textureView = texture
+            publishPlacement()
             context.getSystemService(DisplayManager::class.java).registerDisplayListener(displayListener, mainHandler)
             true
         } catch (e: Exception) {
@@ -141,9 +152,27 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
         }
     }
 
+    /** Manda también la imagen de la cámara a [surface] (de [texture]), para incluirla en el vídeo. */
+    fun recordInto(texture: SurfaceTexture, surface: Surface) {
+        val h = cameraHandler
+        if (h == null) {
+            // La cámara aún no se ha abierto: se usará al abrirla.
+            pendingRecord = texture to surface
+            return
+        }
+        h.post {
+            recordTexture = texture
+            recordSurface = surface
+            val device = camera
+            val preview = previewSurface
+            if (!closed && device != null && preview != null) startPreview(device, preview, h)
+        }
+    }
+
     /** Cierra la cámara y quita la burbuja al instante. */
     fun hide() {
         closed = true
+        placement = null
         runCatching { context.getSystemService(DisplayManager::class.java).unregisterDisplayListener(displayListener) }
         container?.let { runCatching { windowManager.removeViewImmediate(it) } }
         container = null
@@ -205,7 +234,11 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
         cameraThread = thread
         cameraHandler = h
         ownedSurfaceTexture = texture
-        h.post { openOnCameraThread(cameraId, texture, h, thread) }
+        val record = pendingRecord
+        h.post {
+            record?.let { recordTexture = it.first; recordSurface = it.second }
+            openOnCameraThread(cameraId, texture, h, thread)
+        }
     }
 
     @SuppressLint("MissingPermission") // el servicio solo crea la burbuja si hay permiso de cámara
@@ -269,9 +302,12 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
 
     private fun startPreview(device: CameraDevice, surface: Surface, h: Handler) {
         val executor = Executor { h.post(it) }
+        val extra = recordSurface?.takeIf { it.isValid }
+        if (extra != null) previewSize?.let { recordTexture?.setDefaultBufferSize(it.width, it.height) }
+        val targets = listOfNotNull(surface, extra)
         val config = SessionConfiguration(
             SessionConfiguration.SESSION_REGULAR,
-            listOf(OutputConfiguration(surface)),
+            targets.map { OutputConfiguration(it) },
             executor,
             object : CameraCaptureSession.StateCallback() {
                 override fun onConfigured(s: CameraCaptureSession) {
@@ -280,9 +316,10 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
                         return
                     }
                     session = s
+                    if (extra != null) Log.i(TAG, "La cámara va también al vídeo")
                     try {
                         val request = device.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
-                            addTarget(surface)
+                            targets.forEach { addTarget(it) }
                             set(CaptureRequest.CONTROL_MODE, CaptureRequest.CONTROL_MODE_AUTO)
                         }.build()
                         s.setRepeatingRequest(request, null, h)
@@ -333,6 +370,7 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
     }
 
     private fun applyTransform() {
+        publishPlacement()
         val view = textureView ?: return
         val size = previewSize ?: return
         val w = view.width.toFloat()
@@ -353,18 +391,36 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
             matrix.setScale(contentW / contentH, 1f, cx, cy)
         }
         // El giro se lee de la ventana de la burbuja: el contexto del servicio no tiene pantalla.
-        val rotation = view.display?.rotation ?: Surface.ROTATION_0
-        val degrees = when (rotation) {
-            Surface.ROTATION_90 -> -90f
-            Surface.ROTATION_180 -> 180f
-            Surface.ROTATION_270 -> 90f
-            else -> 0f
-        }
+        val degrees = degrees(view)
         if (degrees != 0f) matrix.postRotate(degrees, cx, cy)
         view.setTransform(matrix)
     }
 
+    private fun degrees(view: View): Float = when (view.display?.rotation ?: Surface.ROTATION_0) {
+        Surface.ROTATION_90 -> -90f
+        Surface.ROTATION_180 -> 180f
+        Surface.ROTATION_270 -> 90f
+        else -> 0f
+    }
+
     // ------------------------------------------------------------- burbuja
+
+    private fun publishPlacement() {
+        val lp = params ?: return
+        val view = textureView ?: return
+        if (closed) return
+        val screen = screenBounds()
+        val image = previewSize ?: Size(1, 1)
+        val swapped = sensorOrientation % 180 != 0
+        placement = FacePlacement(
+            x = lp.x, y = lp.y, size = lp.width,
+            screenW = screen.width(), screenH = screen.height(),
+            imageW = if (swapped) image.height else image.width,
+            imageH = if (swapped) image.width else image.height,
+            degrees = degrees(view),
+            ring = RING_DP * density,
+        )
+    }
 
     private fun sizePx(): Int = (SIZES_DP.getOrElse(settings.faceCamSize) { SIZES_DP[1] } * density).roundToInt()
 
@@ -423,6 +479,7 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
         lp.x = lp.x.coerceIn(0, max(0, screen.width() - lp.width))
         lp.y = lp.y.coerceIn(0, max(0, screen.height() - lp.height))
         container?.let { runCatching { windowManager.updateViewLayout(it, lp) } }
+        publishPlacement()
     }
 
     private fun savePosition(lp: WindowManager.LayoutParams) {
@@ -449,6 +506,7 @@ class FaceCamOverlay(private val context: Context, private val onFailed: () -> U
     companion object {
         private const val TAG = "CaptureCam"
         private const val OPEN_CLOSE_TIMEOUT_MS = 3_000L
+        private const val RING_DP = 2f
 
         /** Diámetros de la burbuja: pequeña, mediana (por defecto) y grande. */
         private val SIZES_DP = intArrayOf(96, 136, 184)

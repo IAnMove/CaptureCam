@@ -3,6 +3,20 @@ package com.capturecam.recorder
 import java.util.Locale
 import kotlin.math.min
 
+/** La burbuja de la cara en píxeles de pantalla, y la imagen de la cámara en la orientación natural del móvil. */
+data class FacePlacement(
+    val x: Int, val y: Int, val size: Int,
+    val screenW: Int, val screenH: Int,
+    val imageW: Int, val imageH: Int,
+    /** Giro de la imagen dentro de la burbuja, en sentido horario. */
+    val degrees: Float,
+    /** Grosor del aro. */
+    val ring: Float,
+)
+
+/** Círculo en píxeles del vídeo, desde arriba a la izquierda. */
+data class Circle(val cx: Float, val cy: Float, val radius: Float)
+
 /** Reglas sin Android (se prueban en la JVM con app/src/test). */
 object Rules {
     /** Grabaciones guardadas tras las que se sugiere, una sola vez, valorar la app. */
@@ -55,5 +69,30 @@ object Rules {
             String.format(Locale.US, "%02dm%02ds", s / 60, s % 60)
         }
         return "${base}_frame_$time.png"
+    }
+
+    /**
+     * Dónde pintar la cara en el vídeo. Lo capturado ([contentW] x [contentH]) se ve entero y centrado en el
+     * vídeo, con bandas si no tiene la misma forma. La burbuja guarda su tamaño respecto a la app y su sitio
+     * respecto a los bordes: si la app ocupa toda la pantalla, sale justo donde la ve el usuario.
+     */
+    fun faceInVideo(p: FacePlacement, contentW: Int, contentH: Int, videoW: Int, videoH: Int): Circle {
+        val scale = min(videoW.toFloat() / contentW, videoH.toFloat() / contentH)
+        val w = contentW * scale
+        val h = contentH * scale
+        val size = min(p.size * scale, min(w, h))
+        val fx = if (p.screenW > p.size) p.x.toFloat() / (p.screenW - p.size) else 0f
+        val fy = if (p.screenH > p.size) p.y.toFloat() / (p.screenH - p.size) else 0f
+        return Circle(
+            (videoW - w) / 2 + (w - size) * fx.coerceIn(0f, 1f) + size / 2,
+            (videoH - h) / 2 + (h - size) * fy.coerceIn(0f, 1f) + size / 2,
+            size / 2,
+        )
+    }
+
+    /** Parte de la imagen que entra en un cuadrado sin deformarla: fracción de ancho y de alto. */
+    fun faceCrop(imageW: Int, imageH: Int): Pair<Float, Float> {
+        val side = min(imageW, imageH).toFloat()
+        return side / imageW to side / imageH
     }
 }

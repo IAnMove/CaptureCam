@@ -30,6 +30,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import android.service.quicksettings.TileService
 import android.util.Log
+import android.view.Surface
 import android.widget.Toast
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -49,6 +50,10 @@ class RecorderService : Service() {
     private var projectionCallback: MediaProjection.Callback? = null
     private var encoder: ScreenEncoder? = null
     private var virtualDisplay: VirtualDisplay? = null
+    /** Solo si puede haber que pintar la cara en el vídeo (se eligió grabar una sola app). */
+    private var compositor: FaceCompositor? = null
+    private var probe: CaptureProbe? = null
+    private var contentSize: Pair<Int, Int>? = null
     private var outputUri: Uri? = null
     private var outputFd: ParcelFileDescriptor? = null
     private var overlay: CountdownOverlay? = null
@@ -191,6 +196,13 @@ class RecorderService : Service() {
                     projectionCallback = null
                     handler.post { stopRecording() }
                 }
+
+                /** Android 14+: tamaño de la app (o de la pantalla) que se captura. */
+                override fun onCapturedContentResize(width: Int, height: Int) {
+                    if (width <= 0 || height <= 0) return
+                    contentSize = width to height
+                    compositor?.contentSize = contentSize
+                }
             }
             p.registerCallback(cb, handler)
             projection = p
@@ -231,6 +243,7 @@ class RecorderService : Service() {
         }
         if (shown) {
             faceCam = bubble
+            compositor?.let { if (probe == null) bubble.recordInto(it.faceTexture, it.faceSurface) }
         } else {
             toast(R.string.toast_camera_unavailable)
         }
@@ -288,8 +301,44 @@ class RecorderService : Service() {
 
     private fun beginRecording() {
         val p = projection ?: return fail()
+        // Solo desde Android 14 se puede elegir una sola app, y solo si no se pidió pantalla completa.
+        val mayBeSingleApp = Build.VERSION.SDK_INT >= 34 && settings.captureMode == Settings.CAPTURE_ASK
+        if (!mayBeSingleApp || !faceCamAllowed) return record(p, settings.videoParams(this))
         try {
             val video = settings.videoParams(this)
+            val c = FaceCompositor(video.width, video.height, video.fps, { faceCam?.placement }) {
+                handler.post { stopRecording() }
+            }
+            c.contentSize = contentSize
+            compositor = c
+            virtualDisplay = createDisplay(p, video, c.screenSurface)
+            probe = CaptureProbe(this, c, video.width, video.height) { singleApp ->
+                probe = null
+                if (projection === p) {
+                    if (singleApp) faceCam?.recordInto(c.faceTexture, c.faceSurface)
+                    record(p, video, singleApp)
+                }
+            }.also { it.start() }
+        } catch (e: Exception) {
+            // Sin OpenGL se graba como siempre: la cara solo sale con la pantalla completa.
+            Log.w(TAG, "No se puede pintar la cara en el vídeo", e)
+            probe?.cancel()
+            probe = null
+            // Android 14+ solo deja crear una pantalla virtual por permiso: si ya existe, se aprovecha.
+            record(p, video = settings.videoParams(this))
+        }
+    }
+
+    private fun createDisplay(p: MediaProjection, video: Settings.VideoParams, surface: Surface) =
+        p.createVirtualDisplay(
+            "CaptureCam",
+            video.width, video.height, resources.displayMetrics.densityDpi,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+            surface, null, null
+        )
+
+    private fun record(p: MediaProjection, video: Settings.VideoParams, singleApp: Boolean = false) {
+        try {
             Log.i(TAG, "Grabando ${video.width}x${video.height} @${video.fps}fps " +
                 "${video.bitrate / 1000}kbps mic=$micEnabled apps=$appAudioEnabled")
 
@@ -325,12 +374,17 @@ class RecorderService : Service() {
             encoder = enc
             enc.start()
 
-            virtualDisplay = p.createVirtualDisplay(
-                "CaptureCam",
-                video.width, video.height, resources.displayMetrics.densityDpi,
-                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-                enc.surface, null, null
-            )
+            val c = compositor
+            if (singleApp && c != null) {
+                c.start(enc.surface)
+            } else {
+                // La pantalla va directa al codificador; si se llegó a crear el mezclador, ya no hace falta.
+                val display = virtualDisplay
+                if (display != null) display.surface = enc.surface
+                else virtualDisplay = createDisplay(p, video, enc.surface)
+                compositor = null
+                c?.release()
+            }
 
             RecorderState.recording()
             updateNotification()
@@ -392,8 +446,13 @@ class RecorderService : Service() {
         val enc = encoder
         encoder = null
         // Primero se deja de pintar en la superficie del codificador.
+        probe?.cancel()
+        probe = null
         virtualDisplay?.release()
         virtualDisplay = null
+        val mixer = compositor
+        compositor = null
+        contentSize = null
         val p = projection
         projection = null
         // Se desregistra antes de parar para no reentrar en onStop().
@@ -409,6 +468,8 @@ class RecorderService : Service() {
         refreshTile()
 
         return Thread({
+            // El mezclador pinta en el codificador: se suelta antes.
+            mixer?.release()
             // El codificador se cierra siempre (también si falló al arrancar); solo cuenta si hubo grabación.
             val saved = try {
                 enc?.stop() == true && hadRecording
